@@ -156,3 +156,21 @@ PACKAGING: TWO ZIP FILES
 - `ulta+ultb` → one `skill` (impact = 6 + K-1); `evolve a+b` → `evolve`.
 - `vfx/` on black → drawn with `lighter` blending, no chroma key.
 - `face` → `pImg()` (team slots / battle cards / chips); `profile` → `heroSpr().url`.
+
+## Revision 2 — one strip at a time + program QC (after ChatGPT said pixel-exact is impossible)
+
+The image generator cannot hit exact pixels (baseline y=720, height 300, 16 px margins).
+**That is fine:** `tools/build_kaito.py` re-detects every frame, re-aligns feet/baseline, re-scales and
+re-anchors automatically. So L-rule numbers are *targets*, not pass/fail.
+
+**Hard rules (these the pipeline cannot fix):**
+1. One file = one animation = ONE horizontal row. Never a combined sheet.
+2. Exactly N separate full-body figures, with visible flat green between every pair (≥12 px). Nothing overlapping.
+3. Flat pure #00FF00 background. No floor, no shadow, no gradient, no glow bleeding into the green.
+4. No VFX, text, numbers, frame borders or labels in anim strips (VFX go in their own files).
+5. Same character, same outfit/weapon for the form, same size in every frame, facing right.
+6. Nothing touches the image border.
+
+**QC:** run `tools/strip_qc.py` (paste it into ChatGPT's Python tool) on every file before moving on:
+`qc('kaito_base_idle_6f.png', 6, strict_feet=True)` for loops (idle/run), `strict_feet=False` for attacks/skills.
+Only PASS files go into the zip. Send the first PASS idle strip to the developer early for a pipeline test.
