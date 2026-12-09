@@ -20,6 +20,8 @@
 | Evolution forms | Normal / Evolved / Awakened differ in costume color, hair, accessories (horns, crown, mask, wings, halo) and weapon glow tiers. In battle, Evolved adds an aura and motes; Awakened adds an outline glow and a rotating sigil ring |
 | Cinematic queue | `qB()` queues banners so they don't overlap, skips duplicates, and pauses while a cut-in is showing |
 | Compact UI | The side menu is now a translucent 2-column icon panel (labels on hover) and collapses to a single ☰ button, with a red dot if anything needs attention; the setting is remembered. Hero cards are slimmer (84→58 px) and translucent — `menu_compact.png`, `menu_collapsed.png` |
+| VIEW page | New front-facing sprite (64×84) per hero and form: breathing, blinking, hair/cape sway; tap the character to make them raise their weapon with a sparkle burst — `page_view.png`, `view_front_idle_pose.gif` |
+| Animated portraits | The hero, evolve and star pages and the enchant card all play the idle animation (7 fps); tap a portrait to play the attack. Team page Lv bar text no longer overlaps |
 | Accessibility | "Reduce flashing" setting plus the existing screen-shake toggle and `prefers-reduced-motion` support |
 | Performance | Headless Chromium (software render): average **60.2 FPS**, p95 frame time **16.7 ms** during battle. This is a headless test, not a real phone |
 

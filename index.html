@@ -272,7 +272,7 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 .stage .pwr{position:absolute;right:10px;bottom:8px;font:9px "Press Start 2P","Chakra Petch",monospace;color:var(--gd);text-shadow:2px 2px 0 #000;z-index:1}
 .stage .hint2{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#000c;border:2px solid #fff4;padding:4px 12px;border-radius:14px;font:600 13px "Chakra Petch",sans-serif;z-index:1;white-space:nowrap}
 .stage .his{position:absolute;right:8px;top:8px;z-index:2}
-.lvb{display:flex;align-items:center;gap:8px;font:700 13px "Chakra Petch",sans-serif}.lvb .tr3{flex:1;height:10px;background:#0b0920;border:2px solid #000}.lvb .tr3 i{display:block;height:100%;background:linear-gradient(90deg,#ffd34d,#ff9a2e)}
+.lvb{display:flex;align-items:center;gap:8px;font:700 13px "Chakra Petch",sans-serif}.lvb>span:last-child{white-space:nowrap;flex:none}.lvb .tr3{flex:1;height:10px;background:#0b0920;border:2px solid #000}.lvb .tr3 i{display:block;height:100%;background:linear-gradient(90deg,#ffd34d,#ff9a2e)}
 .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .gr div{background:#120f2c;border:2px solid var(--ed);padding:3px 5px;display:flex;align-items:center;gap:5px;min-width:0}
 .gr div>span{display:flex;flex-direction:column;line-height:1}.gr small{font:600 10px "Chakra Petch",sans-serif;color:var(--mu)}.gr b{font:700 14px "Chakra Petch",sans-serif}
@@ -338,7 +338,7 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 #view .vg{position:absolute;left:60%;top:60%;width:420px;height:420px;margin:-210px;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--rc) 22%,transparent 62%);opacity:.55;animation:vpulse 2.4s ease-in-out infinite}
 @keyframes vpulse{50%{opacity:.8;transform:scale(1.08)}}
 #view .vring{position:absolute;left:60%;top:86%;width:360px;height:70px;margin:-35px -180px;border-radius:50%;border:4px solid var(--rc);box-shadow:0 0 24px var(--rc),inset 0 0 24px var(--rc);opacity:.7;animation:vpulse 2.4s ease-in-out infinite}
-#view .vh{position:absolute;left:60%;bottom:52px;height:400px;transform:translateX(-50%);transition:transform .35s}
+#view .vh{cursor:pointer;position:absolute;left:60%;bottom:52px;height:400px;transform:translateX(-50%);transition:transform .35s}
 #view .vh img{height:100%;image-rendering:pixelated;display:block;transform-origin:50% 100%;animation:vidle 3s ease-in-out infinite,enter .6s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 0 16px var(--rc)) drop-shadow(0 0 2px #fff)}
 #view .vh.fl{transform:translateX(-50%) scaleX(-1)}
 @keyframes vidle{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-8px) scale(1,1.015)}}
@@ -1248,10 +1248,12 @@ const RIGP={
   {hip:[38,42],lean:10,tw:3,FH:[56,30],BH:[47,36],fa:[47,57],sw:3,br:0,face:2,cast:2},
   {hip:[37,42],lean:6,tw:2.4,FH:[52,35],BH:[46,35],fa:[45,57],sw:1,br:0,face:0}]
 };
+const STP={kaito:{T:[45,41],a:158},rin:{FH:[44,41],BH:[32,41]},aria:{T:[47,41],a:3,BH:[41,38]},kuro:{T:[45,39],a:8},club:{T:[45,42],a:172},bow:{FH:[45,41],BH:[32,41]},gun:{FH:[45,41],BH:[32,41],a:172},book:{FH:[44,41],BH:[45,35]}};
+for(const k in RIGP)for(let i=0;i<4;i++)RIGP[k].push(Object.assign({hip:[36,39+(i%2)],lean:3,tw:2.2,ba:[31,57],fa:[42,57],sw:[0,1,2,1][i],br:i%2,face:0,stand:1},STP[k]));
 function ramp(b){return[mixc(sh(b,1.25),'#fff2c8',.25),b,mixc(sh(b,.7),'#2a1a6a',.22),mixc(sh(b,.45),'#140c3a',.35)]}
 function rig2(d,fr){
  const c=document.createElement('canvas');c.width=SPW;c.height=SPH;const g=c.getContext('2d');g.translate(8,0);
- const J=RIGP[d.rig][fr],atk=fr>=4,OL='#140c1e',OLs='#2a1a38';
+ const J=RIGP[d.rig][fr],atk=fr>=4&&fr<8,OL='#140c1e',OLs='#2a1a38';
  const P=(x,y,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),1,1)};
  const Rc=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
  const add=d.add||[],has=k=>add.includes(k);
@@ -1276,7 +1278,7 @@ function rig2(d,fr){
  const BA=[bs[0]+.3,bs[1]+.5],FA=[fs[0],fs[1]+.5];
  const backH=J.BH||G2,frontH=J.FH||G1,EC=EL[d.el]?EL[d.el].c:'#bff6ff',EV=d.evo||0;
  const bE=ik(BA,backH,7.5,7.5,atk&&fr===4?-1:1),fE=ik(FA,frontH,7.5,7.5,atk&&fr===4?-1:1);
- const bH=[hip[0]-2.5,hip[1]+1],fH=[hip[0]+2.5,hip[1]+1],BAk=[24,57],FAk=J.fa;
+ const bH=[hip[0]-2.5,hip[1]+1],fH=[hip[0]+2.5,hip[1]+1],BAk=J.ba||[24,57],FAk=J.fa;
  const bK=ik(bH,BAk,9.5,9.5,-1),fK=ik(fH,FAk,9.5,9.5,-1);
  /* ---- sash tails & scabbard (behind) ---- */
  const sway=J.sw;
@@ -1380,6 +1382,103 @@ function rig2(d,fr){
  if(d.wp==='fist'){const GT=ramp(d.c2);for(const H of[backH,frontH]){ball(H[0],H[1],3,GT);P(H[0]+1,H[1]-2,GT[0]);Rc(H[0]-2,H[1]+1,4,1,GT[3])}if(EV>=1)for(const H of[backH,frontH])for(let k=0;k<6;k++){const an=k*1.05+fr;P(H[0]+Math.cos(an)*4.5,H[1]+Math.sin(an)*4.5,k%2?EC:'#ffffff')}if(J.impact){const[ix,iy]=frontH,R=J.impact===1?7:10;for(let k=0;k<8;k++){const an=k*.785;stick(ix+3,iy,an*57.3,R*.4,R,-.8,.8,(t)=>t<R*.7?'#ffffff':EC)}}}
  return outline(c,OL);
 }
+/* ---------- front-facing VIEW sprite (idle: breathe/blink/sway, pose: raise weapon) ---------- */
+const FRW=64,FRH=84;
+function front2(d,fr){
+ const c=document.createElement('canvas');c.width=FRW;c.height=FRH;const g=c.getContext('2d');
+ const OL='#140c1e',OLs='#2a1a38',LX=-.55,LY=-.8,rad=a=>a*Math.PI/180;
+ const P=(x,y,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),1,1)};
+ const Rc=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
+ const add=d.add||[],has=k=>add.includes(k),EC=EL[d.el]?EL[d.el].c:'#bff6ff',EV=d.evo||0;
+ const sk=ramp(d.skin),hr=ramp(d.hair),c1=ramp(d.c1),c2=ramp(d.c2),pn=ramp(d.pants||'#262638'),wrap=ramp(mixc(d.c2,'#4a4a62',.62)),lea=ramp('#5a3a2a'),stl=['#ffffff','#dce6f2','#8fa0b4','#4a5668'];
+ const cap=(a,b,ra,rb,T,ring=1)=>{const[ax,ay]=a,[bx,by]=b,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy||1,m=Math.max(ra,rb)+2;
+  for(let y=Math.floor(Math.min(ay,by)-m);y<=Math.ceil(Math.max(ay,by)+m);y++)for(let x=Math.floor(Math.min(ax,bx)-m);x<=Math.ceil(Math.max(ax,bx)+m);x++){const px=x+.5,py=y+.5;let t=((px-ax)*dx+(py-ay)*dy)/L2;t=t<0?0:t>1?1:t;const cx=ax+dx*t,cy=ay+dy*t,dd=Math.hypot(px-cx,py-cy),r=ra+(rb-ra)*t;
+   if(dd>r+ring)continue;if(dd>r){P(x,y,OLs);continue}const l=((px-cx)/r)*LX+((py-cy)/r)*LY;P(x,y,l>.55?T[0]:l<-.5?T[3]:l<-.05?T[2]:T[1])}};
+ const ball=(x,y,r,T)=>cap([x,y],[x,y],r,r,T);
+ const poly=(pts,shade,ring=1)=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y]of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const ins=(px,py)=>{let o=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)o=!o}return o};
+  for(let y=Math.floor(y0)-1;y<=y1+1;y++)for(let x=Math.floor(x0)-1;x<=x1+1;x++){const px=x+.5,py=y+.5;if(ins(px,py)){const col=shade((px-x0)/(x1-x0||1),(py-y0)/(y1-y0||1),x,y);if(col)P(x,y,col)}else if(ring&&(ins(px+1,py)||ins(px-1,py)||ins(px,py+1)||ins(px,py-1)))P(x,y,OLs)}};
+ const stick=(hx,hy,a,t0,t1,s0,s1,cf)=>{const r=rad(a),dx=Math.sin(r),dy=-Math.cos(r),qx=-dy,qy=dx;const xs=[hx+dx*t0+qx*s0,hx+dx*t1+qx*s0,hx+dx*t0+qx*s1,hx+dx*t1+qx*s1],ys=[hy+dy*t0+qy*s0,hy+dy*t1+qy*s0,hy+dy*t0+qy*s1,hy+dy*t1+qy*s1];
+  for(let y=Math.floor(Math.min(...ys))-1;y<=Math.max(...ys)+1;y++)for(let x=Math.floor(Math.min(...xs))-1;x<=Math.max(...xs)+1;x++){const vx=x+.5-hx,vy=y+.5-hy,t=vx*dx+vy*dy,s=vx*qx+vy*qy;if(t<t0||t>t1||s<s0||s>s1)continue;const col=cf(t,s);if(col)P(x,y,col)}};
+ const sp=(x0,y0,a,len,w,C)=>{const r=rad(a),qx=Math.cos(r),qy=Math.sin(r),sg=(qx*LX+qy*LY)>=0?1:-1;
+  stick(x0,y0,a,0,len,-w/2-1,w/2+1,(t,q)=>{const tw=w/2*Math.pow(Math.max(0,1-t/len),.7);if(Math.abs(q)>tw+.95)return null;if(Math.abs(q)>tw)return OLs;const qn=q*sg/(tw+.01);if(t>len*.78||qn<-.35)return C[2];if(qn>.1&&qn<.8&&t>len*.08&&t<len*.6)return C[0];return C[1]})};
+ const ik=(S,H,L1,L2,bend)=>{const dx=H[0]-S[0],dy=H[1]-S[1],D=Math.min(Math.hypot(dx,dy),L1+L2-.01),a=Math.atan2(dy,dx),A=Math.acos(Math.max(-1,Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D))));return[S[0]+Math.cos(a+bend*A)*L1,S[1]+Math.sin(a+bend*A)*L1]};
+ /* frame params: 0-3 breathe, 4 blink, 5-7 pose */
+ const pose=fr>=5,pz=fr-5,b=[0,0,1,1,0,0,0,0][fr]||0,sw=[0,1,2,1,0,-1,-2,-2][fr]||0,blink=fr===4;
+ const cx=32,hcY=23+b-(pose&&pz>0?1:0),sy=38+b,G=80;
+ const LS=[24,sy+1],RS=[40,sy+1];
+ const wp=d.wp,rest={katana:[20,54],sword:[20,54],staff:[20,50],scythe:[20,48],club:[22,42],bow:[21,54],gun:[21,54],book:[28,47],fist:[22,53]}[wp]||[21,54];
+ const restR={bow:[43,50],book:[36,47],fist:[42,53]}[wp]||[43,54];
+ const upL=[[20,44],[17,34],[17,33]][Math.max(0,pz)]||rest,upR=wp==='fist'||wp==='book'?[[44,42],[47,30],[47,29]][Math.max(0,pz)]:restR;
+ const LH=pose&&wp!=='book'?upL:[rest[0],rest[1]+b],RH=pose?upR:[restR[0],restR[1]+b];
+ const wa={katana:200,sword:198,staff:0,scythe:0,club:-28,gun:186}[wp];const waP=pose?{katana:-12,sword:-10,staff:-8,scythe:-10,club:-6,gun:-30}[wp]:wa;
+ /* ---- back layers ---- */
+ const hs=d.hs;
+ if(hs==='long')poly([[cx-11,hcY-6],[cx+11,hcY-6],[cx+12+sw*.3,sy+12],[cx+8,sy+15],[cx-8,sy+15],[cx-12+sw*.3,sy+12]],(u,v,x)=>((x+Math.round(v*3))%4===0)?hr[2]:u<.25?hr[1]:u>.75?hr[3]:hr[2]);
+ if(hs==='bob')poly([[cx-12,hcY-6],[cx+12,hcY-6],[cx+12,hcY+11],[cx-12,hcY+11]],(u,v,x)=>((x+Math.round(v*3))%4===0)?hr[2]:u<.3?hr[1]:hr[2]);
+ if(hs==='pony'){sp(cx+8,hcY-8,118+sw*3,20,8,hr);sp(cx+7,hcY-6,138+sw*3,15,5,[hr[1],hr[0],hr[3],hr[3]])}
+ if(hs==='hood')poly([[cx-13,hcY-2],[cx-9,hcY-12],[cx+9,hcY-12],[cx+13,hcY-2],[cx+12,sy+6],[cx-12,sy+6]],(u)=>u<.3?c1[1]:u>.75?c1[3]:c1[2]);
+ if(has('cape')){const wv=pose?3:sw;poly([[cx-8,sy],[cx+8,sy],[cx+15+wv,G-2],[cx-15+wv,G-2]],(u,v,x)=>((x+Math.round(v*5))%6===0)?sh(d.c2,.42):u<.2?sh(d.c2,.7):u>.8?sh(d.c2,.45):sh(d.c2,.58))}
+ if(has('wings')){const wc=d.wing||'#ffffff',fl=pose?-10:b*3;for(const sg of[-1,1])[[-150,13],[-128,17],[-106,19],[-84,19],[-62,16],[-40,12]].forEach(([an,len],i)=>stick(cx+sg*5,sy+3,sg*(-an)+(sg<0?0:0)+sg*fl*(1-i/6)*-1,1,len,-2,2,(t,q)=>{const tw=2*Math.min(1,(len-t)/3);if(Math.abs(q)>tw)return null;return Math.abs(q)>tw-.8?OLs:i%2?sh(wc,1.05):sh(wc,.9)}))}
+ if(wp==='staff'||wp==='scythe'){const top=pose?10:hcY-8,x=LH[0]-1;stick(x,G-2,0,0,G-2-top,-1.1,1.1,(t,q)=>Math.abs(q)>.7?OLs:q>.1?(wp==='scythe'?'#2a2234':lea[2]):(wp==='scythe'?'#5a4e68':lea[0]));
+  if(wp==='staff'){const oy=top;stick(x,oy+4,0,-1,1,-3.5,3.5,(t,q)=>Math.abs(q)>2.6?OLs:'#e8c050');if(EV>=1)for(const s2 of[-1,1])stick(x,oy+3,s2*60,1,6,-1,1,(t,q)=>Math.abs(q)>.6?OLs:'#fff2c0');ball(x,oy,EV===2?4:3.3,['#ffffff',mixc(d.c2,'#ffffff',.4),d.c2,sh(d.c2,.6)]);if(pose&&pz>0)for(let k=0;k<20;k++){const an=k/20*6.283+fr;P(x+Math.cos(an)*8,oy+Math.sin(an)*8,k%2?'#ffffff':EC)}}
+  else{const BL=EV===2?18:15;for(let k=0;k<=BL;k++){const u=k/BL,cv=Math.sin(u*Math.PI*.9)*4;for(let w=-.6;w<3.2-u*2.4;w+=.5)P(x-k,top+cv-w+1,w<0?OLs:w<.6?'#ffffff':w<1.8?(EV>=1?mixc('#d8dee8',EC,.35):'#d8dee8'):'#7880a0')}}}
+ /* ---- legs ---- */
+ const leg=(hx,kx,ax)=>{cap([hx,55+b*.5],[kx,64],3.5,3.3,pn);cap([kx,64],[ax,70],3.3,2.6,pn);cap([ax,70],[ax,74],2.6,2.4,wrap);poly([[ax-3,73],[ax+3,73],[ax+3.6,G-1],[ax-3.6,G-1]],(u,v)=>v>.75?OL:v<.3?lea[0]:u>.6?lea[2]:lea[1])};
+ leg(cx-3.5,cx-4,cx-5);leg(cx+3.5,cx+4,cx+5);
+ /* ---- torso ---- */
+ poly([[cx-8.5,sy],[cx+8.5,sy],[cx+8,sy+6],[cx+6.5,52+b*.5],[cx-6.5,52+b*.5],[cx-8,sy+6]],(u,v,x)=>x===cx?c1[2]:u<.2?c1[0]:u>.8?c1[2]:c1[1]);
+ poly([[cx-3,sy],[cx+3,sy],[cx,sy+6]],(u,v)=>v<.4?c2[0]:c2[1],0);
+ cap([cx,sy-5],[cx,sy],2.4,2.4,sk,0);
+ Rc(cx-7,50+b,14,2,c2[1]);Rc(cx-7,50+b,14,1,c2[0]);Rc(cx-7,52+b,14,1,OLs);ball(cx+4,51+b,1.4,ramp(sh(d.c2,.8)));
+ if(d.robe)poly([[cx-7,51+b],[cx+7,51+b],[cx+13,G-2],[cx-13,G-2]],(u,v,x)=>(v>.2&&(x+Math.round(v*4))%5===0)?c1[2]:v>.88?c2[1]:u<.2?c1[0]:u>.8?c1[3]:c1[1]);
+ else poly([[cx-7,52+b],[cx+7,52+b],[cx+9,58],[cx-9,58]],(u,v,x)=>x%3===0&&v>.3?c1[2]:u<.25?c1[0]:u>.8?c1[3]:c1[1]);
+ if(has('armor'))for(const s2 of[-1,1]){ball(cx+s2*9,sy+2,3.8,ramp(d.c2));Rc(cx+s2*9-2,sy-1.5,4,1,c2[0])}
+ /* ---- arms ---- */
+ const arm=(S,H,bend,front)=>{const E=ik(S,H,7.5,7.5,bend);cap(S,E,2.9,2.6,front?c1:ramp(sh(d.c1,.85)));cap(E,H,2.1,1.8,wrap);ball(H[0],H[1],2.3,sk)};
+ /* weapons held low go behind arm */
+ const blade=()=>{if(wp==='katana'||wp==='sword'){const a=waP,[hx,hy]=LH,wd=wp==='sword'?2.1:1.4;if(EV===2)stick(hx,hy,a,2,25,-wd-1.4,wd+1.4,(t,q)=>Math.abs(q)>wd+.4&&(t+fr)%3<2?EC:null);stick(hx,hy,a,2,24,-wd,wd,(t,q)=>{if(Math.abs(q)>wd-.4)return OLs;return EV>=1&&q<-.2?mixc(EC,'#ffffff',.4):q<0?stl[0]:stl[1]});stick(hx,hy,a,.4,2,-3,3,(t,q)=>Math.abs(q)>2.3?OLs:'#c8a040');stick(hx,hy,a,-7,.4,-1.2,1.2,(t,q)=>Math.abs(q)>.8?OLs:((t|0)%2?'#7a2030':'#e8e0d0'))}
+  if(wp==='club'){const[hx,hy]=LH,a=waP;stick(hx,hy,a,-5,15,-1.2,1.2,(t,q)=>Math.abs(q)>.8?OLs:q>.1?lea[2]:lea[0]);const M=EV===2?[mixc(EC,'#ffffff',.5),EC,sh(EC,.6),sh(EC,.35)]:stl;stick(hx,hy,a,13,22,-4.2,4.2,(t,q)=>Math.abs(q)>3.6||t>21.4||t<13.6?OLs:(t>16&&t<17)?(EV>=1?EC:M[2]):q<-1.5?M[0]:q>1.8?M[3]:M[1])}
+  if(wp==='gun'){const[hx,hy]=LH,a=waP;stick(hx,hy-1,a,-2,10,-1.7,1.5,(t,q)=>Math.abs(q)>1.1?OLs:q<-.4?stl[1]:'#3a3a4a');if(pose&&pz>0){const r=rad(a),mx=hx+Math.sin(r)*11,my=hy-Math.cos(r)*11;for(let k=0;k<8;k++)stick(mx,my,a+k*45,1,k%2?3:5,-.7,.7,(t)=>t<2?'#ffffff':EC)}}
+  if(wp==='bow'){const[bx,by]=RH,L=EV===2?14:12;for(let k=-L;k<=L;k++){const u=k/L,x=bx-1+u*u*4;for(let w=-1;w<=1;w++)P(x+w,by+k,w===1?OLs:w===-1?'#7a4a22':Math.abs(k)<2?'#7a2030':'#b07a3a')}for(let k=-L;k<=L;k++)P(bx+3,by+k,'#e8e8f0');if(EV>=1){P(bx+3,by-L-1,EC);P(bx+3,by+L+1,EC)}}
+  if(wp==='book'){const bx=cx,by=(pose?40:44)+b,cv=ramp(d.c2);poly([[bx-7,by-4],[bx,by-2],[bx+7,by-4],[bx+7,by+3],[bx,by+5],[bx-7,by+3]],(u,v,x)=>x===bx?cv[3]:v>.82?cv[2]:(u<.1||u>.9)?cv[1]:((x+Math.round(v*9))%3?'#f4ecd8':'#c8bca0'));if(EV>=1||pose)for(let k=0;k<6;k++){const q=(k*.37+fr*.17)%1;P(bx-5+k*2,by-6-q*9,k%2?EC:'#ffffff')}}};
+ if(!pose&&(wp==='katana'||wp==='sword'||wp==='gun'))blade();
+ arm(LS,LH,1,1);arm(RS,RH,-1,1);
+ if(wp==='fist'){const GT=ramp(d.c2);for(const H of[LH,RH]){ball(H[0],H[1],3,GT);P(H[0]-1,H[1]-2,GT[0]);if(EV>=1)for(let k=0;k<6;k++){const an=k*1.05+fr;P(H[0]+Math.cos(an)*4.5,H[1]+Math.sin(an)*4.5,k%2?EC:'#ffffff')}}}
+ /* ---- head ---- */
+ const hy=hcY;
+ for(let y=hy-14;y<=hy+3;y++)for(let x=cx-13;x<=cx+13;x++){const ex=(x+.5-cx)/11.5,ey=(y+.5-(hy-3))/10,r=ex*ex+ey*ey;if(r>1.1)continue;if(r>1){P(x,y,OLs);continue}const l=ex*LX+ey*LY,rr=Math.sqrt(r);P(x,y,(Math.abs(rr-.7)<.08&&ey<-.2&&ex<.5&&(x+y)%5)?hr[0]:l>.5?hr[0]:l<-.45?hr[3]:l<.05?hr[2]:hr[1])}
+ /* ears */
+ for(const s2 of[-1,1]){Rc(cx+s2*10-(s2<0?2:0),hy,3,4,sk[1]);P(cx+s2*10+(s2<0?-2:2),hy+1,sk[2])}
+ /* face */
+ for(let y=hy-8;y<=hy+10;y++){const t=(y-hy)/10,rx=y<hy?9:9*(1-Math.pow(Math.max(0,t),1.6)*.55);for(let x=Math.floor(cx-rx);x<Math.ceil(cx+rx);x++){const col=x>cx+rx-2.5?sk[2]:y>hy+8?sk[2]:sk[1];P(x,y,col)}if(y>=hy-1){P(Math.floor(cx-rx)-1,y,OLs);P(Math.ceil(cx+rx),y,OLs)}}
+ Rc(cx-4,hy+10,8,1,OLs);
+ /* eyes */
+ const ey=ramp(d.eye),lash='#160c22',eyY=hy+1;
+ for(const ex of[cx-7,cx+2]){if(blink){Rc(ex,eyY+3,5,1,lash);P(ex-1,eyY+2,lash);P(ex+5,eyY+2,lash)}else if(pose&&pz>0){Rc(ex,eyY+2,5,1,lash);P(ex+1,eyY+1,lash);P(ex+3,eyY+1,lash);P(ex+2,eyY,lash)}else{Rc(ex-1,eyY-1,7,1,lash);Rc(ex,eyY,5,5,'#ffffff');Rc(ex+1,eyY,3,5,ey[1]);Rc(ex+1,eyY,3,2,ey[3]);Rc(ex+2,eyY+1,1,3,'#0a0614');Rc(ex+1,eyY+4,3,1,ey[0]);P(ex+1,eyY+1,'#ffffff');P(ex+3,eyY+3,'#ffffff');Rc(ex,eyY+5,5,1,sk[2])}
+  const br=hr[3];Rc(ex,eyY-3,4,1,br);P(ex+(ex<cx?-1:4),eyY-2,br)}
+ P(cx,eyY+5,sk[2]);
+ if(pose&&pz>0){Rc(cx-2,hy+7,5,2,'#4a0c1a');Rc(cx-1,hy+8,3,1,'#e85a70');Rc(cx-2,hy+7,5,1,'#ffffff')}else Rc(cx-1,hy+7,3,1,'#7a2a3a');
+ for(const ex of[cx-8,cx+5])Rc(ex,hy+5,3,1,mixc(d.skin,'#ff7a8a',.45));
+ /* bangs + top style */
+ const H2=[hr[1],hr[0],hr[3],hr[3]],HS=[hr[2],hr[1],hr[3],hr[3]];
+ if(hs==='spiky'||hs==='wild')[[cx-10,hy-6,-112,9,7,HS],[cx-8,hy-10,-70,10,7,hr],[cx-3,hy-12,-30,10,7,H2],[cx+3,hy-12,25,10,7,hr],[cx+8,hy-10,68,10,7,H2],[cx+10,hy-6,110,9,7,HS]].forEach(([x,y,a,l,w,C])=>sp(x,y,a+sw*2,l,w,C));
+ if(hs==='mohawk')[[cx-3,hy-12,-14,10,6,hr],[cx+1,hy-13,2,11,7,H2],[cx+4,hy-12,18,9,6,hr]].forEach(([x,y,a,l,w,C])=>sp(x,y,a+sw,l,w,C));
+ if(hs==='hood'){poly([[cx-11,hy-4],[cx-8,hy-12],[cx+8,hy-12],[cx+11,hy-4],[cx+10,hy+2],[cx+7,hy-6],[cx-7,hy-6],[cx-10,hy+2]],(u,v)=>v<.25?c1[0]:u>.7?c1[2]:c1[1])}
+ const bl=hs==='mohawk'?4:7;[[cx-8,hy-8,188,bl+1,5,hr],[cx-4,hy-9,182,bl,5,H2],[cx,hy-9,176,bl+1,5,hr],[cx+4,hy-9,170,bl,5,H2],[cx+8,hy-8,166,bl,5,HS]].forEach(([x,y,a,l,w,C])=>sp(x,y,a+sw,l,w,C));
+ if(hs!=='mohawk'&&hs!=='hood')for(const s2 of[-1,1])sp(cx+s2*9.5,hy-5,180-s2*6+sw*2,hs==='long'||hs==='bob'?16:11,4,s2<0?hr:HS);
+ /* accessories */
+ if(has('band')){Rc(cx-11,hy-7,22,2,c2[1]);Rc(cx-11,hy-7,22,1,c2[0]);Rc(cx-11,hy-5,22,1,OLs);cap([cx+11,hy-6],[cx+15,hy-2+sw],1.2,.9,c2);cap([cx+11,hy-6],[cx+16,hy+1+sw],1.1,.8,ramp(sh(d.c2,.8)))}
+ if(has('horns')){const HC=ramp('#e8dcc8');cap([cx-6,hy-11],[cx-10,hy-18],2,.6,HC);cap([cx+6,hy-11],[cx+10,hy-18],2,.6,HC)}
+ if(has('crown')){const y0=hy-17;Rc(cx-6,y0+1,13,3,'#ffd34d');Rc(cx-6,y0,2,1,'#ffd34d');Rc(cx-1,y0-1,3,2,'#ffd34d');Rc(cx+5,y0,2,1,'#ffd34d');Rc(cx-6,y0+3,13,1,'#a8700a');Rc(cx-6,y0+1,13,1,'#fff2a0');Rc(cx-1,y0+2,3,1,'#ff3b5c')}
+ if(has('mask')){poly([[cx-8,hy+4],[cx+8,hy+4],[cx+7,hy+8],[cx,hy+11],[cx-7,hy+8]],(u,v)=>v<.25?'#ffffff':'#d8d8e4');Rc(cx-5,hy+7,10,1,'#a8a8b8')}
+ if(has('marks'))for(const ex of[cx-7,cx+6]){Rc(ex,hy+6,1,3,c2[1]);Rc(ex+1,hy+6,1,2,c2[1])}
+ if(has('halo')){const y0=hy-20+b;Rc(cx-7,y0,15,1,'#fff8c8');P(cx-8,y0+1,'#ffe96b');P(cx+8,y0+1,'#ffe96b');Rc(cx-7,y0+2,15,1,'#e8b830')}
+ if(pose||!(wp==='katana'||wp==='sword'||wp==='gun'))blade();
+ if(pose&&pz>0){const[sx,sy2]=wp==='fist'||wp==='book'?RH:LH;for(let k=0;k<8;k++){const an=k*45+fr*20;stick(sx,sy2-(wp==='staff'||wp==='scythe'?0:4),an,4,k%2?7:10,-.6,.6,(t)=>t<6?'#ffffff':EC)}}
+ return outline(c,OL);
+}
+const FSP={};function frontSpr(id,e){const k=id+'|'+e;if(!FSP[k]){const d=look(id,+e),fr=[0,1,2,3,4,5,6,7].map(i=>front2(d,i));FSP[k]={fr,url:fr.map(f=>f.toDataURL()),idle:[0,1,2,3,3,2,1,0,0,0,4,0],pose:[5,6,7,7,7,7,6,5]}}return FSP[k]}
 function slime2(d,fr,c,g,p){
  const k=d.c1,add=d.add||[],T=ramp(k),OLs='#2a1a38';
  const F=[[15,14,0,0],[16,13,0,0],[15,14,0,0],[14,15,0,0],[18,11,-2,1],[12,18,5,2],[19,10,8,2],[15,14,1,0]][fr]||[15,14,0,0];
@@ -1407,7 +1506,7 @@ function slime2(d,fr,c,g,p){
  return outline(c,'#140c1e');
 }
 function bustOf(s){const o=document.createElement('canvas');o.width=36;o.height=36;const g=o.getContext('2d');g.drawImage(s,34,1,34,34,0,1,36,36);return o}
-function mkSpr(d){const rg=(d.rig&&RIGP[d.rig])||d.kind==='slime',fr=(d.rig&&RIGP[d.rig]?RIGP[d.rig]:rg?[0,1,2,3,4,5,6,7]:[0,1,2]).map((_,i)=>build(d,i)),s=fr[0];s.frames=fr;s.anim=rg?{idle:[0,1,2,3],atk:[4,5,6,7]}:{idle:[0,1],atk:[2]};s.whites=fr.map(whiten);return{s,w:s.whites[0],url:s.toDataURL(),bust:bustOf(s).toDataURL()}}
+function mkSpr(d){const rg=(d.rig&&RIGP[d.rig])||d.kind==='slime',fr=(d.rig&&RIGP[d.rig]?RIGP[d.rig]:rg?[0,1,2,3,4,5,6,7]:[0,1,2]).map((_,i)=>build(d,i)),s=fr[0];s.frames=fr;s.anim=rg?(fr.length>=12?{idle:[0,1,2,3],atk:[4,5,6,7],stand:[8,9,10,11]}:{idle:[0,1,2,3],atk:[4,5,6,7]}):{idle:[0,1],atk:[2]};s.whites=fr.map(whiten);return{s,w:s.whites[0],url:s.toDataURL(),bust:bustOf(s).toDataURL()}}
 
 /* ---------- data ---------- */
 const EL={fire:{c:'#ff6a3d',n:'ไฟ'},ice:{c:'#5fd0ff',n:'น้ำแข็ง'},nature:{c:'#6fdc4f',n:'พฤกษา'},storm:{c:'#ffe14d',n:'สายฟ้า'},light:{c:'#fff3b0',n:'แสง'},dark:{c:'#b36bff',n:'มืด'}};
@@ -1957,7 +2056,7 @@ const hiNum=s=>s.replace(/(\d+(?:\.\d+)?%?)/g,'<span class="n">$1</span>');
 let cfil='all',enterFx=true,lastSel=null,ttab='detail',rolling=false,autoR=false,armRR=false,thist=[],lvAdd=0;
 function ccard(k,attr){const o=S.heroes[k],h=HEROES[k],ti=S.team.indexOf(k);return`<button class="cc${k===sel?' sel':''}" ${attr}="${k}" style="--rc:${RCOL[h.r]};--rg:${RGB[h.r]};--ec:${EL[h.el].c};--d:${(-Math.random()*1.7).toFixed(2)}s">${ti>=0?`<i class="ck">${ti+1}</i>`:''}<span class="lv">Lv ${o.lv}</span><i class="el"></i>${o.tr&&TRAITS[o.tr]?`<span class="ti2">${tIcon(o.tr)}</span>`:''}<img src="${heroSpr(k,o.evo).bust}" alt=""><span class="sv">${'★'.repeat(o.evo+1)}</span>${o.star?`<span class="sb">✦${o.star}</span>`:''}<span class="nm">${h.n}</span></button>`}
 function stageHtml(id,h0,extra){const h=HEROES[id],o=S.heroes[id];let sp='';for(let i=0;i<9;i++)sp+=`<i class="sp" style="left:${10+Math.random()*80}%;animation-delay:${(Math.random()*3).toFixed(2)}s"></i>`;
- return`<div class="stage${enterFx?' enter':''}${h0?'':' grow'}" style="${h0?'height:'+h0+'px;':''}--rc:${RCOL[h.r]};--ec:${EL[h.el].c}"><div class="rays"></div><div class="fl"></div>${sp}<div class="sl"></div><div class="hw"><img src="${heroSpr(id,o.evo).url}" alt="${h.n}"></div>${extra}</div>`}
+ return`<div class="stage${enterFx?' enter':''}${h0?'':' grow'}" style="${h0?'height:'+h0+'px;':''}--rc:${RCOL[h.r]};--ec:${EL[h.el].c}"><div class="rays"></div><div class="fl"></div>${sp}<div class="sl"></div><div class="hw"><img data-anim="${id}|${o.evo}" src="${heroSpr(id,o.evo).url}" alt="${h.n}"></div>${extra}</div>`}
 function trLine(id){const o=S.heroes[id],t=o.tr&&TRAITS[o.tr];return t?`<button class="trchip" data-gotr="1" style="--c:${t.r==='Z'?'#fff':RCOL[t.r]}">${tIcon(o.tr)}${t.n} ⇄</button>`:`<button class="trchip" data-gotr="1">ไม่มีลักษณะ · สุ่ม ⇄</button>`}
 function pHeroes(){const own=Object.keys(S.heroes).filter(k=>HEROES[k]).sort((a,b)=>ORD[HEROES[b].r]-ORD[HEROES[a].r]||power(b)-power(a));if(!S.heroes[sel])sel=S.team[0]||own[0];
  enterFx=sel!==lastSel;lastSel=sel;
@@ -1977,6 +2076,11 @@ function pHeroes(){const own=Object.keys(S.heroes).filter(k=>HEROES[k]).sort((a,
   <div class="chips">${gear}</div>
   <div class="cacts"><button class="btn g" data-tip="lv">LV UP</button><button class="btn p" data-goto="evolve" ${o.evo>=2?'disabled':''}>${o.evo>=2?'AWK MAX':'EVOLVE'}</button><button class="btn y" data-gotr="1">TRAIT</button><button class="btn ${inT?'r':'t'}" data-a="team">${inT?'- TEAM':'+ TEAM'}</button></div></div></div>${tip?tipHtml(id):''}`}
 const VBG={nature:'forest',dark:'ruins',ice:'ice',fire:'abyss',storm:'tower',light:'tower'};
+
+/* animated hero portraits: idle loop, tap = attack */
+const frUrls=(id,e)=>{const sp=heroSpr(id,+e);return sp.fu||(sp.fu=(sp.s.frames||[sp.s]).map(f=>f.toDataURL()))};
+let AT=0;setInterval(()=>{AT++;document.querySelectorAll('#game img[data-anim]').forEach(el=>{if(!el.offsetParent&&el.closest('#view')===null)return;const[id,e]=el.dataset.anim.split('|');if(!HEROES[id])return;if(el.dataset.mode==='front'){const F=frontSpr(id,e);let f;if(el._atk>0){f=F.pose[F.pose.length-el._atk];el._atk--}else{if(!el._ph)el._ph=1;f=F.idle[((AT>>1)+el._ph)%F.idle.length]}const u=F.url[f];if(el._f!==u){el._f=u;el.src=u}return}const fu=frUrls(id,e),sp=heroSpr(id,+e).s,an=sp.anim||{idle:[0],atk:[0]};let f;if(el._atk>0){f=an.atk[an.atk.length-el._atk];el._atk--}else{if(!el._ph)el._ph=Math.floor(Math.random()*4)+1;const L=(el.dataset.mode==='stand'&&an.stand)||an.idle;f=L[((L===an.stand?AT>>1:AT)+el._ph)%L.length]}const u=fu[f]||fu[0];if(el._f!==u){el._f=u;el.src=u}})},1000/7);
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('img[data-anim]');if(!el)return;const[id,ev]=el.dataset.anim.split('|');const sp=heroSpr(id,+ev).s;if(el.dataset.mode==='front'){if(!(el._atk>0)){el._atk=frontSpr(id,ev).pose.length;try{SFX.play('flip')}catch(_){}}return}if(sp.anim&&!(el._atk>0)){el._atk=sp.anim.atk.length;try{SFX.play('flip')}catch(_){}}});
 let VW=null;
 function showView(id){closeView();const h=HEROES[id],o=S.heroes[id];VW={id,f:o.evo,flip:false,fx:true};const el=document.createElement('div');el.id='view';el.style.setProperty('--rc',h.r==='Z'?'#ffffff':RCOL[h.r]);el.style.backgroundImage=`url(${bgOf(VBG[h.el]||'forest').toDataURL()})`;$('#game').append(el);drawView();
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.v;if(a==='x')return closeView();if(a==='l'||a==='r'){VW.flip=!VW.flip;el.querySelector('.vh').classList.toggle('fl',VW.flip);return}if(a==='ui'){el.classList.toggle('hide');b.textContent=el.classList.contains('hide')?'แสดง UI':'ซ่อน UI';return}if(a==='fx'){VW.fx=!VW.fx;drawView();return}if(a==='f'){VW.f=(VW.f+1)%(o.evo+1);drawView()}}}
@@ -1986,7 +2090,7 @@ function drawView(){const el=$('#view');if(!el||!VW)return;const id=VW.id,h=HERO
  const pwI=grade(st.pw,[50,100,200,400,700]),hpI=grade(st.hp,[500,1000,2000,4000,7000]),spI=grade(st.spd,[1.05,1.15,1.25,1.38,1.55]),crI=grade(st.crit,[.1,.15,.22,.3,.4]);
  const G=i=>`<i class="${i===5?'g5':''}" style="color:${GCOL[i]}">${GRD[i]}</i>`;
  let sp='';if(VW.fx)for(let i=0;i<22;i++)sp+=`<i class="vs${i%3?'':' st'}" style="left:${35+Math.random()*50}%;bottom:${5+Math.random()*30}%;animation-delay:${(Math.random()*3.4).toFixed(2)}s"></i>`;
- el.innerHTML=`${VW.fx?'<div class="vr"></div><div class="vg"></div>':''}<div class="vring"></div>${sp}<div class="vh${VW.flip?' fl':''}"><img src="${heroSpr(id,VW.f).url}" alt="${h.n}"></div>
+ el.innerHTML=`${VW.fx?'<div class="vr"></div><div class="vg"></div>':''}<div class="vring"></div>${sp}<div class="vh${VW.flip?' fl':''}"><img data-mode="front" data-anim="${id}|${VW.f}" src="${frontSpr(id,VW.f).url[0]}" alt="${h.n}"></div>
  <button class="btn r vx" data-v="x" aria-label="ปิด">X</button>
  <div class="vi"><div class="vn">${h.n}</div><div class="vln"></div><div class="vt"><span class="t${h.r}">${RAR[h.r]}</span><i class="bar"></i>${t?`${tIcon(o.tr)}<span class="t${t.r}">${t.n}</span>`:'<span style="color:#aaa;font-size:20px">ไม่มีลักษณะ</span>'}</div><div class="vf">${h.f[VW.f].t}${VW.f!==o.evo?' (ร่างเก่า)':''}</div>
  <div class="vlv">Lv ${o.lv}<small>${o.lv>=cap?(o.evo<2?'ตัน · รออีโว':'MAX LEVEL'):'/ '+cap}</small></div>
@@ -2074,7 +2178,7 @@ function hudDots(){const q=$('#d_quests'),e=$('#d_events');qCheck();if(q)q.class
 /* ---------- enchant hub ---------- */
 function pEnchant(){const id=S.heroes[sel]?sel:S.team[0],o=S.heroes[id];const card=(k,t,th,d,c,art,info)=>`<button class="enc" data-goto="${k}" style="--ec:${c}"><span class="encg"></span><span class="enca">${art}</span><b>${t}</b><small>${th}</small><span class="encd">${d}</span><span class="enci">${info}</span></button>`;
  return`<div class="chd"><span class="ribbon pu">ENCHANT</span><span class="note" style="margin:0 0 0 8px">เลือกสิ่งที่จะทำกับฮีโร่ของคุณ</span></div><div class="encw">
- ${card('evolve','EVOLVE','อีโวฮีโร่','เปลี่ยนร่าง ได้สกิลใหม่ ค่าพลังพุ่ง','#ff4ad8',`<img src="${heroSpr(id,o.evo).url}" alt=""><i class="encar">›</i><img class="b" src="${heroSpr(id,Math.min(2,o.evo+1)).url}" alt="">`,`${ic('cry',14)} ${S.mats.cry} · ${ic('core',14)} ${S.mats.core}`)}
+ ${card('evolve','EVOLVE','อีโวฮีโร่','เปลี่ยนร่าง ได้สกิลใหม่ ค่าพลังพุ่ง','#ff4ad8',`<img data-anim="${id}|${o.evo}" src="${heroSpr(id,o.evo).url}" alt=""><i class="encar">›</i><img class="b" data-anim="${id}|${Math.min(2,o.evo+1)}" src="${heroSpr(id,Math.min(2,o.evo+1)).url}" alt="">`,`${ic('cry',14)} ${S.mats.cry} · ${ic('core',14)} ${S.mats.core}`)}
  ${card('trait','TRAIT REROLL','สุ่มลักษณะพิเศษ','บัพติดตัว RARE → ZERO','#9a4ae0',`<span class="encb">${ic('tok',72)}</span>`,`${ic('tok',14)} ${S.mats.tok} โทเคน`)}
  ${card('potential','STAT POTENTIAL','สุ่มศักยภาพค่าพลัง','ATK · SPD · HP เกรด C- ถึง SSS','#ff5a9a',`<span class="encb">${ic('cube',72)}</span>`,`${ic('cube',14)} ${S.mats.cube} คิวบ์`)}
  ${card('craft','CRAFT','คราฟของอีโว','หินธาตุ คริสตัล Core คิวบ์','#ffb02e',`<span class="encb st">${SEL.map((e,i)=>`<i style="--a:${i*60}deg">${stIcon(e,30)}</i>`).join('')}</span>`,`หินธาตุ ${SEL.reduce((a,e)=>a+S.stones[e],0)} ก้อน`)}</div>`}
@@ -2090,7 +2194,7 @@ function pEvolve(){const own=Object.keys(S.heroes).filter(k=>HEROES[k]);if(!S.he
  const req=max?'<span class="note">ฮีโร่ตัวนี้อีโวครบทุกร่างแล้ว</span>':[[ICONS.cry,S.mats.cry,r.cry,'คริสตัล'],[stIcon(h.el),S.stones[h.el],r.st,STN[h.el]],...(r.core?[[ICONS.core,S.mats.core,r.core,'Core']]:[]),[ICONS.gold,S.gold,r.gold,'ทอง'],[`<span class="lvq">Lv</span>`,o.lv,r.lv,'เลเวล']].map(([icn,a,b,nm])=>`<span class="rq ${a>=b?'ok':'no'}" title="${nm}">${icn}<b>${fmt(Math.min(a,b))}/${fmt(b)}</b></span>`).join('');
  return`<div class="chd"><span class="ribbon rbpk">EVOLVE</span>${backB}</div>
  <div class="evs"><div class="eside"><small style="color:${RCOL[h.r]}">${RAR[h.r]} Unit</small><b>${h.n}</b><span class="efn">${h.f[o.evo].t}</span>${tags()}${statRows(id,o.evo)}</div>
-  <div class="ecen"><div class="epl a"><img src="${heroSpr(id,o.evo).url}" alt=""><button class="hint2" data-tpick="1">เปลี่ยนตัว</button></div><span class="earw">›</span><div class="epl b${max?' mx':''}" style="--ec:${max?'#555':n.c}"><img src="${heroSpr(id,ne).url}" alt="" ${max?'style="filter:grayscale(1) brightness(.6)"':''}><span class="ering"></span></div></div>
+  <div class="ecen"><div class="epl a"><img data-anim="${id}|${o.evo}" src="${heroSpr(id,o.evo).url}" alt=""><button class="hint2" data-tpick="1">เปลี่ยนตัว</button></div><span class="earw">›</span><div class="epl b${max?' mx':''}" style="--ec:${max?'#555':n.c}"><img data-anim="${id}|${ne}" src="${heroSpr(id,ne).url}" alt="" ${max?'style="filter:grayscale(1) brightness(.6)"':''}><span class="ering"></span></div></div>
   <div class="eside r"><small style="color:${RCOL[h.r]}">${max?'MAX':'Evolved Unit'}</small><b>${h.n}</b><span class="efn" style="color:${max?'':n.c}">${max?'อีโวครบแล้ว':h.f[ne].t}</span>${tags()}${max?'':statRows(id,ne,true)}</div></div>
  <div class="ebot"><div class="ebq"><h5>ของที่ต้องใช้</h5><div>${req}</div>${max?'':`<button class="btn sm" data-goto="craft" style="font:700 12px 'Chakra Petch';margin-top:4px">คราฟของ ›</button>`}</div>
   <div class="ebn"><h5>มีอะไรใหม่</h5>${max?'':`<div><span>สกิล 1 ใหม่: <b style="color:${n.c}">${n.n}</b></span><span>ค่าพลัง x${EV[o.evo]} → x${EV[ne]}</span><span>พาสซีฟ x${PSM[o.evo]} → x${PSM[ne]}</span><span>เลเวลตัน ${CAP[o.evo]} → ${CAP[ne]}</span></div>`}</div>
@@ -2147,7 +2251,7 @@ function lvInfo(id){const o=S.heroes[id],h=HEROES[id],cap=CAP[o.evo],px=pendXp()
   <div class="finfo">${fh?`${fIcon(fHov,22)}<span><b class="t${fh.r}">${fh.n}</b> · +${fh.xp} XP<br><small>ได้จาก: ${fh.src}</small></span>`:'<small>แตะอาหารเพื่อดู XP และแหล่งที่หาได้</small>'}</div></div></div>
  <div class="acts lva"><button class="bb" data-close="1" style="margin-right:auto">ปิด</button><button class="bb" data-fc="1">Clear</button><button class="bb mx" data-fx="1" ${max||!own.length?'disabled':''}>Max</button><button class="bb fe" data-feed="1" ${px&&S.gold>=fee?'':'disabled'}>Feed</button></div>`}
 function evoInfo(id){const h=HEROES[id],o=S.heroes[id];if(o.evo>=2)return`<h3>${h.n} อีโวครบแล้ว</h3>`;const r=evoReq(o.evo),n=h.sk[o.evo+1],ok=(a,b)=>a>=b?'ok':'no';
- return`<h3>EVOLVE · ${h.n}</h3><div class="evp"><div><img src="${heroSpr(id,o.evo).url}" alt="">${h.f[o.evo].t}</div><span class="arw px" style="color:var(--gd)">&gt;&gt;</span><div class="nx" style="--c:${n.c}"><img src="${heroSpr(id,o.evo+1).url}" alt=""><span style="color:${n.c}">${h.f[o.evo+1].t}</span></div></div>
+ return`<h3>EVOLVE · ${h.n}</h3><div class="evp"><div><img data-anim="${id}|${o.evo}" src="${heroSpr(id,o.evo).url}" alt="">${h.f[o.evo].t}</div><span class="arw px" style="color:var(--gd)">&gt;&gt;</span><div class="nx" style="--c:${n.c}"><img data-anim="${id}|${o.evo+1}" src="${heroSpr(id,o.evo+1).url}" alt=""><span style="color:${n.c}">${h.f[o.evo+1].t}</span></div></div>
  <ul><li>สกิล 1 ใหม่: <b style="color:${n.c}">${n.n}</b> · ${skDesc(n)}</li><li>ค่าพลังทั้งหมด x${EV[o.evo]} → <b class="ok">x${EV[o.evo+1]}</b> · เลเวลตันขึ้นเป็น ${CAP[o.evo+1]} · พาสซีฟ x${PSM[o.evo]} → x${PSM[o.evo+1]}</li><li>ร่างหน้าตาเปลี่ยน</li></ul>
  <div class="cost" style="margin-top:8px">ต้องใช้: <span class="${ok(o.lv,r.lv)}">Lv ${r.lv}</span><span class="${ok(S.mats.cry,r.cry)}">${ic('cry',14)} ${S.mats.cry}/${r.cry}</span>${r.core?`<span class="${ok(S.mats.core,r.core)}">${ic('core',14)} ${S.mats.core}/${r.core}</span>`:''}<span class="${ok(S.gold,r.gold)}">${ic('gold',14)} ${fmt(r.gold)}</span></div>
  <div class="acts" style="margin-top:8px"><button class="btn p" data-a="evo" ${canEvo(id)?'':'disabled'}>EVOLVE!</button></div>`}
@@ -2627,7 +2731,7 @@ function tutShow(){let el=$('#tut');if(tutI<0||tutI>=TUT.length){if(el)el.remove
 const STARN=5,starCost=s=>s+1,STARB=.06;
 function starHtml(id){const o=S.heroes[id],s=o.star||0,sh=o.sh||0,need=starCost(s),h=HEROES[id];
  return`<div class="abp" style="width:560px"><button class="rx" data-close="1">X</button><h3>Star Up</h3><p><b style="color:${EL[h.el].c}">${h.n}</b> · ดาววิญญาณ ${s}/${STARN}</p>
- <div class="stw"><div class="sti"><img src="${heroSpr(id,o.evo).url}" alt=""><div class="stars">${Array.from({length:STARN},(_,i)=>`<i class="${i<s?'on':''}">✦</i>`).join('')}</div></div>
+ <div class="stw"><div class="sti"><img data-anim="${id}|${o.evo}" src="${heroSpr(id,o.evo).url}" alt=""><div class="stars">${Array.from({length:STARN},(_,i)=>`<i class="${i<s?'on':''}">✦</i>`).join('')}</div></div>
  <div class="std"><div class="stl"><span>โบนัสตอนนี้</span><b>HP / ATK +${Math.round(s*STARB*100)}%</b></div>${s<STARN?`<div class="stl"><span>ดาวถัดไป</span><b style="color:#6fe08a">+${Math.round((s+1)*STARB*100)}%</b></div>`:''}
  <div class="stl"><span>ชิ้นส่วนวิญญาณ</span><b>${sh} / ${s<STARN?need:'-'}</b></div><div class="tbar2"><i style="width:${s<STARN?Math.min(100,sh/need*100):100}%"></i></div>
  <p class="note">ได้ชิ้นส่วนวิญญาณ 1 ชิ้นทุกครั้งที่สุ่มได้ฮีโร่ตัวนี้ซ้ำ (หรือได้จากรางวัลพาสซ้ำ)</p>
