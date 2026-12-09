@@ -18,6 +18,30 @@ RAR = {'R','E','L','M','S','Z'}; ELS = {'fire','ice','nature','light','dark','st
 ROLES = {'dps','fighter','ranged','assassin','tank','heal','mage'}; FX = {'slash','orb','nova','pillar','beam','eclipse','lightning','meteor','heal','multi','dragon','domain','beast'}
 REQ_ANIMS = ['idle','attack','skill']; OPT_ANIMS = ['run','skill2','fidget','evolve','hurt','defeat','victory']
 REQ_POINTS = ['hitbox','hit','weapon','cast']
+KOPS_OK = {'dash','pose','hit','proj','aoe','status','detonate','shield','heal','buff','energy','cdm','stack','gravity','timeslow','clone','transform','stop','shake','fx','text'}
+TRIG_OK = {'start','hit','crit','kill','hurt','dodge','lowhp'}
+
+def check_tl(errs, pid, name, tl):
+    if not isinstance(tl, dict) or not isinstance(tl.get('steps'), list): err(errs, pid, f'combat.{name}: needs "steps" list'); return
+    for i, s in enumerate(tl['steps']):
+        if s.get('op') not in KOPS_OK: err(errs, pid, f'combat.{name}.steps[{i}]: unknown op "{s.get("op")}"')
+        at = s.get('at', 0)
+        if isinstance(at, str) and not at.startswith('impact'): err(errs, pid, f'combat.{name}.steps[{i}]: "at" must be seconds or "impact[+s]"')
+
+def check_combat(errs, pid, c):
+    for k in ('basic', 'skill'):
+        if k in c: check_tl(errs, pid, k, c[k])
+    ev = c.get('basic', {}).get('every')
+    if ev and ev.get('tl') not in c: err(errs, pid, f'combat.basic.every.tl "{ev.get("tl")}" not defined')
+    if ev: check_tl(errs, pid, ev['tl'], c[ev['tl']])
+    u = c.get('ult')
+    if u is not None:
+        if not isinstance(u, list) or len(u) != 3: err(errs, pid, 'combat.ult must list 3 timelines (one per form)')
+        else:
+            for i, t in enumerate(u): check_tl(errs, pid, f'ult[{i}]', t)
+    for i, tr in enumerate((c.get('passive') or {}).get('triggers', [])):
+        if tr.get('on') not in TRIG_OK: err(errs, pid, f'combat.passive.triggers[{i}].on must be one of {sorted(TRIG_OK)}')
+        check_tl(errs, pid, f'passive[{i}]', {'steps': tr.get('steps')})
 
 def err(errs, pid, msg): errs.append(f'[{pid}] {msg}')
 
@@ -43,6 +67,7 @@ def validate(p, d, errs):
         u = f.get('ult', {})
         if u.get('fx') not in FX: err(errs, pid, f'forms[{i}].ult.fx must be one of {sorted(FX)}')
     if p.get('special', {}).get('fx') not in FX: err(errs, pid, 'special.fx invalid')
+    if 'combat' in p: check_combat(errs, pid, p['combat'])
     pts = p.get('points', {})
     for k in REQ_POINTS:
         if k not in pts: err(errs, pid, f'points.{k} missing (see spec: anchor-relative source pixels)')
