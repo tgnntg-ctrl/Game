@@ -1,0 +1,3012 @@
+{
+ "generated": "2026-12-09",
+ "note": "Every character sprite is drawn by code at runtime. None is a hand-made production asset.",
+ "entries": [
+  {
+   "character": "kaito",
+   "name": "Kaito",
+   "element": "storm",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kaito",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaito",
+   "name": "Kaito",
+   "element": "storm",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kaito",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaito",
+   "name": "Kaito",
+   "element": "storm",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kaito",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaito",
+   "name": "Kaito",
+   "element": "storm",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kaito",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaito",
+   "name": "Kaito",
+   "element": "storm",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kaito",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaito",
+   "name": "Kaito",
+   "element": "storm",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kaito",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "rin",
+   "name": "Rin",
+   "element": "fire",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.rin",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "rin",
+   "name": "Rin",
+   "element": "fire",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.rin",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "rin",
+   "name": "Rin",
+   "element": "fire",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.rin",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "rin",
+   "name": "Rin",
+   "element": "fire",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.rin",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "rin",
+   "name": "Rin",
+   "element": "fire",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.rin",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "rin",
+   "name": "Rin",
+   "element": "fire",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.rin",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hikari",
+   "name": "Hikari",
+   "element": "light",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hikari",
+   "name": "Hikari",
+   "element": "light",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hikari",
+   "name": "Hikari",
+   "element": "light",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hikari",
+   "name": "Hikari",
+   "element": "light",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hikari",
+   "name": "Hikari",
+   "element": "light",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hikari",
+   "name": "Hikari",
+   "element": "light",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "midori",
+   "name": "Midori",
+   "element": "nature",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "midori",
+   "name": "Midori",
+   "element": "nature",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "midori",
+   "name": "Midori",
+   "element": "nature",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "midori",
+   "name": "Midori",
+   "element": "nature",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "midori",
+   "name": "Midori",
+   "element": "nature",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "midori",
+   "name": "Midori",
+   "element": "nature",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "daichi",
+   "name": "Daichi",
+   "element": "nature",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "daichi",
+   "name": "Daichi",
+   "element": "nature",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "daichi",
+   "name": "Daichi",
+   "element": "nature",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "daichi",
+   "name": "Daichi",
+   "element": "nature",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "daichi",
+   "name": "Daichi",
+   "element": "nature",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "daichi",
+   "name": "Daichi",
+   "element": "nature",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "mio",
+   "name": "Mio",
+   "element": "ice",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "mio",
+   "name": "Mio",
+   "element": "ice",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "mio",
+   "name": "Mio",
+   "element": "ice",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "mio",
+   "name": "Mio",
+   "element": "ice",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "mio",
+   "name": "Mio",
+   "element": "ice",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "mio",
+   "name": "Mio",
+   "element": "ice",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ren",
+   "name": "Ren",
+   "element": "dark",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ren",
+   "name": "Ren",
+   "element": "dark",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ren",
+   "name": "Ren",
+   "element": "dark",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ren",
+   "name": "Ren",
+   "element": "dark",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ren",
+   "name": "Ren",
+   "element": "dark",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ren",
+   "name": "Ren",
+   "element": "dark",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hana",
+   "name": "Hana",
+   "element": "fire",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hana",
+   "name": "Hana",
+   "element": "fire",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hana",
+   "name": "Hana",
+   "element": "fire",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hana",
+   "name": "Hana",
+   "element": "fire",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hana",
+   "name": "Hana",
+   "element": "fire",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "hana",
+   "name": "Hana",
+   "element": "fire",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "yuki",
+   "name": "Yuki",
+   "element": "ice",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "yuki",
+   "name": "Yuki",
+   "element": "ice",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "yuki",
+   "name": "Yuki",
+   "element": "ice",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "yuki",
+   "name": "Yuki",
+   "element": "ice",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "yuki",
+   "name": "Yuki",
+   "element": "ice",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "yuki",
+   "name": "Yuki",
+   "element": "ice",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "sora",
+   "name": "Sora",
+   "element": "storm",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "sora",
+   "name": "Sora",
+   "element": "storm",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "sora",
+   "name": "Sora",
+   "element": "storm",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "sora",
+   "name": "Sora",
+   "element": "storm",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "sora",
+   "name": "Sora",
+   "element": "storm",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "sora",
+   "name": "Sora",
+   "element": "storm",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "gin",
+   "name": "Gin",
+   "element": "light",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "gin",
+   "name": "Gin",
+   "element": "light",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "gin",
+   "name": "Gin",
+   "element": "light",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "gin",
+   "name": "Gin",
+   "element": "light",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "gin",
+   "name": "Gin",
+   "element": "light",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "gin",
+   "name": "Gin",
+   "element": "light",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kuro",
+   "name": "Kuro",
+   "element": "dark",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kuro",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kuro",
+   "name": "Kuro",
+   "element": "dark",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kuro",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kuro",
+   "name": "Kuro",
+   "element": "dark",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kuro",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kuro",
+   "name": "Kuro",
+   "element": "dark",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kuro",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kuro",
+   "name": "Kuro",
+   "element": "dark",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kuro",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kuro",
+   "name": "Kuro",
+   "element": "dark",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.kuro",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "akane",
+   "name": "Akane",
+   "element": "fire",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "akane",
+   "name": "Akane",
+   "element": "fire",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "akane",
+   "name": "Akane",
+   "element": "fire",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "akane",
+   "name": "Akane",
+   "element": "fire",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "akane",
+   "name": "Akane",
+   "element": "fire",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "akane",
+   "name": "Akane",
+   "element": "fire",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "aria",
+   "name": "Aria",
+   "element": "light",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.aria",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "aria",
+   "name": "Aria",
+   "element": "light",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.aria",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "aria",
+   "name": "Aria",
+   "element": "light",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.aria",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "aria",
+   "name": "Aria",
+   "element": "light",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.aria",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "aria",
+   "name": "Aria",
+   "element": "light",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": 6,
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.aria",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "aria",
+   "name": "Aria",
+   "element": "light",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 4,
+   "fps": "attack-duration/4 (≈11 fps basic, 9 fps skill)",
+   "anchor": {
+    "ground_y": 60,
+    "back_foot": [
+     32,
+     57
+    ]
+   },
+   "path": "procedural: index.html → rig2() / RIGP.aria",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-rig (P1 slice)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ryuu",
+   "name": "Ryuu",
+   "element": "storm",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ryuu",
+   "name": "Ryuu",
+   "element": "storm",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ryuu",
+   "name": "Ryuu",
+   "element": "storm",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ryuu",
+   "name": "Ryuu",
+   "element": "storm",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ryuu",
+   "name": "Ryuu",
+   "element": "storm",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "ryuu",
+   "name": "Ryuu",
+   "element": "storm",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "nyx",
+   "name": "Nyx",
+   "element": "dark",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "nyx",
+   "name": "Nyx",
+   "element": "dark",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "nyx",
+   "name": "Nyx",
+   "element": "dark",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "nyx",
+   "name": "Nyx",
+   "element": "dark",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "nyx",
+   "name": "Nyx",
+   "element": "dark",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "nyx",
+   "name": "Nyx",
+   "element": "dark",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "tetsu",
+   "name": "Tetsu",
+   "element": "fire",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "tetsu",
+   "name": "Tetsu",
+   "element": "fire",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "tetsu",
+   "name": "Tetsu",
+   "element": "fire",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "tetsu",
+   "name": "Tetsu",
+   "element": "fire",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "tetsu",
+   "name": "Tetsu",
+   "element": "fire",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "tetsu",
+   "name": "Tetsu",
+   "element": "fire",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "luna",
+   "name": "Luna",
+   "element": "ice",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "luna",
+   "name": "Luna",
+   "element": "ice",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "luna",
+   "name": "Luna",
+   "element": "ice",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "luna",
+   "name": "Luna",
+   "element": "ice",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "luna",
+   "name": "Luna",
+   "element": "ice",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "luna",
+   "name": "Luna",
+   "element": "ice",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "shion",
+   "name": "Shion",
+   "element": "storm",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "shion",
+   "name": "Shion",
+   "element": "storm",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "shion",
+   "name": "Shion",
+   "element": "storm",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "shion",
+   "name": "Shion",
+   "element": "storm",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "shion",
+   "name": "Shion",
+   "element": "storm",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "shion",
+   "name": "Shion",
+   "element": "storm",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "zero",
+   "name": "Zero",
+   "element": "light",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "zero",
+   "name": "Zero",
+   "element": "light",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "zero",
+   "name": "Zero",
+   "element": "light",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "zero",
+   "name": "Zero",
+   "element": "light",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "zero",
+   "name": "Zero",
+   "element": "light",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "zero",
+   "name": "Zero",
+   "element": "light",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "raiga",
+   "name": "Raiga",
+   "element": "storm",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "raiga",
+   "name": "Raiga",
+   "element": "storm",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "raiga",
+   "name": "Raiga",
+   "element": "storm",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "raiga",
+   "name": "Raiga",
+   "element": "storm",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "raiga",
+   "name": "Raiga",
+   "element": "storm",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "raiga",
+   "name": "Raiga",
+   "element": "storm",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaede",
+   "name": "Kaede",
+   "element": "nature",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaede",
+   "name": "Kaede",
+   "element": "nature",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaede",
+   "name": "Kaede",
+   "element": "nature",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaede",
+   "name": "Kaede",
+   "element": "nature",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaede",
+   "name": "Kaede",
+   "element": "nature",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "kaede",
+   "name": "Kaede",
+   "element": "nature",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "iris",
+   "name": "Iris",
+   "element": "light",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "iris",
+   "name": "Iris",
+   "element": "light",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "iris",
+   "name": "Iris",
+   "element": "light",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "iris",
+   "name": "Iris",
+   "element": "light",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "iris",
+   "name": "Iris",
+   "element": "light",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "iris",
+   "name": "Iris",
+   "element": "light",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "garo",
+   "name": "Garo",
+   "element": "dark",
+   "form": "normal",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "garo",
+   "name": "Garo",
+   "element": "dark",
+   "form": "normal",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "garo",
+   "name": "Garo",
+   "element": "dark",
+   "form": "evolved",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "garo",
+   "name": "Garo",
+   "element": "dark",
+   "form": "evolved",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "garo",
+   "name": "Garo",
+   "element": "dark",
+   "form": "awakened",
+   "action": "idle",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 2,
+   "fps": "sine 3.2Hz",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "garo",
+   "name": "Garo",
+   "element": "dark",
+   "form": "awakened",
+   "action": "attack",
+   "frame_size": [
+    98,
+    66
+   ],
+   "frame_count": 1,
+   "fps": "-",
+   "anchor": {
+    "ground_y": 60
+   },
+   "path": "procedural: index.html → build() skeleton",
+   "license": "original, generated in code (no third-party art)",
+   "status": "procedural-legacy (below target)",
+   "production_asset": "MISSING – needs hand-authored sprite sheet"
+  },
+  {
+   "character": "*all*",
+   "action": "hit",
+   "status": "MISSING",
+   "production_asset": "MISSING – no dedicated frames; reuses attack/idle + tint flash"
+  },
+  {
+   "character": "*all*",
+   "action": "death",
+   "status": "MISSING",
+   "production_asset": "MISSING – no dedicated frames; reuses attack/idle + tint flash"
+  },
+  {
+   "character": "*all*",
+   "action": "skill_cast",
+   "status": "MISSING",
+   "production_asset": "MISSING – no dedicated frames; reuses attack/idle + tint flash"
+  },
+  {
+   "character": "*all*",
+   "action": "ultimate",
+   "status": "MISSING",
+   "production_asset": "MISSING – no dedicated frames; reuses attack/idle + tint flash"
+  },
+  {
+   "character": "*all*",
+   "action": "victory",
+   "status": "MISSING",
+   "production_asset": "MISSING – no dedicated frames; reuses attack/idle + tint flash"
+  }
+ ]
+}
