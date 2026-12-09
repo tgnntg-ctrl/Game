@@ -65,7 +65,7 @@ Requests: `tools/gen_requests.py` → `docs/ASSET_REQUESTS.{md,json}`. Intake: d
 |---|---|
 | Battle loop, waves, boss, energy, ult | DONE |
 | Unique combat kit engine + statuses + passives | DONE |
-| 50 unique characters | 7 / 50 have unique kits (Kaito, Rook with art; Mirei, Seren, Vex, Oboro, NULL design-only) |
+| 50 unique characters | 1 / 50 in roster (Brikk benchmark); earlier kits in git history |
 | Enemies = heroes (V8 generator, tiers, budget, caps, ult gap, boss phases, Enemy Lab, batch sim) | DONE (`docs/ENEMY_SYSTEM.md`) |
 | Motion system V9 (16 styles, per-slot profiles, cinematic lock, Motion Preview) | DONE (`docs/MOTION_SYSTEM.md`) |
 | Effects quality + reduced motion + skips | DONE |
@@ -77,6 +77,7 @@ Requests: `tools/gen_requests.py` → `docs/ASSET_REQUESTS.{md,json}`. Intake: d
 | Texture VFX player | TODO (waits for art) |
 | Ultimate cut-in queue | TODO |
 | Save versioning, offline guard | TODO |
-| UI redesign of all windows | DIRECTION WRITTEN (`docs/REPORT.md §4`), art pending |
+| Main Battle Screen rebuilt from UI pack V02 (Visual Master V02) | DONE — WAITING USER VISUAL APPROVAL (`docs/BATTLE_UI_V10.md`) |
+| UI redesign of other windows | BLOCKED until battle screen approval (V10/V11) |
 | Egg hatching, Boss Rush, Story cut-scenes | TODO |
 | Guild / PvP / trade | BLOCKED (no backend) |

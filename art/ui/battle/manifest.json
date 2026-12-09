@@ -1,0 +1,1085 @@
+{
+ "source": "PIXEL_SPIRIT_CLASH_MAIN_BATTLE_UI (PART01+PART02)",
+ "reference_canvas": [
+  1344,
+  756
+ ],
+ "stage": [
+  960,
+  540
+ ],
+ "scale": "master px / 1.4 = stage px",
+ "assets": {
+  "icons/nav_collection": {
+   "file": "art/ui/battle/icons/nav_collection.png",
+   "w": 126,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_raid": {
+   "file": "art/ui/battle/icons/nav_raid.png",
+   "w": 128,
+   "h": 127,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_achievements": {
+   "file": "art/ui/battle/icons/nav_achievements.png",
+   "w": 93,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_heroes": {
+   "file": "art/ui/battle/icons/nav_heroes.png",
+   "w": 113,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_pets": {
+   "file": "art/ui/battle/icons/nav_pets.png",
+   "w": 126,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_equipment": {
+   "file": "art/ui/battle/icons/nav_equipment.png",
+   "w": 125,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_events": {
+   "file": "art/ui/battle/icons/nav_events.png",
+   "w": 128,
+   "h": 125,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_inventory": {
+   "file": "art/ui/battle/icons/nav_inventory.png",
+   "w": 119,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_challenges": {
+   "file": "art/ui/battle/icons/nav_challenges.png",
+   "w": 124,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_guild": {
+   "file": "art/ui/battle/icons/nav_guild.png",
+   "w": 125,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_forge": {
+   "file": "art/ui/battle/icons/nav_forge.png",
+   "w": 121,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_settings": {
+   "file": "art/ui/battle/icons/nav_settings.png",
+   "w": 128,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "vfx/super_critical_burst": {
+   "file": "art/ui/battle/vfx/super_critical_burst.png",
+   "w": 200,
+   "h": 198,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/guard_impact": {
+   "file": "art/ui/battle/vfx/guard_impact.png",
+   "w": 200,
+   "h": 189,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/ultimate_flash": {
+   "file": "art/ui/battle/vfx/ultimate_flash.png",
+   "w": 196,
+   "h": 200,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/boss_aura": {
+   "file": "art/ui/battle/vfx/boss_aura.png",
+   "w": 200,
+   "h": 150,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/critical_burst": {
+   "file": "art/ui/battle/vfx/critical_burst.png",
+   "w": 199,
+   "h": 200,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/shield_absorb": {
+   "file": "art/ui/battle/vfx/shield_absorb.png",
+   "w": 200,
+   "h": 198,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "status/atk_up": {
+   "file": "art/ui/battle/status/atk_up.png",
+   "w": 71,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/accuracy_up": {
+   "file": "art/ui/battle/status/accuracy_up.png",
+   "w": 71,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/crit_up": {
+   "file": "art/ui/battle/status/crit_up.png",
+   "w": 71,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/atk_speed_up": {
+   "file": "art/ui/battle/status/atk_speed_up.png",
+   "w": 72,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/energy_up": {
+   "file": "art/ui/battle/status/energy_up.png",
+   "w": 72,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/lifesteal": {
+   "file": "art/ui/battle/status/lifesteal.png",
+   "w": 66,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/def_up": {
+   "file": "art/ui/battle/status/def_up.png",
+   "w": 64,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/barrier": {
+   "file": "art/ui/battle/status/barrier.png",
+   "w": 72,
+   "h": 66,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/regen": {
+   "file": "art/ui/battle/status/regen.png",
+   "w": 72,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/heal_up": {
+   "file": "art/ui/battle/status/heal_up.png",
+   "w": 72,
+   "h": 67,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/armor_up": {
+   "file": "art/ui/battle/status/armor_up.png",
+   "w": 72,
+   "h": 65,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/blessing": {
+   "file": "art/ui/battle/status/blessing.png",
+   "w": 72,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/burn": {
+   "file": "art/ui/battle/status/burn.png",
+   "w": 61,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/poison": {
+   "file": "art/ui/battle/status/poison.png",
+   "w": 67,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/bleed": {
+   "file": "art/ui/battle/status/bleed.png",
+   "w": 71,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/freeze": {
+   "file": "art/ui/battle/status/freeze.png",
+   "w": 67,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/shock": {
+   "file": "art/ui/battle/status/shock.png",
+   "w": 70,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/curse": {
+   "file": "art/ui/battle/status/curse.png",
+   "w": 69,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/silence": {
+   "file": "art/ui/battle/status/silence.png",
+   "w": 72,
+   "h": 71,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/rage": {
+   "file": "art/ui/battle/status/rage.png",
+   "w": 72,
+   "h": 71,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/stun": {
+   "file": "art/ui/battle/status/stun.png",
+   "w": 72,
+   "h": 65,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/slow": {
+   "file": "art/ui/battle/status/slow.png",
+   "w": 68,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/def_down": {
+   "file": "art/ui/battle/status/def_down.png",
+   "w": 66,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "status/atk_down": {
+   "file": "art/ui/battle/status/atk_down.png",
+   "w": 68,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "bg/ruins_arena": {
+   "file": "art/ui/battle/bg/ruins_arena.jpg",
+   "w": 1344,
+   "h": 756,
+   "blend": "normal",
+   "layer": "BG"
+  },
+  "bg/ground_circle": {
+   "file": "art/ui/battle/bg/ground_circle.png",
+   "w": 560,
+   "h": 250,
+   "blend": "screen",
+   "layer": "BG"
+  },
+  "hud/avatar_frame": {
+   "file": "art/ui/battle/hud/avatar_frame.png",
+   "w": 150,
+   "h": 149,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/info_plate": {
+   "file": "art/ui/battle/hud/info_plate.png",
+   "w": 320,
+   "h": 109,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/level_badge": {
+   "file": "art/ui/battle/hud/level_badge.png",
+   "w": 110,
+   "h": 95,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/exp_fill": {
+   "file": "art/ui/battle/hud/exp_fill.png",
+   "w": 260,
+   "h": 33,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/stage_panel": {
+   "file": "art/ui/battle/hud/stage_panel.png",
+   "w": 320,
+   "h": 149,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/pill_plus": {
+   "file": "art/ui/battle/hud/pill_plus.png",
+   "w": 200,
+   "h": 64,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/banner_plate": {
+   "file": "art/ui/battle/hud/banner_plate.png",
+   "w": 300,
+   "h": 54,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/settings": {
+   "file": "art/ui/battle/hud/settings.png",
+   "w": 79,
+   "h": 80,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/boss_frame": {
+   "file": "art/ui/battle/hud/boss_frame.png",
+   "w": 520,
+   "h": 120,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/boss_fill": {
+   "file": "art/ui/battle/hud/boss_fill.png",
+   "w": 520,
+   "h": 61,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/cur_gold": {
+   "file": "art/ui/battle/hud/cur_gold.png",
+   "w": 70,
+   "h": 72,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/cur_gems": {
+   "file": "art/ui/battle/hud/cur_gems.png",
+   "w": 58,
+   "h": 72,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "hud/cur_stamina": {
+   "file": "art/ui/battle/hud/cur_stamina.png",
+   "w": 62,
+   "h": 72,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/dock_primary": {
+   "file": "art/ui/battle/nav/dock_primary.png",
+   "w": 640,
+   "h": 91,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/dock_secondary": {
+   "file": "art/ui/battle/nav/dock_secondary.png",
+   "w": 640,
+   "h": 59,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/seal_gold": {
+   "file": "art/ui/battle/nav/seal_gold.png",
+   "w": 160,
+   "h": 159,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/seal_glow": {
+   "file": "art/ui/battle/nav/seal_glow.png",
+   "w": 159,
+   "h": 160,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/panel_sq_l": {
+   "file": "art/ui/battle/nav/panel_sq_l.png",
+   "w": 160,
+   "h": 159,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/panel_sq_r": {
+   "file": "art/ui/battle/nav/panel_sq_r.png",
+   "w": 160,
+   "h": 159,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/rail": {
+   "file": "art/ui/battle/nav/rail.png",
+   "w": 52,
+   "h": 220,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/tab_up": {
+   "file": "art/ui/battle/nav/tab_up.png",
+   "w": 220,
+   "h": 52,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/tab_down": {
+   "file": "art/ui/battle/nav/tab_down.png",
+   "w": 220,
+   "h": 52,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "nav/toggle_gem": {
+   "file": "art/ui/battle/nav/toggle_gem.png",
+   "w": 72,
+   "h": 72,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_summon": {
+   "file": "art/ui/battle/icons/nav_summon.png",
+   "w": 128,
+   "h": 125,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_mail": {
+   "file": "art/ui/battle/icons/nav_mail.png",
+   "w": 128,
+   "h": 107,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_ranking": {
+   "file": "art/ui/battle/icons/nav_ranking.png",
+   "w": 127,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_rewards": {
+   "file": "art/ui/battle/icons/nav_rewards.png",
+   "w": 120,
+   "h": 128,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_quests": {
+   "file": "art/ui/battle/icons/nav_quests.png",
+   "w": 128,
+   "h": 123,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_story": {
+   "file": "art/ui/battle/icons/nav_story.png",
+   "w": 128,
+   "h": 100,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_arena": {
+   "file": "art/ui/battle/icons/nav_arena.png",
+   "w": 128,
+   "h": 127,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "icons/nav_shop": {
+   "file": "art/ui/battle/icons/nav_shop.png",
+   "w": 128,
+   "h": 124,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/frame": {
+   "file": "art/ui/battle/cards/frame.png",
+   "w": 146,
+   "h": 200,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/frame_selected": {
+   "file": "art/ui/battle/cards/frame_selected.png",
+   "w": 148,
+   "h": 200,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/frame_ornate": {
+   "file": "art/ui/battle/cards/frame_ornate.png",
+   "w": 141,
+   "h": 200,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/ready_glow": {
+   "file": "art/ui/battle/cards/ready_glow.png",
+   "w": 149,
+   "h": 200,
+   "blend": "screen",
+   "layer": "HUD"
+  },
+  "cards/cooldown": {
+   "file": "art/ui/battle/cards/cooldown.png",
+   "w": 146,
+   "h": 200,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/locked": {
+   "file": "art/ui/battle/cards/locked.png",
+   "w": 154,
+   "h": 200,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/dead": {
+   "file": "art/ui/battle/cards/dead.png",
+   "w": 145,
+   "h": 200,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/badge_hex": {
+   "file": "art/ui/battle/cards/badge_hex.png",
+   "w": 96,
+   "h": 82,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/badge_round": {
+   "file": "art/ui/battle/cards/badge_round.png",
+   "w": 95,
+   "h": 96,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/badge_ribbon": {
+   "file": "art/ui/battle/cards/badge_ribbon.png",
+   "w": 96,
+   "h": 37,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/badge_square": {
+   "file": "art/ui/battle/cards/badge_square.png",
+   "w": 96,
+   "h": 95,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "cards/badge_diamond": {
+   "file": "art/ui/battle/cards/badge_diamond.png",
+   "w": 96,
+   "h": 96,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/btn": {
+   "file": "art/ui/battle/ctrl/btn.png",
+   "w": 140,
+   "h": 81,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/btn_active": {
+   "file": "art/ui/battle/ctrl/btn_active.png",
+   "w": 140,
+   "h": 86,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/btn_bronze": {
+   "file": "art/ui/battle/ctrl/btn_bronze.png",
+   "w": 140,
+   "h": 81,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/btn_disabled": {
+   "file": "art/ui/battle/ctrl/btn_disabled.png",
+   "w": 140,
+   "h": 82,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/ic_auto": {
+   "file": "art/ui/battle/ctrl/ic_auto.png",
+   "w": 77,
+   "h": 80,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/btn_hover": {
+   "file": "art/ui/battle/ctrl/btn_hover.png",
+   "w": 140,
+   "h": 81,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/btn_gold": {
+   "file": "art/ui/battle/ctrl/btn_gold.png",
+   "w": 140,
+   "h": 86,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/btn_pressed": {
+   "file": "art/ui/battle/ctrl/btn_pressed.png",
+   "w": 140,
+   "h": 80,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/btn_off": {
+   "file": "art/ui/battle/ctrl/btn_off.png",
+   "w": 140,
+   "h": 82,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/ic_speed": {
+   "file": "art/ui/battle/ctrl/ic_speed.png",
+   "w": 80,
+   "h": 70,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/ic_pause": {
+   "file": "art/ui/battle/ctrl/ic_pause.png",
+   "w": 65,
+   "h": 80,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/ic_play": {
+   "file": "art/ui/battle/ctrl/ic_play.png",
+   "w": 68,
+   "h": 80,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/ic_skip": {
+   "file": "art/ui/battle/ctrl/ic_skip.png",
+   "w": 80,
+   "h": 67,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/ic_retry": {
+   "file": "art/ui/battle/ctrl/ic_retry.png",
+   "w": 78,
+   "h": 80,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/ic_ult": {
+   "file": "art/ui/battle/ctrl/ic_ult.png",
+   "w": 79,
+   "h": 80,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/panel": {
+   "file": "art/ui/battle/ctrl/panel.png",
+   "w": 198,
+   "h": 165,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/mini_bars": {
+   "file": "art/ui/battle/ctrl/mini_bars.png",
+   "w": 240,
+   "h": 34,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/chev_up": {
+   "file": "art/ui/battle/ctrl/chev_up.png",
+   "w": 64,
+   "h": 63,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "ctrl/chev_down": {
+   "file": "art/ui/battle/ctrl/chev_down.png",
+   "w": 64,
+   "h": 63,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "bars/frame_gold": {
+   "file": "art/ui/battle/bars/frame_gold.png",
+   "w": 200,
+   "h": 59,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/frame_red": {
+   "file": "art/ui/battle/bars/frame_red.png",
+   "w": 200,
+   "h": 59,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/frame_boss": {
+   "file": "art/ui/battle/bars/frame_boss.png",
+   "w": 200,
+   "h": 71,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/fill_green": {
+   "file": "art/ui/battle/bars/fill_green.png",
+   "w": 200,
+   "h": 45,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/fill_red": {
+   "file": "art/ui/battle/bars/fill_red.png",
+   "w": 200,
+   "h": 44,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/fill_purple": {
+   "file": "art/ui/battle/bars/fill_purple.png",
+   "w": 200,
+   "h": 44,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/frame_dark": {
+   "file": "art/ui/battle/bars/frame_dark.png",
+   "w": 200,
+   "h": 58,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/fill_blue": {
+   "file": "art/ui/battle/bars/fill_blue.png",
+   "w": 200,
+   "h": 44,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/fill_gold": {
+   "file": "art/ui/battle/bars/fill_gold.png",
+   "w": 200,
+   "h": 44,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/fill_cyan": {
+   "file": "art/ui/battle/bars/fill_cyan.png",
+   "w": 200,
+   "h": 54,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/fill_orange": {
+   "file": "art/ui/battle/bars/fill_orange.png",
+   "w": 200,
+   "h": 44,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/badge_elite": {
+   "file": "art/ui/battle/bars/badge_elite.png",
+   "w": 96,
+   "h": 65,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/dyn_frame_a": {
+   "file": "art/ui/battle/bars/dyn_frame_a.png",
+   "w": 200,
+   "h": 68,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/dyn_frame_b": {
+   "file": "art/ui/battle/bars/dyn_frame_b.png",
+   "w": 200,
+   "h": 63,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/dyn_frame_rune": {
+   "file": "art/ui/battle/bars/dyn_frame_rune.png",
+   "w": 200,
+   "h": 109,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/ring_dark": {
+   "file": "art/ui/battle/bars/ring_dark.png",
+   "w": 139,
+   "h": 140,
+   "blend": "normal",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/ring_glow": {
+   "file": "art/ui/battle/bars/ring_glow.png",
+   "w": 140,
+   "h": 139,
+   "blend": "screen",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/sparkle": {
+   "file": "art/ui/battle/bars/sparkle.png",
+   "w": 104,
+   "h": 110,
+   "blend": "screen",
+   "layer": "HUD/UNIT_UI"
+  },
+  "bars/sweep": {
+   "file": "art/ui/battle/bars/sweep.png",
+   "w": 200,
+   "h": 192,
+   "blend": "screen",
+   "layer": "HUD/UNIT_UI"
+  },
+  "rarity/R": {
+   "file": "art/ui/battle/rarity/R.png",
+   "w": 217,
+   "h": 300,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "rarity/E": {
+   "file": "art/ui/battle/rarity/E.png",
+   "w": 218,
+   "h": 300,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "rarity/L": {
+   "file": "art/ui/battle/rarity/L.png",
+   "w": 204,
+   "h": 300,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "rarity/M": {
+   "file": "art/ui/battle/rarity/M.png",
+   "w": 207,
+   "h": 300,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "rarity/S": {
+   "file": "art/ui/battle/rarity/S.png",
+   "w": 210,
+   "h": 300,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "rarity/Z": {
+   "file": "art/ui/battle/rarity/Z.png",
+   "w": 206,
+   "h": 300,
+   "blend": "normal",
+   "layer": "HUD"
+  },
+  "roles/tank": {
+   "file": "art/ui/battle/roles/tank.png",
+   "w": 65,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "roles/warrior": {
+   "file": "art/ui/battle/roles/warrior.png",
+   "w": 71,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "roles/assassin": {
+   "file": "art/ui/battle/roles/assassin.png",
+   "w": 72,
+   "h": 66,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "roles/archer": {
+   "file": "art/ui/battle/roles/archer.png",
+   "w": 72,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "roles/mage": {
+   "file": "art/ui/battle/roles/mage.png",
+   "w": 69,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "roles/healer": {
+   "file": "art/ui/battle/roles/healer.png",
+   "w": 72,
+   "h": 70,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "roles/paladin": {
+   "file": "art/ui/battle/roles/paladin.png",
+   "w": 72,
+   "h": 71,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/fire": {
+   "file": "art/ui/battle/elements/fire.png",
+   "w": 60,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/water": {
+   "file": "art/ui/battle/elements/water.png",
+   "w": 72,
+   "h": 71,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/wind": {
+   "file": "art/ui/battle/elements/wind.png",
+   "w": 72,
+   "h": 70,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/thunder": {
+   "file": "art/ui/battle/elements/thunder.png",
+   "w": 62,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/ice": {
+   "file": "art/ui/battle/elements/ice.png",
+   "w": 70,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/earth": {
+   "file": "art/ui/battle/elements/earth.png",
+   "w": 72,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/light": {
+   "file": "art/ui/battle/elements/light.png",
+   "w": 71,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/dark": {
+   "file": "art/ui/battle/elements/dark.png",
+   "w": 72,
+   "h": 72,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "elements/cosmic": {
+   "file": "art/ui/battle/elements/cosmic.png",
+   "w": 72,
+   "h": 65,
+   "blend": "normal",
+   "layer": "UNIT_UI"
+  },
+  "vfx/heal_sparkle": {
+   "file": "art/ui/battle/vfx/heal_sparkle.png",
+   "w": 170,
+   "h": 187,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/target_lock": {
+   "file": "art/ui/battle/vfx/target_lock.png",
+   "w": 199,
+   "h": 200,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/dodge_streak": {
+   "file": "art/ui/battle/vfx/dodge_streak.png",
+   "w": 200,
+   "h": 154,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/combo_plate": {
+   "file": "art/ui/battle/vfx/combo_plate.png",
+   "w": 200,
+   "h": 115,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/wave_sweep": {
+   "file": "art/ui/battle/vfx/wave_sweep.png",
+   "w": 200,
+   "h": 88,
+   "blend": "screen",
+   "layer": "VFX"
+  },
+  "vfx/elite_aura": {
+   "file": "art/ui/battle/vfx/elite_aura.png",
+   "w": 200,
+   "h": 154,
+   "blend": "screen",
+   "layer": "VFX"
+  }
+ }
+}
