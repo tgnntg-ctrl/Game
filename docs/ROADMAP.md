@@ -2,6 +2,17 @@
 
 Status keys: DONE · IN PROGRESS · TODO · WAITING ART · BLOCKED. Update this file when you finish an item.
 
+## A0. V10/V11 Visual rebuild (current)
+
+| step | status |
+|---|---|
+| backup (`5284b6a`, tag `checkpoint/pre-v10`) | DONE |
+| audit + gap analysis (`docs/VISUAL_AUDIT_V10.md`) | DONE (reference images missing from repo) |
+| Main Battle Visual Master v1 (`mockups/battle_master.html`) | WAITING APPROVAL |
+| Gemini requests BG-LD + UI kit (`docs/GEMINI_REQUESTS_V10.md`) | WAITING ART |
+| rebuild battle renderer + HUD | TODO (after approval) |
+| other windows | BLOCKED until battle approved |
+
 ## A. Phases
 
 | Phase | Goal | Items | Status |

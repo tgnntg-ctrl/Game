@@ -11,6 +11,9 @@ KAITO: original premium anime pixel idle RPG. Single-file game `index.html`, Tha
 5. `docs/COMBAT_KIT_SPEC.md` — combat engine (ops, statuses, triggers, determinism rules).
 6. `docs/CHARACTER_ASSET_SPEC.md`, `docs/ASSET_REQUESTS.md` — art specs and requests.
 
+## Current phase (V10/V11, 2026-12)
+Feature work is STOPPED. Visual rebuild, battle screen first: `docs/VISUAL_AUDIT_V10.md`, Visual Master `mockups/battle_master.html`, art requests `docs/GEMINI_REQUESTS_V10.md`. Do not build other windows until the user approves the battle master.
+
 ## Hard rules
 - Talk to the user in Thai. Original IP only — no franchise characters.
 - Roster is **Brikk only** (user directive, 2026-12): `art/kaito`, `art/rook` and the design roster were removed; they live in git history and commit `f5b16c0`. Brikk (`art/brikk/`) is the production benchmark for the next 49 characters.
