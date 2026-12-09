@@ -1292,6 +1292,7 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
   <div id="modal" hidden><div class="pan plate"><button class="x" id="mx" aria-label="ปิด">X</button><div id="pbody"></div></div></div>
 </div>
 <script src="art/packs.js"></script>
+<script src="art/design_roster.js"></script>
 <script>
 {
 const VR=Math.random;/* visual-only random stream: rendering/particles never consume the gameplay RNG */
@@ -3703,7 +3704,9 @@ if(location.hash==='#dev')window.DEV={CHAR_REGISTRY,openAnimViewer,evoCine,cutSk
 /* ---------- CHARACTER PREVIEW TOOL (#dev only): sandbox battle, never touches the save ---------- */
 let CPV=null;
 function pvUnit(id,evo,shy){const had=S.heroes[id],o0=had?Object.assign({},had):null;S.heroes[id]=Object.assign({lv:1},had||{},{evo,shiny:shy?1:0});let u;try{u=mkHero(id,0,0)}finally{if(o0)S.heroes[id]=o0;else delete S.heroes[id]}u.enter=0;return u}
-function pvBuild(){const k=CPV,prev=B;B=newB('preview');B.heroes=[pvUnit(k.id,k.evo,k.shy)];if(k.ally)B.heroes.push(pvUnit(k.ally,0,false));B.heroes.forEach((u,i)=>{u.x=HPOS[i][0];u.y=HPOS[i][1]});
+function pvEnsure(id){if(HEROES[id])return;const D=(window.DESIGN_ROSTER||[]).find(d=>d.id===id);if(!D)return;const L=D.look||{},c=EL[D.element].c;
+ HEROES[id]=Object.assign({hs:'spiky'},L,{n:D.name,r:D.rarity,el:D.element,role:D.role,wp:D.weapon,f:D.forms.map(t=>({t})),sk:D.ults.map(n=>({n,fx:'slash',tg:'all',m:1,c})),dt:'phy',s2:{n:D.special,fx:'slash',tg:'one',m:1,cd:6,c},ps:{n:D.passive,m:{}},pack:{combat:D.combat,design:1}});CPV.tmp.push(id)}
+function pvBuild(){const k=CPV,prev=B;pvEnsure(k.id);B=newB('preview');B.heroes=[pvUnit(k.id,k.evo,k.shy)];if(k.ally)B.heroes.push(pvUnit(k.ally,0,false));B.heroes.forEach((u,i)=>{u.x=HPOS[i][0];u.y=HPOS[i][1]});
  const d=WORLDS[0].mobs[0];B.enemies=[0,1,2].map(i=>{const e=mkEnemy(d,'nature',1,'normal',[[560,400],[640,372],[650,440]][i],'m00');e.maxHp=e.hp=50000;e.atk=k.dum?8:0;e.enter=0;e.name='DUMMY';return e});
  B.wave=1;B.state='fight';buildCards();CPV.t0=performance.now()}
 function pvTick(){if(!CPV||!B||B.mode!=='preview')return;if(!CPV.auto)for(const u of B.heroes){u.cd=Math.max(u.cd,5);if(u.s2cd!=null)u.s2cd=Math.max(u.s2cd,5);if(!u.wantCast)u.energy=Math.min(u.energy,99)}if(!CPV.dum)for(const e of B.enemies)e.cd=Math.max(e.cd,5);
@@ -3712,9 +3715,9 @@ function pvDebug(){ctx.save();ctx.lineWidth=1;ctx.font='8px monospace';for(const
   ctx.strokeStyle='#ff3b5c';ctx.beginPath();ctx.moveTo(ax-6,ay);ctx.lineTo(ax+6,ay);ctx.moveTo(ax,ay-6);ctx.lineTo(ax,ay+6);ctx.stroke();ctx.fillStyle='#ff3b5c';ctx.fillText('anchor/pivot',ax+4,ay+10);
   if(P&&P.hitbox){const[hx,hy,hw,hh]=P.hitbox;ctx.strokeStyle='#6fe08a';ctx.strokeRect(dir>0?ax+hx*s:ax-(hx+hw)*s,ay+hy*s,hw*s,hh*s)}else{const c=ctr(u);ctx.strokeStyle='#6fe08a88';ctx.strokeRect(c.x-14,c.y-26,28,52)}
   for(const[k,col]of[['hit','#ffe14d'],['weapon','#43BFFF'],['cast','#c08cff'],['ult','#ff9a2a']]){if(!P||!P[k])continue;const p=ptOf(u,k);ctx.fillStyle=col;ctx.fillRect(p.x-2,p.y-2,4,4);ctx.fillText(k,p.x+4,p.y-3)}}ctx.restore()}
-function openPreview(){if(CPV)return;const ids=HIDS.slice();CPV={id:S.team[0]||ids[0],evo:0,shy:false,sp:1,pause:false,auto:false,dum:false,dbg:true,noFx:false,prevB:B,fps:60};
+function openPreview(){if(CPV)return;const ids=HIDS.concat((window.DESIGN_ROSTER||[]).map(d=>d.id).filter(i=>!HEROES[i]));CPV={tmp:[],id:S.team[0]||ids[0],evo:0,shy:false,sp:1,pause:false,auto:false,dum:false,dbg:true,noFx:false,prevB:B,fps:60};
  const el=document.createElement('div');el.id='cpv';const sel=(k,arr)=>arr.map(([v,n])=>`<button data-pv="${k}" data-v="${v}">${n}</button>`).join('');
- el.innerHTML=`<div class="cpb"><b>CHARACTER PREVIEW</b><select class="cps">${ids.map(i=>`<option value="${i}">${HEROES[i].n} (${HEROES[i].r})${HEROES[i].pack?'':' · placeholder art'}</option>`).join('')}</select>
+ el.innerHTML=`<div class="cpb"><b>CHARACTER PREVIEW</b><select class="cps">${ids.map(i=>`<option value="${i}">${HEROES[i]?`${HEROES[i].n} (${HEROES[i].r})`:(()=>{const D=window.DESIGN_ROSTER.find(d=>d.id===i);return`${D.name} (${D.rarity}) · DESIGN · placeholder art`})()}</option>`).join('')}</select>
   ${sel('evo',[[0,'FORM 1'],[1,'FORM 2'],[2,'FORM 3']])}<button data-pv="shy">SHINY</button><button data-pv="x" class="cpx">CLOSE ✕</button></div>
   <div class="cpb">${sel('act',[['idle','IDLE'],['basic','BASIC'],['skill','SKILL'],['ult','ULTIMATE'],['pas','PASSIVE'],['evo','EVOLUTION'],['sum','SUMMON']])}<span class="cpsep"></span>${sel('sp',[[.25,'0.25x'],[.5,'0.5x'],[1,'1x'],[2,'2x']])}<button data-pv="pause">PAUSE</button><button data-pv="step">STEP ▸</button><button data-pv="rst">RESTART</button></div>
   <div class="cpb">${sel('tg',[['dbg','HITBOX/PIVOT/POINTS'],['noFx','HIDE VFX LAYER'],['auto','AUTO FIGHT'],['dum','DUMMIES ATTACK']])}<span class="cpi"></span></div>`;
@@ -3728,7 +3731,7 @@ function openPreview(){if(CPV)return;const ids=HIDS.slice();CPV={id:S.team[0]||i
   pvSync()};
  pvBuild();pvSync();let lt=performance.now(),fr=0;const fl=now=>{if(!CPV)return;fr++;if(now-lt>500){CPV.fps=fr*1000/(now-lt);fr=0;lt=now}pvTick();requestAnimationFrame(fl)};requestAnimationFrame(fl)}
 function pvSync(){const el=$('#cpv');if(!el)return;el.querySelectorAll('[data-pv]').forEach(b=>{const k=b.dataset.pv,v=b.dataset.v;b.classList.toggle('on',k==='evo'?+v===CPV.evo:k==='sp'?+v===CPV.sp:k==='tg'?!!PV[v]:k==='shy'?CPV.shy:k==='pause'?CPV.pause:false)})}
-function closePreview(){if(!CPV)return;const pb=CPV.prevB;CPV=null;const el=$('#cpv');if(el)el.remove();B=pb;buildCards();hud()}
+function closePreview(){if(!CPV)return;const pb=CPV.prevB;for(const id of CPV.tmp){delete HEROES[id];for(const k in SPR)if(k.startsWith(id))delete SPR[k]}CPV=null;const el=$('#cpv');if(el)el.remove();B=pb;buildCards();hud()}
 /* ---------- developer preview panel (#dev only; never shipped to players) ---------- */
 if(location.hash==='#dev'){const dp=document.createElement('div');dp.id='devp';dp.innerHTML=`<button class="dvt">DEV</button><div class="dvb" hidden>
  <h6>REVEAL PREVIEW</h6><div>${['R','E','L','M','S','Z'].map(k=>`<button data-dv="rv" data-k="${k}" style="--rc:${RCOL[k]}">${RAR[k]}</button>`).join('')}<button data-dv="rv" data-k="R" data-y="1" style="--rc:#ffe14d">SHINY</button><button data-dv="m10">x10 MIX</button></div>

@@ -1,0 +1,234 @@
+{
+ "id": "vex",
+ "name": "Vex",
+ "rarity": "M",
+ "element": "dark",
+ "role": "assassin",
+ "position": "front",
+ "weapon": "scythe",
+ "status": "DESIGN",
+ "identity": "Shadow reaper. Hunts the back line, bleeds targets, gains Shadow stacks on every kill that power his scythe, drains enemy energy and executes the wounded. Leaves shadow clones on ultimate.",
+ "presentation": "Mythic: animated dark aura, multi-stage ultimate timeline (vanish → clones → reap), screen dimming.",
+ "look": {
+  "hs": "hood",
+  "skin": "#e8d0c0",
+  "hair": "#2a1a3a",
+  "c1": "#1a1024",
+  "c2": "#c03aff",
+  "eye": "#ff3b5c",
+  "pants": "#140c1c"
+ },
+ "forms": [
+  "Night Stalker",
+  "Umbral Reaper",
+  "Eclipse Harvester"
+ ],
+ "ults": [
+  "Thousand Shadows",
+  "Umbral Harvest",
+  "Eclipse of Souls"
+ ],
+ "special": "Soul Hook",
+ "passive": "Reaper's Hunger",
+ "combat": {
+  "energy": {
+   "basic": 22,
+   "kill": 20
+  },
+  "basic": {
+   "target": "back",
+   "dur": 0.45,
+   "steps": [
+    {
+     "op": "dash",
+     "dur": 0.1,
+     "hold": 0.24,
+     "back": 0.14
+    },
+    {
+     "at": "impact",
+     "op": "hit",
+     "m": 0.6,
+     "n": 2,
+     "gap": 0.08,
+     "useStack": "soul",
+     "stackV": 0.12,
+     "st": {
+      "k": "bleed",
+      "t": 3,
+      "v": 0.18
+     }
+    },
+    {
+     "at": "impact",
+     "op": "fx",
+     "k": "slash",
+     "col": "#c03aff"
+    }
+   ]
+  },
+  "skill": {
+   "target": "lowest",
+   "dur": 0.5,
+   "steps": [
+    {
+     "op": "dash",
+     "dur": 0.08,
+     "hold": 0.3,
+     "back": 0.14
+    },
+    {
+     "at": "impact",
+     "op": "hit",
+     "m": 1.0,
+     "execute": 0.12,
+     "useStack": "soul",
+     "stackV": 0.12
+    },
+    {
+     "at": "impact",
+     "op": "energy",
+     "tg": "all",
+     "v": -15
+    },
+    {
+     "at": "impact",
+     "op": "fx",
+     "k": "cross",
+     "col": "#c03aff"
+    }
+   ]
+  },
+  "ult": [
+   {
+    "target": "all",
+    "dur": 1.0,
+    "steps": [
+     {
+      "op": "clone",
+      "t": 1.0,
+      "iv": 0.2,
+      "m": 0.25,
+      "target": "random",
+      "col": "#c03aff"
+     },
+     {
+      "at": 0.9,
+      "op": "hit",
+      "m": 0.6,
+      "tg": "all",
+      "st": {
+       "k": "bleed",
+       "t": 4,
+       "v": 0.2
+      }
+     }
+    ]
+   },
+   {
+    "target": "all",
+    "dur": 1.2,
+    "steps": [
+     {
+      "op": "clone",
+      "t": 1.2,
+      "iv": 0.18,
+      "m": 0.25,
+      "target": "lowest",
+      "col": "#c03aff"
+     },
+     {
+      "at": 1.0,
+      "op": "hit",
+      "m": 0.8,
+      "tg": "all",
+      "execute": 0.15
+     },
+     {
+      "at": 1.0,
+      "op": "energy",
+      "tg": "all",
+      "v": -25
+     }
+    ]
+   },
+   {
+    "target": "all",
+    "dur": 1.5,
+    "steps": [
+     {
+      "op": "fx",
+      "k": "flash",
+      "col": "#000000",
+      "v": 0.5
+     },
+     {
+      "op": "timeslow",
+      "t": 1.2,
+      "v": 0.4
+     },
+     {
+      "at": 0.1,
+      "op": "clone",
+      "t": 1.3,
+      "iv": 0.15,
+      "m": 0.3,
+      "target": "lowest",
+      "col": "#ff3b5c"
+     },
+     {
+      "at": 1.3,
+      "op": "hit",
+      "m": 1.2,
+      "tg": "all",
+      "execute": 0.2,
+      "useStack": "soul",
+      "stackV": 0.12
+     },
+     {
+      "at": 1.3,
+      "op": "fx",
+      "k": "cross",
+      "col": "#ff3b5c"
+     },
+     {
+      "at": 1.3,
+      "op": "shake",
+      "v": 10
+     }
+    ]
+   }
+  ],
+  "passive": {
+   "col": "#c03aff",
+   "triggers": [
+    {
+     "on": "kill",
+     "label": "+SOUL",
+     "target": "self",
+     "steps": [
+      {
+       "op": "stack",
+       "k": "soul",
+       "max": 10
+      }
+     ]
+    },
+    {
+     "on": "lowhp",
+     "below": 0.3,
+     "once": true,
+     "label": "VANISH",
+     "target": "self",
+     "steps": [
+      {
+       "op": "shield",
+       "tg": "self",
+       "hp": 0.25
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
