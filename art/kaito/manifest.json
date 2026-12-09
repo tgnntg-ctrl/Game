@@ -154,6 +154,7 @@
    },
    "charHeight": 125,
    "profile": "base_profile.png",
+   "face": "base_face.png",
    "faces": {
     "src": "base_faces.png",
     "size": 144,
@@ -347,6 +348,7 @@
    },
    "charHeight": 115,
    "profile": "evo_profile.png",
+   "face": "evo_face.png",
    "faces": {
     "src": "evo_faces.png",
     "size": 144,
@@ -530,6 +532,7 @@
    },
    "charHeight": 106,
    "profile": "max_profile.png",
+   "face": "max_face.png",
    "faces": {
     "src": "max_faces.png",
     "size": 144,
