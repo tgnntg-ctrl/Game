@@ -15,6 +15,7 @@
 | Animation | idle 4 frames + attack 4 frames (wind-up → slash/strike → follow-through → recover) with smear arcs in the element color |
 | 9 weapon types | katana, sword (crossguard), gauntlets, staff, scythe, club (mace), bow (draw, nock, release), gun (aim, muzzle flash, recoil), book (open pages, cast circle). New hairstyles bob and mohawk |
 | Hit / death | Hit = recoil tilt + white flash; death = fall backward pivoting at the feet + fade (transforms, not dedicated frames) |
+| Enemies | Rig v2 for every humanoid enemy and boss; new slimes with shading and squash/stretch |
 | Cut-in | The hero cut-in crop moved onto the face (rig v2); the boss shows full body instead of a cropped section |
 | Evolution forms | Normal / Evolved / Awakened differ in costume color, hair, accessories (horns, crown, mask, wings, halo) and weapon glow tiers. In battle, Evolved adds an aura and motes; Awakened adds an outline glow and a rotating sigil ring |
 | Cinematic queue | `qB()` queues banners so they don't overlap, skips duplicates, and pauses while a cut-in is showing |
@@ -28,7 +29,8 @@
 | At least one normal/evolved pair visibly different | PASS | Rin EVO vs Kaito normal in `battle_mixed_forms.png` |
 | Detailed arena (background + ambient + torches) | PASS (procedural) | same image |
 | Enemy wave + boss | PASS (mechanically) | `ultimate_cutin.png` |
-| Boss art at reference level | **FAIL** | The cut-in now shows the full body (`boss_cutin.png`), but the boss is still a legacy sprite, not rig v2 or hand-drawn |
+| Bosses and enemies on the same rig as heroes | PASS (procedural) | All 5 bosses + raid boss + 15 enemy types use rig v2. Bosses have a heavier build, spiked pauldrons, large horns and glowing eyes. Slimes are redrawn with 4-tone shading, gloss and 8 squash/stretch frames — `boss_cutin.png`, `battle_enemies.png` |
+| Boss art at reference level | **BLOCKED** | Still code-drawn; needs a hand-drawn boss sprite sheet |
 | Ultimate cut-in + banners that don't overlap | PASS | `ultimate_cutin.png` → `skill_vfx.png` (banner waits until the cut-in ends) |
 | Distinct signature VFX per hero | PARTIAL | There are many VFX types (beam/nova/eclipse/meteor…), but they aren't designed specifically for each of the 4 heroes |
 | hit / death animations | PARTIAL | Uses transforms (recoil, fall-down), not dedicated frames |
