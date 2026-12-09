@@ -92,7 +92,8 @@ def key_dist(rgb, key):
     return np.sqrt(((rgb - np.array(key)) ** 2).sum(-1))
 
 
-def remove_key(rgba, key_name, tol=110, strict=40):
+def remove_key(rgba, key_name, tol=110, strict=40, palette_green=False):
+    """palette_green: the character spec palette contains green -> never treat enclosed green as background."""
     """Flood fill from the border through key-like pixels only. Returns rgba, report."""
     key = KEYS[key_name]; rgb = rgba[..., :3].astype(np.float32)
     d = key_dist(rgb, key)
@@ -106,7 +107,8 @@ def remove_key(rgba, key_name, tol=110, strict=40):
     for L in range(1, n + 1):
         if L in edge_labels: continue
         m = lab == L
-        if (d[m] < strict).mean() > .9:
+        gnm = (rgb[..., 1] - np.maximum(rgb[..., 0], rgb[..., 2]))[m]
+        if (d[m] < strict).mean() > .9 or (not palette_green and np.median(gnm) > 80 and (gnm > 40).mean() > .9):
             bg |= m; rep['enclosed_pure'] += 1; rep['enclosed_pure_px'] += int(m.sum())
         else:
             rep['ambiguous'] += 1; rep['ambiguous_px'] += int(m.sum())
@@ -393,7 +395,7 @@ def process_asset(A, base):
 def R(res, detail=''): return {'result': res, 'detail': detail}
 
 
-def qc_strip(path, a, kind='sprite', aid=None, loop_jitter_px=2):
+def qc_strip(path, a, kind='sprite', aid=None, loop_jitter_px=2, forbid_green=False):
     """Technical QC for one animation strip (installed or freshly processed). Returns {check: {result, detail}}."""
     q = {}
     try:
@@ -427,6 +429,9 @@ def qc_strip(path, a, kind='sprite', aid=None, loop_jitter_px=2):
     m_sp = (np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] > 80)
     sp = int((edge & (g_sp | m_sp)).sum()); tot = int(edge.sum()) or 1
     q['edge_color_spill'] = R('PASS' if sp / tot < .01 else 'FAIL', f'{sp}/{tot} edge px key-tinted ({sp / tot:.2%})')
+    if forbid_green:   # character palette has no green: any green-hued visible pixel is key residue
+        gh = int((op & (al >= 16) & ((rgb[..., 1] - np.maximum(rgb[..., 0], rgb[..., 2])) > 40)).sum())
+        q['green_hue_residue'] = R('PASS' if gh == 0 else 'FAIL', f'{gh} visible green-hued px (palette has no green)')
     semi = int(((al > 0) & (al < 255)).sum())
     if kind == 'sprite':
         q['semi_transparent_px'] = R('PASS' if semi == 0 else 'WARN', f'{semi} px (pixel-art sprites should be hard alpha)')

@@ -5,13 +5,15 @@ KAITO: original premium anime pixel idle RPG. Single-file game `index.html`, Tha
 ## Read first (in order)
 1. `docs/MASTER_SPEC.md` — constraints + status (digest). Verbatim user directives in `docs/spec/01..05` win on conflict.
 2. `docs/ROADMAP.md` — what's next.
-3. `docs/REPORT.md` — latest audit, UI direction per window, VFX/summon plan, Gemini asset list, test results.
-4. `docs/COMBAT_KIT_SPEC.md` — combat engine (ops, statuses, triggers, determinism rules).
-5. `docs/CHARACTER_ASSET_SPEC.md`, `docs/ASSET_REQUESTS.md` — art specs and requests.
+3. `docs/ASSET_PIPELINE.md` — character ZIP import (Brikk benchmark).
+4. `docs/REPORT.md` — latest audit, UI direction per window, VFX/summon plan, Gemini asset list, test results.
+5. `docs/COMBAT_KIT_SPEC.md` — combat engine (ops, statuses, triggers, determinism rules).
+6. `docs/CHARACTER_ASSET_SPEC.md`, `docs/ASSET_REQUESTS.md` — art specs and requests.
 
 ## Hard rules
 - Talk to the user in Thai. Original IP only — no franchise characters.
-- Never overwrite `art/kaito/` or `art/rook/` (approved masters). Do not generate character images; request them (`tools/gen_requests.py`).
+- Roster is **Brikk only** (user directive, 2026-12): `art/kaito`, `art/rook` and the design roster were removed; they live in git history and branch `backup/pre-brikk-only`. Brikk (`art/brikk/`) is the production benchmark for the next 49 characters.
+- Never modify `raw/<id>/` (original deliveries). Do not generate character images; import delivered ZIPs with `tools/import_character.py`.
 - Keep hero IDs stable; preserve save data (`localStorage` `psc_save_v1`). Dev/preview tools must not write the save.
 - Gameplay must be deterministic w.r.t. visuals: no `Math.random` in visual code (use `VR`), damage via sim-time `evAt`, wave end on `!simBusy()`.
 - Do not fake test results. Mark NOT TESTED / BLOCKED.
@@ -21,7 +23,7 @@ KAITO: original premium anime pixel idle RPG. Single-file game `index.html`, Tha
 ```bash
 python3 -I tools/build_packs.py --check     # validate art packs + combat kits
 python3 -I tools/build_packs.py             # rebuild art/packs.js
-python3 -I tools/build_design.py            # rebuild design roster → art/design_roster.js
+python3 -I tools/import_character.py <zip> --id <id> [--element ice --role tank] [--force]   # import a character ZIP
 python3 -I tools/gen_requests.py            # rebuild docs/ASSET_REQUESTS.{md,json}
 ```
 

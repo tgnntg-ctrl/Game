@@ -20,6 +20,8 @@ Status keys: DONE · IN PROGRESS · TODO · WAITING ART · BLOCKED. Update this 
 
 ## B. Next 5 tasks for the next engineer (in order)
 
+0. Import character 002 with `tools/import_character.py` (same steps as Brikk, `docs/ASSET_PIPELINE.md`); write its `combat` + `motion` in `art/<id>/pack.json`; run `tests/tbrikk.js` adapted to the new id.
+
 1. Ultimate cut-in queue (gameplay fires immediately; only presentation queues). Test with `tdet.js`-style determinism.
 2. Save `ver` field + migration function; test old save loads unchanged.
 3. Summon cinematic timeline engine with procedural beats per tier; keep result-before-animation rule.
@@ -32,8 +34,8 @@ Rule: every character has one hook nobody else has. Distribution target: R 14, E
 
 | # | ID | Tier | Element / role | Unique hook | Status |
 |---|---|---|---|---|---|
-| 1 | kaito | R | wind / swordsman | marks on basic, Quick Draw detonates; every 3rd basic is a piercing gust | SHIPPED (art) |
-| 2 | rook | R | earth / tank | armor-break stacks, every 4th basic stuns; shield then detonate armor | SHIPPED (art) |
+| 1 | brikk | R | crystal (ice) / tank | hop smash; Crystal Fortress self-shield + guard + piercing shards; Crystal Bastion front AoE stun + team barrier; Bastion Temper DEF stacks | SHIPPED (benchmark) |
+| — | kaito, rook | R | — | removed from the game by user directive (git history) | REMOVED |
 | 3 | mirei | E | ice / archer | ricochet arrows; freeze on 3rd bounce | DESIGN |
 | 4 | seren | L | light / healer | shields scale with missing HP; cooldown reduction for team | DESIGN |
 | 5 | vex | M | dark / assassin | targets back line; soul stacks → clones → execute; drains energy | DESIGN |

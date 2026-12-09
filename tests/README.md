@@ -12,10 +12,12 @@ cd tests && OUT=/tmp node tdet.js
 
 | file | checks | pass condition |
 |---|---|---|
-| te2.js | page loads with packs + design roster | prints `[]` (no console errors) |
+| te2.js | page loads with packs | prints `[]` (no console errors) |
 | tdet.js | seeded 40 s battle, effects quality LOW vs ULTRA | `SAME true` |
-| tkit.js | Kaito/Rook ultimates for all forms, marks / armor break / detonation | `ERR []` + screenshots in $OUT |
+| tbrikk.js | Brikk real battle: hop/attack timing, skill shield+shards, ult AoE+team barrier, hit, guard, death, victory, GIF frames (`gif_*.png`) | `ERR []`, `damageAt` ≈ `predictedImpact`, `cancelled []` |
+| tbrikk_ui.js | starter, collection card, detail portrait, summon reveal | `ERR []`, `saveSame true` |
+| tperf.js | 10-min soak heap + ms/frame per effects quality | heap flat, `ERR []` |
 | tpv.js | Character Preview Tool does not change the save | `save keys changed ... []` |
-| tds.js | 6 representative characters × 3 forms: basic / skill / ult each produce different mechanics | one line per character; only `lastSeen` may differ |
+| tds.js | each installed character × 3 forms: basic / skill / ult produce different mechanics; preview does not change the save | one line per character; only `lastSeen` may differ |
 
 Tests use the `#dev` hash, which exposes `window.DEV` (getters for S, B, HEROES and helpers). Never ship features that depend on `DEV`.

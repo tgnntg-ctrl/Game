@@ -202,3 +202,31 @@ Implementation: a `cine` timeline in the same format as combat timelines (steps 
 5. Summon cinematic is not yet distinct per tier (only hint beams + spotlight).
 6. `index.html` is ~630 KB single file; module split recommended before more engineers join.
 7. Shiny is a palette shift (skin shifts too) until `*_shiny.png` arrives.
+
+## 8. First character integration — 001 Brikk (2026-12-09)
+
+Roster reduced to Brikk only (user directive). Kaito, Rook and the 49-entry design roster were removed from the game; they remain in git history and branch `backup/pre-brikk-only`. Old saves load: unknown hero IDs move to `S.retired`, the team falls back to installed heroes, the starter screen shows Brikk.
+
+Pipeline and QC: `docs/ASSET_PIPELINE.md`. Media: `docs/media/brikk_*.png`, `docs/media/brikk_combat.gif` (built from 100 real-battle canvas frames; a video recording was not possible in the headless container).
+
+| test | result |
+|---|---|
+| `tbrikk.js` roster | `["brikk"]`; no requests for cancelled sheets or removed characters; no HTTP 4xx |
+| basic hop + smash | damage at 0.45 s vs predicted 0.44 s (1 frame); lift peaks 17.6 px; returns to dx 0 |
+| skill | shield 25, guard +0.15 (total 0.23 incl. passive), Temper 1, both enemies on the line damaged |
+| ult | both front enemies damaged + stunned, team shield applied, barrier VFX visible |
+| hit / guard / death / victory | knockback 0.16 s + flash; shield absorbs with reduced knockback (0.9) + BLOCK; 8-step dissolve alpha 1 → 0; victory reached |
+| `tbrikk_ui.js` | card, detail and summon reveal use the anime portrait (`base_face` / `base_profile`); preview summon does not change the save |
+| `tdet.js` | LOW vs ULTRA `SAME true` (40 s and 150 s runs) |
+| `te2.js` / `tpv.js` / `tds.js` | `[]` / save keys unchanged / only `lastSeen` differs |
+
+Fixes found while testing:
+- **Determinism**: the SFX noise generator used the gameplay RNG and is throttled by wall-clock time, so results changed run to run. Now uses the visual RNG (`VR`) and `SFX.play` is wrapped by `vis()`.
+- **Rectangle on ult**: `circleFx` drew the cast light column with `fillRect` (a visible translucent box). Now a tapered beam with soft horizontal falloff.
+- Sprite VFX ignored their `blend` (everything was additive); `sprVfx` and the new `vfx` op read blend/fps from `forms.json`.
+
+Known issues / not done:
+- Per-rarity summon cinematic is still the existing generic reveal (NOT DONE).
+- Element: spec says "Earth / Crystal"; the game has no earth element, mapped to `ice`.
+- Evolution forms 2–3 reuse the base art (only base art was delivered).
+- Real-device FPS: NOT TESTED (headless only). Atlas packing not used in game (sheets load individually).

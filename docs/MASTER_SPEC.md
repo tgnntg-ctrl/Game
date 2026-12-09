@@ -19,7 +19,7 @@ Original premium anime pixel-art idle auto-battler RPG, Thai UI, PC + phone land
 ## 2. Hard constraints (never break)
 
 1. **Original IP only.** No franchise characters, names, logos or look-alikes.
-2. **Approved Character Masters are frozen**: `art/kaito/`, `art/rook/`. Never overwrite or regenerate them. Claude does not create character images; art comes from the external team (Gemini prompts in `docs/ASSET_REQUESTS.md`).
+2. **Roster = Brikk only** (2026-12 directive; Kaito/Rook removed, kept in git history + `backup/pre-brikk-only`). Raw deliveries in `raw/<id>/` are never modified; imported output lives in `art/<id>/`. Claude does not create character images; art comes from the external team (Gemini prompts in `docs/ASSET_REQUESTS.md`).
 3. **Character IDs are stable.** Renaming requires a mapping and a save migration.
 4. **Save data must be preserved** across updates. Dev tools / previews must not write to the save.
 5. **Determinism:** effects quality, FPS, speed, reduced motion and skipping cinematics must not change gameplay results (rules: `docs/COMBAT_KIT_SPEC.md §7`).

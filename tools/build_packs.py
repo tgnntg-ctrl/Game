@@ -16,9 +16,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, 'art')
 RAR = {'R','E','L','M','S','Z'}; ELS = {'fire','ice','nature','light','dark','storm'}
 ROLES = {'dps','fighter','ranged','assassin','tank','heal','mage'}; FX = {'slash','orb','nova','pillar','beam','eclipse','lightning','meteor','heal','multi','dragon','domain','beast'}
-REQ_ANIMS = ['idle','attack','skill']; OPT_ANIMS = ['run','skill2','fidget','evolve','hurt','defeat','victory']
+# V7 (docs/spec/07): required = idle(4+), attack(3+), skill(4+), ultimate(4+). Legacy packs name skill 'skill2' and the
+# ultimate 'skill'; V7 packs use 'skill' + 'ult'. Cancelled sheets (walk/run/dash/hit/guard/death/victory/...) are never required.
+MIN_FR = {'idle': 4, 'attack': 3, 'skill': 4, 'ult': 4}
+CANCELLED = {'walk','run','dash','jump','hit','hurt','guard','death','defeat','victory','dodge','knockback','return'}
+def v7_roles(an):
+    return ({'idle':'idle','attack':'attack','skill':'skill','ult':'ult'} if 'ult' in an
+            else {'idle':'idle','attack':'attack','skill':'skill2','ult':'skill'})
 REQ_POINTS = ['hitbox','hit','weapon','cast']
-KOPS_OK = {'dash','pose','hit','proj','aoe','status','detonate','shield','heal','buff','energy','cdm','stack','gravity','timeslow','clone','transform','stop','shake','fx','text'}
+KOPS_OK = {'dash','pose','hit','proj','aoe','status','detonate','shield','heal','buff','energy','cdm','stack','gravity','timeslow','clone','transform','stop','shake','fx','text','sfx','vfx'}
 TRIG_OK = {'start','hit','crit','kill','hurt','dodge','lowhp'}
 
 def check_tl(errs, pid, name, tl):
@@ -74,8 +80,10 @@ def validate(p, d, errs):
     art = p.get('art', {}); base = os.path.join(ROOT, art.get('base', f'art/{pid}/'))
     for i, F in enumerate(art.get('forms', [])):
         an = F.get('anims', {})
-        for a in REQ_ANIMS:
-            if a not in an: err(errs, pid, f'form {i}: required anim "{a}" missing')
+        for role, a in v7_roles(an).items():
+            if a not in an:
+                if role in ('idle', 'attack') or (role == 'ult' and 'skill' not in an): err(errs, pid, f'form {i}: required V7 anim "{role}" (file key "{a}") missing')
+            elif an[a].get('frames', 0) < MIN_FR[role]: err(errs, pid, f'form {i}: {role} has {an[a].get("frames")} frames, V7 minimum {MIN_FR[role]}')
         for a, A in an.items():
             check_img(errs, pid, os.path.join(base, A['src']), A.get('fw'), A.get('fh'), A.get('frames'))
             if not (0 <= A.get('ax', -1) <= A.get('fw', 0) and 0 <= A.get('ay', -1) <= A.get('fh', 0)): err(errs, pid, f'form {i} {a}: anchor outside frame')

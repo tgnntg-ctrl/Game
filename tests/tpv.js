@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});const E=[];p.on('pageerror',e=>E.push(e.stack.split('\n').slice(0,3).join(' | ')));
 await p.goto('http://localhost:8765/index.html#dev');await p.waitForTimeout(1500);await p.evaluate(()=>{DEV.S.tut=1});
-for(let i=0;i<2;i++)await p.locator('[data-pk]').nth(i).click();await p.click('text=เริ่มผจญภัย');await p.waitForTimeout(800);await p.evaluate(()=>{const st=document.querySelector('#story');if(st)st.hidden=true;DEV.storyOff=false;DEV.S.set.cutin=false});
+{const n=await p.locator('[data-pk]').count();for(let i=0;i<Math.min(2,n);i++)await p.locator('[data-pk]').nth(i).click()}await p.click('text=เริ่มผจญภัย');await p.waitForTimeout(800);await p.evaluate(()=>{const st=document.querySelector('#story');if(st)st.hidden=true;DEV.storyOff=false;DEV.S.set.cutin=false});
 await p.waitForTimeout(1500);
 await p.click('#devp .dvt');await p.click('[data-dv=cpv]');const before=await p.evaluate(()=>JSON.stringify(DEV.S));await p.waitForTimeout(600);await p.screenshot({path:(process.env.OUT||'/tmp')+'/'+'pv0.png'});
 await p.click('[data-pv=act][data-v=basic]');await p.waitForTimeout(300);await p.screenshot({path:(process.env.OUT||'/tmp')+'/'+'pv1.png'});
@@ -8,7 +8,7 @@ await p.click('[data-pv=sp][data-v="0.25"]');await p.click('[data-pv=act][data-v
 for(let i=0;i<5;i++)await p.click('[data-pv=step]');await p.click('[data-pv=pause]');await p.click('[data-pv=sp][data-v="1"]');
 await p.click('[data-pv=evo][data-v="2"]');await p.click('[data-pv=act][data-v=ult]');await p.waitForTimeout(900);await p.screenshot({path:(process.env.OUT||'/tmp')+'/'+'pv3.png'});
 await p.click('[data-pv=act][data-v=pas]');await p.waitForTimeout(400);await p.click('[data-pv=shy]');await p.waitForTimeout(300);await p.screenshot({path:(process.env.OUT||'/tmp')+'/'+'pv4.png'});
-await p.selectOption('#cpv .cps','rook');await p.click('[data-pv=act][data-v=ult]');await p.waitForTimeout(700);await p.screenshot({path:(process.env.OUT||'/tmp')+'/'+'pv5.png'});
+await p.selectOption('#cpv .cps','brikk');await p.click('[data-pv=act][data-v=ult]');await p.waitForTimeout(700);await p.screenshot({path:(process.env.OUT||'/tmp')+'/'+'pv5.png'});
 await p.click('[data-pv=tg][data-v=auto]');await p.click('[data-pv=tg][data-v=dum]');await p.waitForTimeout(4000);await p.screenshot({path:(process.env.OUT||'/tmp')+'/'+'pv6.png'});
 const after=await p.evaluate(()=>JSON.stringify(DEV.S));await p.click('[data-pv=x]');await p.waitForTimeout(500);
 const A=JSON.parse(before),Z=JSON.parse(after);const diff=Object.keys(Z).filter(k=>JSON.stringify(A[k])!==JSON.stringify(Z[k]));console.log('save keys changed during preview session:',diff);for(const k of diff)console.log(k,JSON.stringify(A[k]).slice(0,300),'=>',JSON.stringify(Z[k]).slice(0,300));
