@@ -105,6 +105,32 @@ def save(im, fn):
     """256-colour palette PNG with alpha (keeps the art, ~3x smaller)"""
     im.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(os.path.join(OUT, fn), optimize=True)
 
+def own_slices(band, cs):
+    """cut a keyed row into frames by ownership instead of hard cell walls:
+    each connected shape belongs to the frame whose cell holds its centroid and
+    is kept whole (up to the neighbouring cells), so VFX that reach past the
+    midpoint are not cut, and pieces of the neighbour frames are left out.
+    A shape wider than ~1.6 cells (two frames fused together) is split at the walls."""
+    al = band[..., 3] > 30
+    lab, n = ndimage.label(al, structure=np.ones((3, 3)))
+    owner = np.full(n + 1, -1)
+    W = band.shape[1]
+    bounds = np.array([L for L, R in cs] + [cs[-1][1]])
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        xs = np.where((lab[sl] == k).any(0))[0] + sl[1].start
+        cx = (xs.min() + xs.max()) / 2; i = int(np.clip(np.searchsorted(bounds, cx, 'right') - 1, 0, len(cs) - 1))
+        if xs.max() - xs.min() <= 1.6 * (cs[i][1] - cs[i][0]): owner[k] = i
+    own = owner[lab]                       # -1 = shared / background
+    out = []
+    for i, (L, R) in enumerate(cs):
+        WL = cs[i - 1][0] if i else 0; WR = cs[i + 1][1] if i < len(cs) - 1 else W
+        sub = band[:, WL:WR].copy(); o = own[:, WL:WR]; x = np.arange(WL, WR)[None, :]
+        incell = (x >= L) & (x < R)
+        keep = (o == i) | ((o == -1) & incell)
+        sub[~keep] = 0
+        out.append((sub, WL))
+    return out
+
 # ---------------------------------------------------------------- sheets
 def load(rel):
     return np.array(Image.open(os.path.join(SRC, rel)).convert('RGB'))
@@ -122,9 +148,8 @@ def slice_row(rgb, y0, y1, centers, fit=True):
         foot.append(rows.max() if len(rows) else None)
     fv = [f for f in foot if f is not None]; gy = int(np.median(fv)) if fv else (y1 - y0) - 4
     out = []
-    for i, (L, R) in enumerate(cs):
-        rgba = clean(key(rgb[y0:y1, L:R]))
-        out.append((rgba, float(xs[i] - L), float(gy)))
+    for i, (sub, WL) in enumerate(own_slices(key(rgb[y0:y1]), cs)):
+        out.append((sub, float(xs[i] - WL), float(gy)))
     return out
 
 def char_height(fr):
@@ -297,7 +322,7 @@ for form, F in FORMS.items():
     for vn, (y0, y1), anc in zip(VFX_ROWS[form], vb, VFX_ANCHOR[form]):
         cs = even_centers(vx.shape[1], 8); fr = []
         cl = cells(cs, vx.shape[1])
-        for (L, R) in cl:
+        for (L, R) in cl:      # VFX art is not centred in its grid cell: plain cells + fragment cleanup
             c = clean(key(vx[y0:y1, L:R]))
             fr.append((c, (R - L) / 2, (y1 - y0) / 2 if anc == 'center' else float(y1 - y0)))
         p = pack(fr, f'{form}_vfx_{vn}'); p['fps'] = 16; p['anchor'] = anc
