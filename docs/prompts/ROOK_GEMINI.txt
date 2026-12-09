@@ -86,8 +86,20 @@ MAX: amethyst crystal shards, purple-gold light beams, expanding shockwave rings
 DESIGN BRIEF: restate the moves and the effect style above in your own words per form. Never change it.
 
 RULES FOR ALL IMAGES
-STYLE: high-detail chibi pixel art, modern mobile pixel RPG. Clean dark outline around the whole silhouette.
-Flat even light from the upper left. Crisp edges. Always the highest resolution available (4K).
+STYLE — TRUE PIXEL ART (most important style rule; this is a pixel-art game):
+- Real retro-style pixel art like a 16-bit / modern indie pixel RPG sprite. NOT painted, NOT anime
+  illustration, NOT smooth digital art, NOT vector.
+- Draw each character as a small sprite about 64 pixels tall (head to toe), then show it enlarged so every
+  sprite pixel is a clearly visible, perfectly square, hard-edged block (about 8x8 screen pixels each).
+  All blocks are the same size and line up on one invisible grid.
+- Limited palette: about 16-24 flat colors per form. Shading is done with 2-3 flat color steps
+  (dark / mid / light), never with soft gradients, airbrush, blur or painted texture.
+- No anti-aliasing, no smooth curves, no blended edges: curves are stair-stepped pixel lines.
+- A 1-pixel (one block) dark outline around the whole silhouette and major shapes.
+- Eyes, mouth and details are made of a few clear pixels, readable at small size.
+- Chibi proportions (about 2.5 heads tall), but rendered as pixel art.
+- Effects (black images) are also pixel art: blocky square pixels, flat color steps, stair-stepped edges.
+- Flat even light from the upper left. Output at the highest resolution available (4K).
 DESIGN LOCK: each form looks exactly the same in every image: face, hair, outfit, colors, accessories, weapon.
 ANATOMY: about 2.5 heads tall; same character size in every frame of a sheet and across all sheets;
 exactly 1 head, 2 arms, 2 legs; left and right limbs the same length; relaxed fingertips reach mid-thigh and
@@ -136,6 +148,8 @@ IMAGE 10 — SIGNATURE SHEET. 16:9, GREEN. 3 rows × 6 columns, the same scale a
   Frame 1 starts from that form's idle pose and frame 6 returns to it.
 
 SELF-CHECK (before showing every image)
+[ ] TRUE PIXEL ART: square hard-edged pixel blocks on one grid, limited flat palette, no soft shading,
+    no painted or smooth look (if it looks like an illustration, redraw it)
 [ ] right number of rows and columns; every figure/effect alone in its cell, nothing touching
 [ ] background is the required flat color, no shadow, floor, gradient, text or border
 [ ] green images: character only, facing right, no effects
