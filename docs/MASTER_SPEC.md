@@ -52,6 +52,8 @@ Tiers must differ by **shape and motion**, not only colour (spec 03 §7).
   Rook R is the tank reference (armor break, quake, shields).
 - Effects quality LOW/MED/HIGH/ULTRA (`S.set.fxq`), reduced motion (`S.set.rmo`), skip ult cut-in (`S.set.cutin`), skip summon animation (`S.set.skipAnim`).
 
+- Enemies are always heroes from the roster (V8, `docs/spec/08`); no monster roster. Motion profiles per character/skill (V9, `docs/spec/09`).
+
 ## 5. Art pipeline
 
 `docs/spec/02_*`, `docs/CHARACTER_ASSET_SPEC.md`, `docs/ASSET_INTAKE.md`, `docs/ANIMATION_SPEC.md`.
@@ -64,6 +66,8 @@ Requests: `tools/gen_requests.py` → `docs/ASSET_REQUESTS.{md,json}`. Intake: d
 | Battle loop, waves, boss, energy, ult | DONE |
 | Unique combat kit engine + statuses + passives | DONE |
 | 50 unique characters | 7 / 50 have unique kits (Kaito, Rook with art; Mirei, Seren, Vex, Oboro, NULL design-only) |
+| Enemies = heroes (V8 generator, tiers, budget, caps, ult gap, boss phases, Enemy Lab, batch sim) | DONE (`docs/ENEMY_SYSTEM.md`) |
+| Motion system V9 (16 styles, per-slot profiles, cinematic lock, Motion Preview) | DONE (`docs/MOTION_SYSTEM.md`) |
 | Effects quality + reduced motion + skips | DONE |
 | Character Preview Tool | DONE |
 | Shiny | DONE (palette shift until shiny art arrives) |

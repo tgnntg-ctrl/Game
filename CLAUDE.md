@@ -6,7 +6,8 @@ KAITO: original premium anime pixel idle RPG. Single-file game `index.html`, Tha
 1. `docs/MASTER_SPEC.md` — constraints + status (digest). Verbatim user directives in `docs/spec/01..05` win on conflict.
 2. `docs/ROADMAP.md` — what's next.
 3. `docs/ASSET_PIPELINE.md` — character ZIP import (Brikk benchmark).
-4. `docs/REPORT.md` — latest audit, UI direction per window, VFX/summon plan, Gemini asset list, test results.
+4. `docs/ENEMY_SYSTEM.md`, `docs/MOTION_SYSTEM.md` — V8 enemies + V9 motion.
+5. `docs/REPORT.md` — latest audit, UI direction per window, VFX/summon plan, Gemini asset list, test results.
 5. `docs/COMBAT_KIT_SPEC.md` — combat engine (ops, statuses, triggers, determinism rules).
 6. `docs/CHARACTER_ASSET_SPEC.md`, `docs/ASSET_REQUESTS.md` — art specs and requests.
 
@@ -38,6 +39,8 @@ Tests: `tests/README.md` (Playwright, headless Chromium preinstalled; do not run
 - Data: `HEROES`, `HIDS`, packs from `art/packs.js` (`HEROES[id].pack`, `.combat`).
 - Battle: `newB`, `startStage`, `update(dt)`, `unitTick`, `basic`, `castSkill`, `hit`, `kill`, `stageClear`, `render`.
 - Combat Kit Engine: search `Combat Kit Engine` (`KOPS`, `runKit`, `kitOn`, `kTarget`, `addStatus`, `evAt`, `cevTick`, `simBusy`).
+- Enemies (V8, `docs/ENEMY_SYSTEM.md`): `genEnemyTeam`, `mkFoeHero`, `placeFoes`, `ETIER`, `phaseTick`, `eUltOk`, Enemy Lab `openELab`, `simBattle`, `eBatch`. No monster roster: enemies are heroes.
+- Motion (V9, `docs/MOTION_SYSTEM.md`): `MSTYLES`, `motOf`, `motionDash`, `motionImpact`, `dashTick`, `cineOk`; profiles in `pack.motion`.
 - Windows: `openM(p)` → `rp()` maps page key → `pXxx()` renderer.
 - Summon: `summon()` (result + save first) → `playGacha` presentation. Shiny: `shyRate`, `shyTex`.
 - Victory: `showVictory`. Preview tool: `openPreview` / `CPV`. Settings: `pSettings` (`fxq`, `rmo`, `cutin`, `skipAnim`).

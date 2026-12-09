@@ -51,6 +51,28 @@ def check_combat(errs, pid, c):
 
 def err(errs, pid, msg): errs.append(f'[{pid}] {msg}')
 
+# V9 motion rules (docs/spec/09): every hero has a profile; uniqueness grows with rarity.
+MSTYLES = {'dash','hop','jump','slam','blink','teleport','charge','combo','float','stand','proj','cast','area','transform','manifest','pose'}
+MFIELDS = {'st','antic','dash','atk','hold','ret','retm','rec','stop','shake','hop','lift','gap','speed','path','squash','trail','cam','zoom','camT','slow','slowT',
+           'sfx','sfxk','vfx','proj','face','anim','tscale','charge','hits','recoil','post','cine','sig','request','basic','skill','ult'}
+def check_motion(p, errs, warns):
+    pid, r, M = p.get('id'), p.get('rarity'), p.get('motion')
+    if not isinstance(M, dict): err(errs, pid, 'V9: pack.motion profile missing'); return
+    for k in M:
+        if k not in MFIELDS: warns.append(f'[{pid}] motion: unknown field {k}')
+    styles = {}
+    for slot in ('basic', 'skill', 'ult'):
+        S = dict(M); S.pop('basic', None); S.pop('skill', None); S.pop('ult', None); S.update(M.get(slot) or {})
+        if S.get('st') not in MSTYLES: err(errs, pid, f'V9: motion {slot}.st "{S.get("st")}" not in {sorted(MSTYLES)}')
+        styles[slot] = S.get('st')
+    if r in ('E', 'L') and len(set(styles.values())) < 2: err(errs, pid, f'V9: {r} needs at least 2 different motion styles across basic/skill/ult, got {styles}')
+    if r in ('M', 'S', 'Z'):
+        if len(set(styles.values())) < 3: err(errs, pid, f'V9: {r} needs 3 different motion styles, got {styles}')
+        if not (M.get('ult') or {}).get('cine'): err(errs, pid, f'V9: {r} needs ult.cine (cinematic ultimate presentation)')
+        if not M.get('sig'): err(errs, pid, f'V9: {r} needs motion.sig (signature motion description)')
+    if not M.get('sig'): warns.append(f'[{pid}] motion.sig empty (signature description)')
+    return styles
+
 def check_img(errs, pid, path, fw=None, fh=None, frames=None):
     if not os.path.isfile(path): err(errs, pid, f'missing file {os.path.relpath(path, ROOT)}'); return
     if Image is None or fw is None: return
@@ -94,15 +116,21 @@ def validate(p, d, errs):
     if sm: check_img(errs, pid, os.path.join(base, sm))
 
 def main():
-    errs, packs = [], []
+    errs, packs, warns, reqs = [], [], [], []
     for fn in sorted(glob.glob(os.path.join(ART, '*', 'pack.json'))):
         d = os.path.dirname(fn); p = json.load(open(fn, encoding='utf-8'))
         if p.get('formsFile'):
             p.setdefault('art', {})['forms'] = json.load(open(os.path.join(d, p.pop('formsFile')), encoding='utf-8'))
             p['art'].setdefault('base', os.path.relpath(d, ROOT).replace(os.sep, '/') + '/')
         p.pop('$schema', None)
-        validate(p, d, errs); packs.append(p)
+        validate(p, d, errs); st = check_motion(p, errs, warns); packs.append(p)
+        for rq in (p.get('motion') or {}).get('request') or []: reqs.append(dict(rq, character=p.get('id')))
+        print(f"motion {p.get('id')} ({p.get('rarity')}): {st}")
+    for w in warns: print('WARN', w)
     for e in errs: print('ERROR', e)
+    # V9: special poses that the engine cannot make are requested per item (Gemini), never by default
+    json.dump({'generated_by': 'tools/build_packs.py', 'rule': 'docs/spec/09: request only poses the engine cannot synthesise', 'requests': reqs},
+              open(os.path.join(ROOT, 'docs', 'MOTION_ASSET_REQUESTS.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print(f'{len(packs)} pack(s), {len(errs)} error(s)')
     if '--check' in sys.argv: sys.exit(1 if errs else 0)
     if errs: sys.exit(1)

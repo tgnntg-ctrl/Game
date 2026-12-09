@@ -9,7 +9,8 @@ Status keys: DONE · IN PROGRESS · TODO · WAITING ART · BLOCKED. Update this 
 | P0 | Foundations | pack pipeline, validator, approved masters imported, dev panel, tests in `tests/` | DONE |
 | P1 | Vertical slice look | shiny; victory screen; reveal beams; combat kit engine; effects quality; preview tool | DONE |
 | P1 | Vertical slice art | parallax dojo, 9-slice UI, rarity frames, VFX sheets, summon art, boss (`docs/ASSET_REQUESTS.md` P1) | WAITING ART |
-| P2 | Combat feel | ult cut-in queue; typed damage numbers + cap; boss phases + telegraphs; texture VFX player w/ fallback | TODO |
+| P2 | Hero-vs-hero enemies + motion | V8 enemy generator, boss variants, Enemy Lab, batch sim; V9 motion profiles + preview (`docs/ENEMY_SYSTEM.md`, `docs/MOTION_SYSTEM.md`) | DONE |
+| P2 | Combat feel | ult cut-in queue; typed damage numbers + cap; boss telegraphs; texture VFX player w/ fallback | TODO |
 | P2 | Data safety | save `ver` + migrations; offline clock guard | TODO |
 | P3 | Summon | per-tier cinematic timeline (R…Z + shiny, `docs/REPORT.md §5`); history; reveal replay in Collection | PARTIAL |
 | P4 | Heroes UX | details Kit tab with mini-preview; team presets; compare; favourites; formation drag-swap | TODO |

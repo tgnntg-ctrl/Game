@@ -411,7 +411,48 @@
   "stop": 0.05,
   "ret": 0.2,
   "rec": 0.12,
-  "hop": 18
+  "hop": 18,
+  "squash": 0.08,
+  "vfx": "target",
+  "proj": "weapon",
+  "face": "target",
+  "basic": {
+   "st": "hop",
+   "shake": 2,
+   "trail": "weapon",
+   "sfx": 0.27,
+   "sfxk": "hit"
+  },
+  "skill": {
+   "st": "area",
+   "antic": 0.16,
+   "lift": 3,
+   "shake": 3,
+   "squash": 0.06,
+   "vfx": "line"
+  },
+  "ult": {
+   "st": "slam",
+   "antic": 0.22,
+   "dash": 0.26,
+   "hop": 46,
+   "gap": 6,
+   "shake": 6,
+   "squash": 0.12,
+   "cam": "zoom",
+   "zoom": 1.06,
+   "trail": "after",
+   "vfx": "foes",
+   "cine": {
+    "dim": 0.5,
+    "zoom": 1.08,
+    "dur": 0.8,
+    "slow": 0.5,
+    "slowT": 0.25
+   }
+  },
+  "sig": "Rare tank: short hammer hop (basic), planted crystal-fortress stance (skill), leaping crystal slam (ult)",
+  "request": []
  },
  "look": {
   "hs": "spiky",

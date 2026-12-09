@@ -231,3 +231,55 @@ Known issues / not done:
 - Element: spec says "Earth / Crystal"; the game has no earth element, mapped to `ice`.
 - Evolution forms 2–3 reuse the base art (only base art was delivered).
 - Real-device FPS: NOT TESTED (headless only). Atlas packing not used in game (sheets load individually).
+
+## 9. Hero vs Hero enemies (V8) + Motion system (V9) — 2026-12-09
+
+Design docs: `docs/ENEMY_SYSTEM.md`, `docs/MOTION_SYSTEM.md`. Directives: `docs/spec/08`, `docs/spec/09`.
+Test: `tests/tenemy.js` (Playwright, headless Chromium, real game page). Media: `docs/media/en_*.png`.
+
+![enemy sheet](media/en_sheet.png)
+
+### Test results (real run)
+| check | result |
+|---|---|
+| enemies are heroes with shared frames / VFX / portrait, separate instances | PASS (`sameFrames/sameVfx/samePortrait true`) |
+| player hero base stats unchanged after enemy generation and battle | PASS |
+| same seed → same team; 221 configurations, budget valid | PASS (0 invalid) |
+| tiers produced | normal, elite, advanced, boss, lboss |
+| caps (cc/shield) limit extra slots | PASS (`warn` lists limited slots) |
+| enemy basic: hop moves left, damage at 0.45 s (predicted 0.44), weapon faces left | PASS |
+| enemy ult hits hero, shields enemy team | PASS |
+| enemy ult gap (world 1: 6 s, world 2: 4 s) | PASS (min gap 6.02 s / 4.0 s) |
+| boss: entrance banner, scale 4.08, aura, phases 66 % / 33 % (shield 197; enrage + 2 adds), follow-up skill 1.12 s after ult | PASS |
+| second ult cinematic inside lock window | blocked (PASS) |
+| 16 motion styles × player and enemy side | PASS (distinct travel / lift / blink / squash; damage at 0.47 s moving, 0.30 s in place) |
+| batch 15 stages × 24 runs; save object unchanged | PASS (4.7 s; `saveObjUnchanged true`; spikes []) |
+| console errors | `ERR []` |
+| regression: `tdet.js` LOW vs ULTRA | `SAME true` |
+
+### Batch (player team in sim: Brikk ×1–4, auto level 1 + idx × 1.25)
+| stage | win rate | avg s | timeouts | hero dmg | enemy dmg | enemy dmg by tier | budget w3 |
+|---|---|---|---|---|---|---|---|
+| 1-1 | 1 | 13.2 | 0 | 330 | 23 | normal 15, elite 8 | 132 |
+| 1-2 | 1 | 14.6 | 0 | 408 | 35 | normal 20, elite 14 | 161 |
+| 1-3 | 1 | 14.3 | 0 | 554 | 46 | normal 30, elite 16 | 196 |
+| 1-4 | 1 | 19.3 | 0 | 730 | 73 | normal 44, elite 29 | 239 |
+| 1-5 | 0.833 | 35.5 | 1 | 1263 | 268 | normal 70, boss 198 | 700 |
+| 2-1 | 1 | 17.1 | 0 | 878 | 112 | normal 56, elite 56 | 356 |
+| 2-2 | 1 | 22 | 0 | 1063 | 189 | normal 69, elite 120 | 434 |
+| 2-3 | 0.958 | 23.9 | 0 | 1415 | 282 | normal 133, elite 149 | 530 |
+| 2-4 | 0.875 | 30.9 | 1 | 1823 | 501 | normal 261, elite 240 | 647 |
+| 2-5 | 0.583 | 35.4 | 0 | 2064 | 1141 | normal 487, boss 654 | 1892 |
+| 3-1 | 0.917 | 27.9 | 0 | 2280 | 524 | advanced 215, elite 309 | 962 |
+| 3-2 | 0.917 | 30.5 | 1 | 2784 | 734 | advanced 258, elite 476 | 1174 |
+| 3-3 | 0.792 | 37.2 | 0 | 3366 | 1292 | advanced 636, elite 657 | 1433 |
+| 3-4 | 0.542 | 40.6 | 3 | 4210 | 2061 | advanced 929, elite 1132 | 1748 |
+| 3-5 | 0.5 | 31.9 | 0 | 4692 | 2835 | advanced 1390, boss 1445 | 5115 |
+
+### Known issues / limits
+- Roster has 1 hero, so enemy variety is only tier, scale, shiny and composition (24 distinct teams of 200 seeds). Variety grows automatically with each imported hero.
+- World 2–3 win rates (0.5–0.6 on boss stages) depend on the assumed player level in the sim; real players' levels are NOT TESTED.
+- Old `WORLDS` mob data, `mkEnemy`, `ELITESK` / `RAID` constants remain defined but unused for spawning.
+- Raid boss hero pick uses a date seed.
+- Rarity motion rules for E/L/M/S/Z are only validated by the build checker; no such hero exists yet.
+- Real-device FPS with bosses and slow-mo: NOT TESTED.
