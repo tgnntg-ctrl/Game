@@ -1601,8 +1601,8 @@ function sprVfx(u,t,key,sc,delay){const V=u.sht&&u.sht.vfx,k=u.sht&&u.sht.vk&&u.
 function onCharReady(e){for(const k in SPR)if(k.startsWith(e.heroId))delete SPR[k];if(typeof B!=='undefined'&&B)for(const u of[...B.heroes,...B.enemies])if(u.id===e.heroId){const sp=heroSpr(e.heroId,u.evo||0);Object.assign(u,{spr:sp.s,wh:sp.w,fr:sp.f,bf:sp.bf,an:sp.an,sht:sp.sht})}try{buildCards();if(!$('#modal').hidden)rp()}catch(err){}}
 
 /* ---------- Profile / View / Assets pages ---------- */
-function profileHtml(id){const e=charOf(id),h=HEROES[id];if(id==='kaito')return`<div class="pfimg"><img src="${KRIG.profile(S.heroes[id]?S.heroes[id].evo:0)}" alt="${h.n}" style="image-rendering:pixelated"></div>`;if(e&&e._profileUrl)return`<div class="pfimg"><img src="${e._profileUrl}" alt="${h.n}"></div>`;return`<div class="pfimg none"><b>${h.n}</b><small>ยังไม่มีภาพโปรไฟล์</small><em>ส่งภาพ Showcase / Team Profile มาได้เลย</em></div>`}
-function profileInfo(id){const e=charOf(id),h=HEROES[id],pos=rowOf(id)==='f'?'FRONT':'BACK';const bn=e&&e.basic&&e.basic.name?e.basic:{name:h.s2.n,desc:'สกิลเสริมอัตโนมัติ'},sk=e&&e.skill&&e.skill.name?e.skill:{name:h.sk[S.heroes[id].evo].n,desc:'อัลติเมต (ใช้เมื่อพลังเต็ม)'};
+function profileHtml(id){const e=charOf(id),h=HEROES[id];if(id==='kaito')return`<div class="pfimg"><img src="${KRIG.portrait(evoOf(id))}" alt="${h.n}" style="image-rendering:pixelated"></div>`;if(e&&e._profileUrl)return`<div class="pfimg"><img src="${e._profileUrl}" alt="${h.n}"></div>`;return`<div class="pfimg none"><b>${h.n}</b><small>ยังไม่มีภาพโปรไฟล์</small><em>ส่งภาพ Showcase / Team Profile มาได้เลย</em></div>`}
+function profileInfo(id){const h=HEROES[id],e=id==='kaito'?KRIG.info(evoOf(id),h.sk[evoOf(id)].n):charOf(id),pos=rowOf(id)==='f'?'FRONT':'BACK';const bn=e&&e.basic&&e.basic.name?e.basic:{name:h.s2.n,desc:'สกิลเสริมอัตโนมัติ'},sk=e&&e.skill&&e.skill.name?e.skill:{name:h.sk[S.heroes[id].evo].n,desc:'อัลติเมต (ใช้เมื่อพลังเต็ม)'};
  return`<div class="pfinfo"><div class="pfr"><span class="rb t${h.r}">${RARN[h.r]}</span><span class="pb ${pos==='FRONT'?'f':'b'}">${pos}</span><span class="cb">${ROLE[h.role]}</span><span class="eb" style="color:${EL[h.el].c}">ธาตุ${EL[h.el].n}</span></div>${e&&e.tagline?`<p class="pftg">“${e.tagline}”</p>`:''}<div class="pfa"><b>ตีปกติ · ${bn.name}</b><small>${bn.desc||''}</small></div><div class="pfa s"><b>สกิล · ${sk.name}</b><small>${sk.desc||''}</small></div></div>`}
 let viewAnim=null,viewRaf=0;
 function openAnimViewer(id,ev){if(id==='kaito')return openKrigViewer(id,ev??evoOf(id));const e0=charOf(id),e=formOf(e0,ev??evoOf(id))||e0,h=HEROES[id];closeAnimViewer();const d=document.createElement('div');d.id='avw';
@@ -1756,10 +1756,10 @@ function hairSpikes(g,pal,t,P,back){const w=Math.sin(t*8)*1.2;
  else{g.fillStyle=pal.hair;const B=[[1,-3,2.5,5],[4,-3,5.5,-.5],[7.5,-4,10,-1],[-2,-3,-1.5,5],[10.5,-5,12.5,1.5],[-5,-2,-6,6]];for(const[a,b,c,d]of B){g.beginPath();g.moveTo(a-2,b);g.lineTo(c,d);g.lineTo(a+2.5,b);g.fill()}
   g.fillStyle=pal.hairM;for(const[a,b,c,d]of B.slice(0,3)){g.beginPath();g.moveTo(a,b+1);g.lineTo(c-.5,d-1);g.lineTo(a+1.2,b+1);g.fill()}}}
 // alpha threshold + dark selective outline = crisp pixel-art look
-function pixelize(buf,flash){const g=buf.getContext('2d'),id=g.getImageData(0,0,LW,LH),a=id.data,src=new Uint8ClampedArray(a);
+function pixelize(buf,flash,passes){const LW=buf.width,LH=buf.height,g=buf.getContext('2d'),id=g.getImageData(0,0,LW,LH),a=id.data,src=new Uint8ClampedArray(a);
  for(let i=3;i<a.length;i+=4)a[i]=src[i]>100?255:0;
- const op=new Uint8Array(LW*LH);for(let i=0;i<LW*LH;i++)op[i]=a[i*4+3]?1:0;
- for(let y=0;y<LH;y++)for(let x=0;x<LW;x++){const k=y*LW+x;if(op[k])continue;if((x>0&&op[k-1])||(x<LW-1&&op[k+1])||(y>0&&op[k-LW])||(y<LH-1&&op[k+LW])){a[k*4]=18;a[k*4+1]=12;a[k*4+2]=30;a[k*4+3]=255}}
+ for(let ps=0;ps<(passes||1);ps++){const op=new Uint8Array(LW*LH);for(let i=0;i<LW*LH;i++)op[i]=a[i*4+3]?1:0;
+ for(let y=0;y<LH;y++)for(let x=0;x<LW;x++){const k=y*LW+x;if(op[k])continue;if((x>0&&op[k-1])||(x<LW-1&&op[k+1])||(y>0&&op[k-LW])||(y<LH-1&&op[k+LW])){a[k*4]=18;a[k*4+1]=12;a[k*4+2]=30;a[k*4+3]=255}}}
  if(flash)for(let i=0;i<a.length;i+=4)if(a[i+3]){a[i]=255;a[i+1]=255;a[i+2]=255}
  g.putImageData(id,0,0)}
 function tint(buf,col){const c=mkBuf(),g=c.getContext('2d');g.drawImage(buf,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,LW,LH);return c}
@@ -1778,7 +1778,7 @@ function frontPose(form,mode,t){const b=(1-Math.cos(t*2*Math.PI/1.3))/2,bl=(t%3.
   if(form==='evo'){const u=Math.sin(c*12.56);P.rA=40+u*25;P.rF=60;P.lA=40-u*25;P.lF=60;P.sw={hand:'r',a:90+c*720,L:22};P.sw2={hand:'l',a:-90-c*720,L:22};P.legs=2}
   if(form==='max'){P.rA=12;P.rF=-42;P.lA=70+Math.sin(c*6.28)*30;P.lF=160;P.sw={hand:'r',a:0,L:34,big:1};P.orb=1;P.wingS=Math.sin(c*6.28)*.5+.5;P.head=-2}}
  if(form==='max')P.hover=Math.sin(t*2.2)*3;return P}
-function drawFront(buf,P,pal,t){const g=buf.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,LW,LH);g.lineCap='round';g.lineJoin='round';
+function drawFront(buf,P,pal,t,SS){SS=SS||1;const g=buf.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,buf.width,buf.height);g.setTransform(SS,0,0,SS,0,0);g.lineCap='round';g.lineJoin='round';
  const cx=70,foot=100+(P.hover||0),hip=[cx,foot-23+P.hy],neck=[cx,hip[1]-17],head=[cx,neck[1]-11+P.b*.5];
  const seg=(p,a,l,w,c)=>{const q=add(p,dir(a),l);g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();return q};
  const poly=(pts,c)=>{g.fillStyle=c;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()};
@@ -1824,7 +1824,7 @@ function drawFront(buf,P,pal,t){const g=buf.getContext('2d');g.setTransform(1,0,
   for(const S of P.sheath)sh(cx+S[0],hip[1]+S[1],S[2])}
  if(P.ik){if(P.cross){hands.r=ikArm(1,P.ik.r);hands.l=ikArm(-1,P.ik.l)}else{hands.l=ikArm(-1,P.ik.l);hands.r=ikArm(1,P.ik.r)}}
  sword(P.sw);sword(P.sw2);
- pixelize(buf,false);return hands}
+ g.setTransform(1,0,0,1,0,0);pixelize(buf,false,SS>1?2:1);return hands}
 
 function fidPose(form,q){const P=idleFor(form,0),s2=Math.sin(q*Math.PI);if(form==='base'){P.fa1-=s2*150;P.fa2-=s2*170;P.sw-=s2*290;P.eye=1}else if(form==='evo'){P.sw+=q*720;P.sw2-=q*720;P.hy+=s2*2}else{P.ba1+=s2*60;P.ba2+=s2*40}return P}
 function crop(c){const g=c.getContext('2d'),a=g.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(a[(y*c.width+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
@@ -1847,14 +1847,22 @@ function aura(g,u,x,y,t){const form=['base','evo','max'][u.evo]||'base',pal=PAL[
 }
  g.restore();
  if(form==='max'){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const ph=(t*.35+i*.33)%1;g.globalAlpha=(1-ph)*.9;g.fillStyle='#ffffff';g.save();g.translate(x-20*s+Math.sin(t+i*2)*14*s,y-60*s+ph*50*s);g.rotate(t*2+i);g.fillRect(-2,-1,4,2);g.restore()}g.restore()}}
-function profile(evo){const form=['base','evo','max'][evo]||'base';if(PROF[form])return PROF[form];const fb=mkBuf();drawFront(fb,frontPose(form,'sig',.4),PAL[form],.4);return PROF[form]=crop(fb).toDataURL()}const PROF={};let VB=null;
+function profile(evo){const form=['base','evo','max'][evo]||'base';if(PROF[form])return PROF[form];const fb=mkBuf();drawFront(fb,frontPose(form,'sig',.4),PAL[form],.4);return PROF[form]=crop(fb).toDataURL()}const PROF={},CUT={};let VB=null;
+function hires(form,mode,t){const SS=3,b=document.createElement('canvas');b.width=LW*SS;b.height=LH*SS;drawFront(b,frontPose(form,mode,t),PAL[form],t,SS);return b}
+function portrait(evo){const form=['base','evo','max'][evo]||'base';if(!PROF['p'+form]){const c=crop1(hires(form,'sig',form==='base'?.3:.4));PROF['p'+form]=c.toDataURL()}return PROF['p'+form]}
+function cutin(evo){const form=['base','evo','max'][evo]||'base';if(!CUT[form]){const b=hires(form,'stand',.2),c=crop1(b),o=document.createElement('canvas'),w=c.width,h=Math.round(c.width*.9);o.width=w;o.height=h;o.getContext('2d').drawImage(c,0,form==='max'?Math.round(c.height*.12):0,w,h,0,0,w,h);CUT[form]=o.toDataURL()}return CUT[form]}
+function crop1(c){const g=c.getContext('2d'),a=g.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(a[(y*c.width+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const w=x1-x0+1,h=y1-y0+1,o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(c,x0,y0,w,h,0,0,w,h);return o}
+const INFO={base:{tagline:'นินจาดาบแห่งสายลม ดาบออกจากฝักเมื่อไหร่ ก็จบเมื่อนั้น',basic:{name:'Wind Cut',desc:'ชักดาบพุ่งผ่านศัตรูในพริบตา ทิ้งรอยลมคมไว้ข้างหลัง'},sk:'รวมลมไว้ที่คมดาบ แล้วฟันคลื่นพายุใส่ศัตรูเป้าเดียวอย่างรุนแรง'},
+ evo:{tagline:'นินจาดาบคู่ เร็วกว่าเสียงลม คมดาบสองเล่มขยับเป็นจังหวะเดียว',basic:{name:'Twin Fang',desc:'ยกดาบคู่พร้อมกันแล้วฟันไขว้เป็นรูป X'},sk:'หมุนดาบคู่กลายเป็นพายุหมุน กวาดฟันศัตรูทุกตัว'},
+ max:{tagline:'จอมพายุผู้ครองดาบฟ้า เมื่อปีกกางออก ฟ้าก็ผ่าลงมา',basic:{name:'Storm Cleave',desc:'ฟาดดาบใหญ่ลงพร้อมสายฟ้า'},sk:'ลอยขึ้นฟ้า เรียกดาบสายฟ้ายักษ์ฟาดลงใส่ศัตรูทุกตัว'}};
+function info(evo,skName){const I=INFO[['base','evo','max'][evo]||'base'];return{tagline:I.tagline,basic:I.basic,skill:{name:skName,desc:I.sk}}}
 function viewDraw(g,form,mode,t,x,y,S){const b=VB||(VB=mkBuf()),pal=PAL[form];let ax=70,ay=100;
  if(mode==='stand'||mode==='sig'||mode==='fid')drawFront(b,frontPose(form,mode,t),pal,t);
  else{let P;if(mode==='idle')P=idleFor(form,t);else{const M=MOVES[form][mode],k=(t%(M.dur+.7))/M.dur;P=k<1?samp(M.keys,k):idleFor(form,t)}P=Object.assign({},P);const yy=Math.max(P.y||0,-40)/3;P.x=Math.min(P.x||0,11);drawChar(b,P,pal,t,false);ax=58;ay=96-yy}
  g.imageSmoothingEnabled=false;g.drawImage(b,Math.round(x-ax*S),Math.round(y-ay*S),LW*S,LH*S)}
 const VIEWMODES=[['stand','STAND'],['sig','SIGNATURE'],['fid','FIDGET'],['idle','IDLE'],['attack','ATTACK'],['skill','SKILL'],['ult','ULT']];
 function moveName(form,m){return MOVES[form][m]?MOVES[form][m].n:''}
-return{spr,aura,PAL,profile,viewDraw,VIEWMODES,moveName}})();
+return{spr,aura,PAL,profile,portrait,cutin,info,viewDraw,VIEWMODES,moveName}})();
 function heroSpr(id,evo){const k=id+evo;if(!SPR[k]&&id==='kaito'){try{SPR[k]=KRIG.spr(evo)}catch(err){console.error(err)}}if(!SPR[k]){if(charOf(id)){const rs=regSpr(id,evo);if(!rs)return mkSpr(look(id,evo));SPR[k]=rs}else SPR[k]=mkSpr(look(id,evo))}return SPR[k]}
 function anySpr(key,d){if(!SPR[key])SPR[key]=mkSpr(d);return SPR[key]}
 const formName=(id,evo)=>evo?HEROES[id].n+', '+HEROES[id].f[evo].t:HEROES[id].n;
@@ -2059,7 +2067,7 @@ const DUO=[['kaito','sora','พายุคู่ฟ้า',{n:'Storm Gale Arrow
  ['kenji','sakuya','ดาบสายฟ้ากลีบซากุระ',{n:'Thunder Blossom',fx:'petals',m:2.4,c:'#ffb0d8'}],['sayo','rei','ราตรีกับรุ่งอรุณ',{n:'Twilight Domain',fx:'domain',m:2.8,c:'#c8b8ff'}],['haruto','akari','ลมหนุนไฟ',{n:'Firestorm Fox',fx:'beast',m:2.5,c:'#ff8a2a'}],['raiden','ryugo','พายุเพลิงอสนี',{n:'Thunderfire Dragon',fx:'dragon',m:2.8,c:'#ffb03a'}]];
 DUO.forEach(d=>d[3].tg='all');
 function duoTry(u){B.dcd=B.dcd||{};for(const[a,b,n,sk]of DUO){if(u.id!==a&&u.id!==b)continue;const p=B.heroes.find(h=>h.id===(u.id===a?b:a)&&!h.dead);if(!p)continue;const k=a+b;if((B.dcd[k]||0)>B.t)continue;B.dcd[k]=B.t+18;
- B.fx.push(mkfx(.7,[[.6,()=>{if(p.dead||B.state!=='fight')return;const ep=charOf(p.id),eu=charOf(u.id),cu=cutIn({sleek:1,img:ep&&(ep._cutinUrl||ep._profileUrl)||null,img2:eu&&(eu._cutinUrl||eu._profileUrl)||null,c:sk.c,t:sk.n,sub:'DUO · '+HEROES[a].n+' × '+HEROES[b].n,force:1});if(!cu&&sk.fx!=='eclipse'){B.banner={t:0,d:1.3,txt:'DUO · '+sk.n,sub:HEROES[a].n+' × '+HEROES[b].n,c:sk.c};B.dim=Math.max(B.dim,.8)}castSkill(p,sk,true);if(cu&&B.banner&&B.banner.txt===sk.n)B.banner=null}]],()=>{}));break}}
+ B.fx.push(mkfx(.7,[[.6,()=>{if(p.dead||B.state!=='fight')return;const ep=charOf(p.id),eu=charOf(u.id),cu=cutIn({sleek:1,img:p.id==='kaito'?KRIG.cutin(p.evo|0):ep&&(ep._cutinUrl||ep._profileUrl)||null,img2:u.id==='kaito'?KRIG.cutin(u.evo|0):eu&&(eu._cutinUrl||eu._profileUrl)||null,c:sk.c,t:sk.n,sub:'DUO · '+HEROES[a].n+' × '+HEROES[b].n,force:1});if(!cu&&sk.fx!=='eclipse'){B.banner={t:0,d:1.3,txt:'DUO · '+sk.n,sub:HEROES[a].n+' × '+HEROES[b].n,c:sk.c};B.dim=Math.max(B.dim,.8)}castSkill(p,sk,true);if(cu&&B.banner&&B.banner.txt===sk.n)B.banner=null}]],()=>{}));break}}
 const ELSYN=[[2,{atkP:.06}],[3,{atkP:.12,hpP:.08}],[4,{atkP:.2,hpP:.12}]];
 const CLSYN=[['tank',2,'กำแพงเหล็ก','ทั้งทีมเริ่มเวฟด้วยโล่ 10%',{shieldStart:.1},1],['fighter',2,'นักสู้ประชิด','ไฟเตอร์ ATK +12% · ความเร็ว +5%',{atkP:.12,spdP:.05},0],['ranged',2,'ห่าธนู','สายระยะ โอกาสคริ +10%',{crit:.1},0],['mage',2,'วงเวทคู่','เมจ ดาเมจสกิล +20%',{skillDmg:.2},0],['assassin',2,'เงาสังหาร','แอสซาซิน ดาเมจคริ +30% · หลบ +5%',{critD:.3,dodge:.05},0],['heal',2,'ศรัทธา','ทั้งทีมฟื้นเลือด 1.5%/3 วิ',{teamRegen:.015},2]];
 const TKH={n:'แนวป้องกัน',d:'มีแทงก์ + ฮีลเลอร์ · ทั้งทีม HP +8%',m:{hpP:.08}};
@@ -2874,7 +2882,7 @@ function cutIn(o){if(!S.set.cutin||S.set.skipAnim||storyOn)return false;const no
  const d=document.createElement('div');d.id='cut';d.className=o.boss?'cb':'';d.style.setProperty('--cc',o.c);d.style.setProperty('--cd',sh(o.c,.45));
  if(o.sleek)d.classList.add('sl');if(o.sleek&&!o.img)d.classList.add('noimg');d.innerHTML=`<div class="cband"><i class="cs1"></i><i class="cs2"></i><i class="csl"></i></div>${o.img?`<div class="cpor"><img src="${o.img}" alt="" style="${o.fy!=null?'object-position:50% '+o.fy*100+'%':''}"></div>`:''}${o.img2?`<div class="cpor c2"><img src="${o.img2}" alt=""></div>`:''}<div class="ctx"><b>${o.t}</b><span>${o.sub}</span></div>`;
  $('#game').append(d);cutT=o.boss?1.1:.9;setTimeout(()=>d.classList.add('out'),o.boss?1500:1150);setTimeout(()=>d.remove(),o.boss?1800:1450);return true}
-function cutSkill(u,sk,duo){const e=formOf(charOf(u.id),u.evo)||charOf(u.id),img=e&&(e._cutinUrl||e._profileUrl)||null;return cutIn({sleek:1,fy:e&&e.assets.cutin&&e.assets.cutin.focusY,img,c:duo?sk.c:EL[u.el].c,t:sk.n,sub:duo?`DUO · ${duo}`:`${HEROES[u.id].n} — ${TGN[sk.tg]||''}`,img2:duo?heroSpr(duo.pid,S.heroes[duo.pid].evo).url:null,force:!!duo})}
+function cutSkill(u,sk,duo){const e=formOf(charOf(u.id),u.evo)||charOf(u.id),img=u.id==='kaito'?KRIG.cutin(u.evo|0):e&&(e._cutinUrl||e._profileUrl)||null;return cutIn({sleek:1,fy:e&&e.assets.cutin&&e.assets.cutin.focusY,img,c:duo?sk.c:EL[u.el].c,t:sk.n,sub:duo?`DUO · ${duo}`:`${HEROES[u.id].n} — ${TGN[sk.tg]||''}`,img2:duo?heroSpr(duo.pid,S.heroes[duo.pid].evo).url:null,force:!!duo})}
 function cutBoss(b,d){return cutIn({boss:1,img:anySpr(b,d).url,c:'#e8243b',t:'BOSS!',sub:`${d.n} ปรากฏตัว!`,force:1})}
 
 
