@@ -1165,6 +1165,7 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
   <div id="toast"></div>
   <div id="modal" hidden><div class="pan plate"><button class="x" id="mx" aria-label="ปิด">X</button><div id="pbody"></div></div></div>
 </div>
+<script src="art/packs.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1302,16 +1303,16 @@ const RM={dps:{hp:.85,atk:1.15,spd:1.1},fighter:{hp:1.1,atk:1.05,spd:1},ranged:{
 const ROLE={dps:'สายดาเมจ',fighter:'ไฟเตอร์',ranged:'สายระยะ',assassin:'แอสซาซิน',tank:'แทงก์',heal:'ฮีลเลอร์',mage:'เมจ'};
 const EV=[1,1.5,2.3],CAP=[10,25,50],RANGED={staff:1,bow:1,gun:1,book:1};
 const HEROES={
- rook:{n:'Rook',r:'R',el:'nature',role:'fighter',hs:'spiky',wp:'club',skin:'#f6d3b3',hair:'#c8562a',c1:'#5a6a3a',c2:'#8a5a2a',eye:'#e0a030',pants:'#3a3a40',
-  f:[{t:'Stone Delver'},{t:'Obsidian Knight',c1:'#1e1a22',c2:'#ff7a2a',add:['cape','armor']},{t:'Crystal Abyss Slayer',c1:'#b8b0d8',c2:'#a46cff',add:['armor','halo']}],
-  sk:[{n:'Earthquake Slam',fx:'meteor',tg:'all',m:1.9,c:'#d8a060'},{n:'Molten Obsidian Eruption',fx:'meteor',tg:'all',m:2.3,c:'#ff7a2a',burn:1},{n:'Crystal Meteor Smash',fx:'meteor',tg:'all',m:2.9,c:'#c08cff'}]}
 };
+/* ---------- Character Asset Pipeline: packs from art/packs.js (built by tools/build_packs.py) ---------- */
+const PACKS=(window.CHAR_PACKS||[]).filter(P=>P&&P.id&&Array.isArray(P.forms)&&P.forms.length===3&&P.special&&P.passive);
+for(const P of PACKS){const L=P.look||{};HEROES[P.id]=Object.assign({hs:'spiky'},L,{n:P.name,r:P.rarity,el:P.element,role:P.role,wp:P.weapon||L.wp||'sword',
+ f:P.forms.map(f=>Object.assign({t:f.title},f.look||{})),sk:P.forms.map(f=>Object.assign({},f.ult)),dt:P.dmgType||'phy',s2:Object.assign({},P.special),ps:Object.assign({},P.passive),pack:P})}
 const HIDS=Object.keys(HEROES);
-const CLS={kaito:'fighter',rook:'fighter',rin:'fighter',hikari:'tank',midori:'heal',daichi:'tank',mio:'ranged',ren:'assassin',hana:'mage',yuki:'mage',sora:'ranged',gin:'ranged',kuro:'assassin',akane:'fighter',aria:'heal',ryuu:'fighter',nyx:'mage',zero:'assassin',tetsu:'tank',luna:'heal',shion:'assassin',kaede:'ranged',raiga:'tank',mira:'mage',vesper:'fighter',haruto:'fighter',sakuya:'fighter',kenji:'assassin',akari:'mage',sayo:'mage',rei:'mage',raiden:'assassin',ryugo:'fighter'};for(const k in CLS)if(HEROES[k])HEROES[k].role=CLS[k];
+const CLS={kaito:'fighter',rin:'fighter',hikari:'tank',midori:'heal',daichi:'tank',mio:'ranged',ren:'assassin',hana:'mage',yuki:'mage',sora:'ranged',gin:'ranged',kuro:'assassin',akane:'fighter',aria:'heal',ryuu:'fighter',nyx:'mage',zero:'assassin',tetsu:'tank',luna:'heal',shion:'assassin',kaede:'ranged',raiga:'tank',mira:'mage',vesper:'fighter',haruto:'fighter',sakuya:'fighter',kenji:'assassin',akari:'mage',sayo:'mage',rei:'mage',raiden:'assassin',ryugo:'fighter'};for(const k in CLS)if(HEROES[k])HEROES[k].role=CLS[k];
 const FRONTC={tank:1,fighter:1,assassin:1},defRow=id=>FRONTC[HEROES[id].role]?'f':'b',rowOf=id=>(S.form&&S.form[id])||defRow(id),ROWN={f:'แถวหน้า',b:'แถวหลัง'};
 const KIT={
  kaito:['phy',{n:'Quick Draw',fx:'slash',tg:'one',m:1.4,cd:6},{n:'Wind Step',m:{dodge:.1,spdP:.1}}],
- rook:['phy',{n:'Block Breaker Slash',fx:'slash',tg:'one',m:1.5,cd:6},{n:'Infinite Pocket',m:{hpP:.08,guard:.1}}],
  rin:['phy',{n:'Ember Jab',fx:'orb',tg:'one',m:1.2,cd:5,burn:1},{n:'Hot Blood',m:{burnHit:.25,atkP:.05}}],
  hikari:['phy',{n:'Shield Bash',fx:'slash',tg:'one',m:1,cd:7,stun:.6},{n:'Holy Aegis',m:{guard:.15,shieldStart:.15}}],
  midori:['mag',{n:'Thorn Whip',fx:'slash',tg:'one',m:1.2,cd:6,bleed:1},{n:'Photosynthesis',m:{teamRegen:.02,hpP:.05}}],
@@ -1344,6 +1345,7 @@ const KIT={
  ryugo:['phy',{n:'Flame Jab',fx:'orb',tg:'one',m:1.4,cd:5,burn:1},{n:'Dragon Blood',m:{atkP:.15,burnHit:.3}}],
  zero:['phy',{n:'Null Step',fx:'multi',tg:'all',m:1.6,cd:6},{n:'Origin',m:{atkP:.25,crit:.15,dodge:.15,energy:.25}}]
 };
+for(const P of PACKS){const h=HEROES[P.id];h.s2.c=h.s2.c||EL[h.el].c}
 for(const k in KIT){if(!HEROES[k])continue;const[dt,s2,ps]=KIT[k],h=HEROES[k];s2.c=s2.c||EL[h.el].c;Object.assign(h,{dt,s2,ps})}
 const TRAITS={
  tough:{n:'Tough',r:'R',m:{hpP:.08}},sharp:{n:'Sharp',r:'R',m:{atkP:.06}},swift:{n:'Swift',r:'R',m:{spdP:.06}},lucky:{n:'Lucky',r:'R',m:{crit:.05}},
@@ -1696,9 +1698,7 @@ function pAssets(){const filled=[{id:'kaito',name:'Kaito',rarity:'R',_profileUrl
 
 /* ---------- ลงทะเบียนตัวละครที่ได้รับไฟล์แล้ว ---------- */
 /* KAITO is drawn in code (KRIG) — no image registration */
-registerChar({id:'rook',heroId:'rook',name:'Rook',rarity:'R',role:'fighter',position:'front',element:'nature',
- tagline:'นักขุดหัวรั้นผู้ทุบทะลุทุกกำแพง',basic:{name:'Hammer Smash',desc:'เหวี่ยงค้อนทุบลงข้างหน้า ดาเมจเข้าตรงจังหวะค้อนกระแทก'},skill:{name:'Block Breaker Slash',desc:'ดันกำแพงหินขึ้นมาดักหน้า แล้วทุบทะลุ ทำลายเกราะศัตรู'},
- forms:[{"base":"art/rook/","charHeight":64,"battleHeight":32,"anims":{"idle":{"src":"base_idle.png","fw":53,"fh":70,"ax":26,"ay":68,"frames":6,"fps":4,"loop":true},"run":{"src":"base_run.png","fw":53,"fh":62,"ax":26,"ay":60,"frames":6,"fps":12,"loop":true},"attack":{"src":"base_attack.png","fw":77,"fh":67,"ax":38,"ay":65,"frames":6,"fps":12,"loop":false,"impact":3},"skill2":{"src":"base_skill2.png","fw":78,"fh":66,"ax":40,"ay":64,"frames":6,"fps":11,"loop":false,"impact":3},"skill":{"src":"base_skill.png","fw":69,"fh":70,"ax":37,"ay":67,"frames":6,"fps":10,"loop":false,"impact":4},"fidget":{"src":"base_fidget.png","fw":54,"fh":68,"ax":27,"ay":66,"frames":6,"fps":8,"loop":false},"evolve":{"src":"base_evolve.png","fw":58,"fh":70,"ax":29,"ay":68,"frames":6,"fps":8,"loop":false}},"vfx":{"attack":{"src":"base_vfx_attack.png","fw":114,"fh":52,"ax":56,"ay":48,"frames":6},"skill":{"src":"base_vfx_skill.png","fw":77,"fh":61,"ax":38,"ay":57,"frames":6},"ult":{"src":"base_vfx_ult.png","fw":208,"fh":66,"ax":103,"ay":62,"frames":6},"spark":{"src":"base_vfx_spark.png","fw":134,"fh":59,"ax":66,"ay":29,"frames":6},"aura":{"src":"base_vfx_aura.png","fw":183,"fh":41,"ax":91,"ay":37,"frames":6}},"focusY":0.3,"vfxUse":{"hit":"attack","sk2":"skill","ult":"ult"},"battleAnims":["idle","fidget","attack","skill","skill2","run"],"profile":"base_profile.png","face":"base_face.png","cutin":"base_cutin.png"},{"base":"art/rook/","charHeight":64,"battleHeight":32,"anims":{"idle":{"src":"evo_idle.png","fw":48,"fh":71,"ax":27,"ay":69,"frames":6,"fps":4,"loop":true},"run":{"src":"evo_run.png","fw":68,"fh":66,"ax":34,"ay":64,"frames":6,"fps":12,"loop":true},"attack":{"src":"evo_attack.png","fw":103,"fh":67,"ax":51,"ay":65,"frames":6,"fps":12,"loop":false,"impact":3},"skill2":{"src":"evo_skill2.png","fw":79,"fh":72,"ax":41,"ay":70,"frames":6,"fps":11,"loop":false,"impact":3},"skill":{"src":"evo_skill.png","fw":87,"fh":71,"ax":43,"ay":68,"frames":6,"fps":10,"loop":false,"impact":4},"fidget":{"src":"evo_fidget.png","fw":69,"fh":70,"ax":35,"ay":67,"frames":6,"fps":8,"loop":false},"evolve":{"src":"evo_evolve.png","fw":63,"fh":71,"ax":32,"ay":69,"frames":6,"fps":8,"loop":false}},"vfx":{"attack":{"src":"evo_vfx_attack.png","fw":127,"fh":58,"ax":63,"ay":54,"frames":6},"skill":{"src":"evo_vfx_skill.png","fw":329,"fh":145,"ax":164,"ay":141,"frames":6},"ult":{"src":"evo_vfx_ult.png","fw":110,"fh":67,"ax":54,"ay":62,"frames":6},"spark":{"src":"evo_vfx_spark.png","fw":32,"fh":10,"ax":15,"ay":5,"frames":6},"aura":{"src":"evo_vfx_aura.png","fw":86,"fh":50,"ax":42,"ay":45,"frames":6}},"focusY":0.3,"vfxUse":{"hit":"attack","sk2":"skill","ult":"ult"},"battleAnims":["idle","fidget","attack","skill","skill2","run"],"profile":"evo_profile.png","face":"evo_face.png","cutin":"evo_cutin.png"},{"base":"art/rook/","charHeight":64,"battleHeight":32,"anims":{"idle":{"src":"max_idle.png","fw":91,"fh":80,"ax":45,"ay":77,"frames":6,"fps":4,"loop":true},"run":{"src":"max_run.png","fw":83,"fh":73,"ax":42,"ay":69,"frames":6,"fps":12,"loop":true},"attack":{"src":"max_attack.png","fw":95,"fh":83,"ax":47,"ay":79,"frames":6,"fps":12,"loop":false,"impact":3},"skill2":{"src":"max_skill2.png","fw":108,"fh":81,"ax":54,"ay":77,"frames":6,"fps":11,"loop":false,"impact":3},"skill":{"src":"max_skill.png","fw":93,"fh":82,"ax":45,"ay":79,"frames":6,"fps":10,"loop":false,"impact":4},"fidget":{"src":"max_fidget.png","fw":77,"fh":88,"ax":39,"ay":85,"frames":6,"fps":8,"loop":false}},"vfx":{"attack":{"src":"max_vfx_attack.png","fw":98,"fh":75,"ax":48,"ay":71,"frames":6},"skill":{"src":"max_vfx_skill.png","fw":224,"fh":78,"ax":111,"ay":76,"frames":6},"ult":{"src":"max_vfx_ult.png","fw":371,"fh":88,"ax":185,"ay":85,"frames":6},"spark":{"src":"max_vfx_spark.png","fw":89,"fh":82,"ax":44,"ay":41,"frames":6},"aura":{"src":"max_vfx_aura.png","fw":180,"fh":70,"ax":89,"ay":66,"frames":6}},"focusY":0.3,"vfxUse":{"hit":"attack","sk2":"skill","ult":"ult"},"battleAnims":["idle","fidget","attack","skill","skill2","run"],"profile":"max_profile.png","face":"max_face.png","cutin":"max_cutin.png"}]});
+for(const P of PACKS)if(P.art&&P.art.forms)registerChar({id:P.id,heroId:P.id,name:P.name,rarity:P.rarity,role:P.role,position:P.position||'front',element:P.element,tagline:P.tagline||'',basic:P.basic,skill:P.skill,forms:P.art.forms,points:P.points,summon:P.summon,shiny:P.shiny});
 
 function mkSpr(d){const f=[0,1,2,3,4].map(i=>build(d,i)),s=f[0],bf=d.kind==='slime'?null:Array.from({length:RIGN.N},(_,i)=>rig3(d,i));return{s,w:whiten(s),f,wf:f.map(whiten),bf,url:s.toDataURL()}}
 /* small portrait: dedicated face image when the character has one, else the profile sprite (cropped by CSS) */
@@ -2161,7 +2161,7 @@ const bgOf=k=>BGS[k]||(BGS[k]=makeScene(k));
 /* ---------- battle ---------- */
 const HPOS=[[410,418],[338,380],[318,440],[248,400]];
 let B=null;
-function mkHero(id,i,pi){if(pi==null)pi=i;const o=S.heroes[id],st=stats(id),sp=heroSpr(id,o.evo),h=HEROES[id];return{side:0,id,name:formName(id,o.evo),el:h.el,maxHp:st.hp,hp:st.hp,atk:st.pw,spd:st.spd,crit:st.crit,critD:st.critD,mods:st.md,row:rowOf(id),cls:h.role,x:HPOS[pi][0],y:HPOS[pi][1],sc:3,spr:sp.s,wh:sp.w,fr:sp.f,frw:sp.wf,bf:sp.bf,an:sp.an,sht:sp.sht,energy:0,cd:rnd(.2,.9),lunge:0,flash:0,dead:false,alpha:1,burn:null,bleed:null,stun:0,shield:0,enter:id==='kaito'?.55:0,ph:Math.random()*6,evo:o.evo,sk:h.sk[o.evo],s2:h.s2,s2cd:h.s2.cd*rnd(.4,.7),ranged:!!RANGED[h.wp],auraT:0}}
+function mkHero(id,i,pi){if(pi==null)pi=i;const o=S.heroes[id],st=stats(id),sp=heroSpr(id,o.evo),h=HEROES[id];return{side:0,id,name:formName(id,o.evo),el:h.el,maxHp:st.hp,hp:st.hp,atk:st.pw,spd:st.spd,crit:st.crit,critD:st.critD,mods:st.md,row:rowOf(id),cls:h.role,x:HPOS[pi][0],y:HPOS[pi][1],sc:3,spr:sp.s,wh:sp.w,fr:sp.f,frw:sp.wf,bf:sp.bf,an:sp.an,sht:sp.sht,energy:0,cd:rnd(.2,.9),lunge:0,flash:0,dead:false,alpha:1,burn:null,bleed:null,stun:0,shield:0,enter:id==='kaito'?.55:0,ph:Math.random()*6,evo:o.evo,sk:h.sk[o.evo],s2:h.s2,s2cd:h.s2.cd*rnd(.4,.7),ranged:!!RANGED[h.wp],auraT:0,pts:h.pack&&h.pack.points||null,shiny:!!o.shiny,shx:h.pack&&h.pack.shiny||{hue:160,sat:1.3}}}
 function mkEnemy(d,el,lvl,type,pos,key){const L=Math.pow(1.22,lvl);const mul=type==='boss'?12:type==='elite'?4:type==='raid'?1:1;const am=type==='boss'?2.2:type==='elite'?1.5:type==='raid'?2.4:1;const sp=anySpr(key,d);const hp=type==='raid'?9e15:Math.round(120*L*mul);return{side:1,row:pos[0]<650?'f':'b',name:d.n,el,maxHp:hp,hp,atk:Math.round(10*L*am),spd:type==='raid'?1.1:.8,crit:.05,x:pos[0],y:pos[1],sc:type==='boss'?4.6:type==='raid'?6:type==='elite'?3.8:3,spr:sp.s,wh:sp.w,fr:sp.f,frw:sp.wf,bf:sp.bf,an:sp.an,sht:sp.sht,energy:0,cd:rnd(.6,1.4),lunge:0,flash:0,dead:false,alpha:1,burn:null,stun:0,shield:0,enter:.7,ph:Math.random()*6,boss:type==='boss'||type==='raid',type,sk:null,ranged:false,auraT:0,lvl,mech:type==='boss'||type==='raid'?(d.mech||(type==='raid'?'abyss':null)):null,gold:Math.round(6*Math.pow(L,.55)*(type==='boss'?8:type==='elite'?3:1))}}
 function newB(mode){const po=S.team.map((id,i)=>i).sort((a,b)=>(rowOf(S.team[a])==='f'?0:1)-(rowOf(S.team[b])==='f'?0:1)||a-b),hs=S.team.map((id,i)=>mkHero(id,i,po.indexOf(i))),ta=hs.reduce((a,u)=>a+u.mods.teamAtk,0),tr=hs.reduce((a,u)=>a+u.mods.teamRegen,0);hs.forEach(u=>u.atk=Math.round(u.atk*(1+ta)));return{mode,t:0,wave:1,heroes:hs,enemies:[],state:'fight',timer:0,fx:[],parts:[],texts:[],shake:0,dim:0,flash:0,banner:null,raidDmg:0,raidT:40,idx:S.cur,hard:mode==='stage'&&!!S.hm,teamAtk:ta,teamRegen:tr,regT:0,floor:1,farm:false}}
 const MECH={enrage:['คลั่ง','เลือดต่ำกว่า 50% จะคลั่ง ATK +50% ความเร็ว +40% · รีบปิดด้วยสกิลแรงๆ'],summon:['เรียกสมุน','เลือด 66% และ 33% เรียกสมุน 2 ตัว · บอสลดดาเมจที่ได้รับ 60% จนกว่าสมุนจะตาย · ใช้สกิลหมู่'],ice:['เกราะน้ำแข็ง','ทุก 10 วิ สร้างโล่ 12% และแช่แข็งฮีโร่ ATK สูงสุด 1.5 วิ · ธาตุไฟทำลายโล่ x2'],lava:['ลาวาปะทุ','ทุก 8 วิ ลาวาปะทุใส่แถวหน้า 9% HP + ติดไฟ และบอสแรงขึ้น 8% ทุกครั้ง · ปิดเกมให้เร็ว ใช้ธาตุน้ำแข็ง'],rift:['รอยแยกดวงดาว','ทุก 9 วิ ดูดพลังสกิลทั้งทีม 50% · เลือด 50% จะอมตะและเรียกเศษดาว 2 ตัว ถ้าไม่ฆ่าใน 8 วิ บอสฟื้น 15%'],abyss:['ตราเหว','ทุก 12 วิ ตราเหวกัดแถวหลัง 8% HP · เวลาเหลือ 15 วิ บอสคลั่ง ATK +60%']};
@@ -2201,7 +2201,9 @@ const alive=a=>a.filter(u=>!u.dead);
 const front=a=>{const al=a.filter(u=>!u.dead),f=al.filter(u=>u.row!=='b'),p=f.length?f:al;return p.find(u=>u.enter<=0)||p[0]};
 const backT=a=>{const al=a.filter(u=>!u.dead&&u.enter<=0);if(!al.length)return front(a);const b=al.filter(u=>u.row==='b');return(b.length?b:al).sort((x,y)=>x.hp-y.hp)[0]};
 const pickT=(u,a)=>u.cls==='assassin'?backT(a):front(a);
-const ctr=u=>({x:u.x,y:u.y-u.sc*13});
+const ctr=u=>{const P=u.pts;if(P&&P.hit){const k=u.sht?u.sc*u.sht.k:u.sc;return{x:u.x+(u.dx||0)+(u.side?-1:1)*P.hit[0]*k,y:u.y+(u.dy||0)+P.hit[1]*k}}return{x:u.x,y:u.y-u.sc*13}};
+/* anchor-relative point from the character pack (source px, feet = 0,0, +x = facing) */
+function ptOf(u,k){const P=u.pts,v=P&&P[k];if(!v)return k==='cast'?{x:u.x+(u.dx||0),y:u.y}:ctr(u);const s=u.sht?u.sc*u.sht.k:u.sc;return{x:u.x+(u.dx||0)+(u.side?-1:1)*v[0]*s,y:u.y+(u.dy||0)+v[1]*s}}
 
 function addText(x,y,txt,col,sz=12,num=true){if(num&&!S.set.dmgNum)return;B.texts.push({x:x+rnd(-10,10),y,txt,col,sz,t:0})}
 function spark(x,y,col,n=8,sp=120,life=.5,sz=3,gr=200){for(let i=0;i<n;i++){const a=rnd(0,6.283),v=rnd(sp*.3,sp);B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,l:life*rnd(.6,1),m:life,c:col,s:sz,g:gr})}}
@@ -2845,7 +2847,6 @@ function skillInfo(id,k){const h=HEROES[id],o=S.heroes[id],st=stats(id),sk=k==='
  return`<h3 style="color:${sk.c||EL[h.el].c}">${k==='s1'?'สกิล 1 · อัลติ':'สกิล 2'} · ${sk.n}</h3><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${nx}`}
 function passiveInfo(id){const h=HEROES[id],o=S.heroes[id],f=PSM[o.evo],m={};for(const k in h.ps.m)m[k]=h.ps.m[k]*f;return`<h3 style="color:${EL[h.el].c}">พาสซีฟ · ${h.ps.n}</h3><ul>${modLines(m).map(x=>`<li>${x}</li>`).join('')}<li><b>ทำงาน:</b> ตลอดเวลา ไม่ต้องกด</li><li><b>อีโว:</b> พาสซีฟแรงขึ้น x1 → x1.25 → x1.5 (ตอนนี้ x${f})</li></ul>`}
 const HQ={
-rook:['"ค้อนนี้ทุบได้ทุกอย่าง รวมถึงเกราะของแกด้วย!"','"กระเป๋าฉันใส่ได้ไม่มีวันเต็มหรอก"','"ยืนให้มั่น แล้วทุบให้แตก!"'],
 kaito:['"ลมพัดผ่านแค่ครั้งเดียว ศัตรูก็ไม่เหลือแล้ว"','"ดาบออกจากฝักเมื่อไหร่ ก็จบเมื่อนั้น"','"ไล่ตามสายลมให้ทันก่อนสิ"'],
 rin:['"เผาให้หมด! ไม่ต้องเหลือแม้แต่ขี้เถ้า!"','"หมัดแรกแค่อุ่นเครื่องนะ"','"ยิ่งเจ็บ ยิ่งร้อน ยิ่งแรง!"'],
 hikari:['"ตราบที่โล่นี้ยังอยู่ ไม่มีใครผ่านไปได้"','"ถอยไป! นี่คือแนวหน้าของข้า"','"แสงศักดิ์สิทธิ์ คุ้มครองข้าอยู่เสมอ"'],
@@ -2878,6 +2879,7 @@ rei:['"ในอาณาเขตของฉัน ทุกอย่างห
 raiden:['"สายฟ้ากับเงามืด... คือดาบเล่มเดียวกัน"','"แค่คลิกเดียว ดาบก็ออกจากฝัก"','"พายุมาแล้ว"'],
 ryugo:['"ไฟมังกรในหมัดนี้ ไม่มีวันมอด!"','"เข้ามาเลย! ร้อนพอหรือยัง!"','"หมัดเดียวจบ!"'],
 zero:['"ทุกอย่างกลับสู่ศูนย์"','"ก้าวเดียว ระยะทางก็ไม่มีความหมาย"','"ฉันไม่ได้แข็งแกร่ง โลกต่างหากที่อ่อนแอ"']};
+for(const P of PACKS)if(P.quotes&&P.quotes.length)HQ[P.id]=P.quotes;
 const AQ={fighter:['"ช้าไปก็ไม่ทันข้าหรอก"','"เข้ามาเลย!"'],ranged:['"เป้าหมายล็อกแล้ว"','"ไม่มีที่ให้หนี"'],assassin:['"เงียบที่สุด คือคมที่สุด"','"ข้างหลังเจ้าไง"'],dps:['"ช้าไปก็ไม่ทันข้าหรอก"','"ศัตรูตรงหน้า ต้องล้มก่อน"'],tank:['"ข้างหลังข้า ไม่มีใครเจ็บ"','"มาเลย ข้ารับเอง"'],heal:['"ตราบใดที่ข้ายังอยู่ ไม่มีใครล้ม"','"แสงนี้จะรักษาทุกบาดแผล"'],mage:['"เวทมนตร์ไม่เคยโกหก"','"พลังนี้ เกินกว่าที่เจ้าจะรับไหว"']};
 function abilHtml(id,t){const h=HEROES[id],o=S.heroes[id],r=AQ[h.role]||AQ.dps,q=HQ[id]||[r[0],r[1],r[1]];let cards=[],ttl,cnt;
  const card=(nm,qt,body,tag,c1,c2)=>`<div class="abc" style="--a1:${c1};--a2:${c2}"><b>${nm}</b>${qt?`<q>${qt}</q>`:''}<div class="abd">${body}</div><span class="abtag">${tag}</span></div>`;

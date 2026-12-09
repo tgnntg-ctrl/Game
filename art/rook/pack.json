@@ -1,0 +1,141 @@
+{
+ "$schema": "../../docs/CHARACTER_ASSET_SPEC.md#pack-json",
+ "id": "rook",
+ "name": "Rook",
+ "rarity": "R",
+ "element": "nature",
+ "role": "fighter",
+ "position": "front",
+ "weapon": "club",
+ "dmgType": "phy",
+ "tagline": "นักขุดหัวรั้นผู้ทุบทะลุทุกกำแพง",
+ "basic": {
+  "name": "Hammer Smash",
+  "desc": "เหวี่ยงค้อนทุบลงข้างหน้า ดาเมจเข้าตรงจังหวะค้อนกระแทก"
+ },
+ "skill": {
+  "name": "Block Breaker Slash",
+  "desc": "ดันกำแพงหินขึ้นมาดักหน้า แล้วทุบทะลุ ทำลายเกราะศัตรู"
+ },
+ "special": {
+  "n": "Block Breaker Slash",
+  "fx": "slash",
+  "tg": "one",
+  "m": 1.5,
+  "cd": 6
+ },
+ "passive": {
+  "n": "Infinite Pocket",
+  "m": {
+   "hpP": 0.08,
+   "guard": 0.1
+  }
+ },
+ "quotes": [
+  "\"ค้อนนี้ทุบได้ทุกอย่าง รวมถึงเกราะของแกด้วย!\"",
+  "\"กระเป๋าฉันใส่ได้ไม่มีวันเต็มหรอก\"",
+  "\"ยืนให้มั่น แล้วทุบให้แตก!\""
+ ],
+ "look": {
+  "hs": "spiky",
+  "skin": "#f6d3b3",
+  "hair": "#c8562a",
+  "c1": "#5a6a3a",
+  "c2": "#8a5a2a",
+  "eye": "#e0a030",
+  "pants": "#3a3a40"
+ },
+ "forms": [
+  {
+   "title": "Stone Delver",
+   "ult": {
+    "n": "Earthquake Slam",
+    "fx": "meteor",
+    "tg": "all",
+    "m": 1.9,
+    "c": "#d8a060"
+   }
+  },
+  {
+   "title": "Obsidian Knight",
+   "look": {
+    "c1": "#1e1a22",
+    "c2": "#ff7a2a",
+    "add": [
+     "cape",
+     "armor"
+    ]
+   },
+   "ult": {
+    "n": "Molten Obsidian Eruption",
+    "fx": "meteor",
+    "tg": "all",
+    "m": 2.3,
+    "c": "#ff7a2a",
+    "burn": 1
+   }
+  },
+  {
+   "title": "Crystal Abyss Slayer",
+   "look": {
+    "c1": "#b8b0d8",
+    "c2": "#a46cff",
+    "add": [
+     "armor",
+     "halo"
+    ]
+   },
+   "ult": {
+    "n": "Crystal Meteor Smash",
+    "fx": "meteor",
+    "tg": "all",
+    "m": 2.9,
+    "c": "#c08cff"
+   }
+  }
+ ],
+ "vfx": {
+  "signature": [
+   "#d8a060",
+   "#ff7a2a",
+   "#c08cff"
+  ],
+  "style": "earth"
+ },
+ "points": {
+  "hitbox": [
+   -13,
+   -58,
+   26,
+   58
+  ],
+  "hit": [
+   0,
+   -32
+  ],
+  "weapon": [
+   20,
+   -44
+  ],
+  "cast": [
+   0,
+   0
+  ],
+  "ult": [
+   0,
+   -36
+  ]
+ },
+ "summon": {
+  "art": null,
+  "bg": [
+   "#3a2a10",
+   "#d8a060"
+  ]
+ },
+ "shiny": {
+  "hue": 150,
+  "sat": 1.25
+ },
+ "formsFile": "forms.json"
+}
