@@ -648,6 +648,23 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 #story small{position:absolute;right:14px;bottom:6px;font-size:11px;color:#9a96b8;animation:bfi 1s infinite}
 #story .stsk{position:absolute;top:16px;right:18px;font:700 13px "Chakra Petch",sans-serif;background:#000a;color:#fff;border:2px solid #fff6;border-radius:6px;padding:6px 12px;cursor:pointer}
 
+#cut{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#cut .cband{position:absolute;left:0;right:0;top:170px;height:190px;background:linear-gradient(90deg,var(--cd),var(--cc) 45%,var(--cc));transform:scaleY(0);animation:cbin .16s ease-out forwards;box-shadow:0 0 0 4px #000}
+#cut .cs1,#cut .cs2{position:absolute;left:0;right:0;height:16px;background:#fff}#cut .cs1{top:14px}#cut .cs2{bottom:14px}
+#cut .csl{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 60px,rgba(255,255,255,.18) 60px 64px);animation:csl .5s linear infinite}
+#cut .cpor{position:absolute;left:30px;top:70px;width:440px;height:290px;overflow:hidden;transform:translateX(-520px);animation:cpin .24s .05s cubic-bezier(.2,1.2,.4,1) forwards,cpdr 1.2s .3s linear forwards}
+#cut .cpor img{position:absolute;left:-50px;top:-10px;height:640px;image-rendering:pixelated;filter:drop-shadow(6px 0 0 #000) drop-shadow(-3px 0 0 #000)}
+#cut .cpor.c2{left:auto;right:30px;transform:translateX(520px) scaleX(-1);animation:cpin2 .24s .12s cubic-bezier(.2,1.2,.4,1) forwards}
+#cut .ctx{position:absolute;left:400px;right:30px;top:200px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transform:translateX(700px);animation:ctin .22s .1s cubic-bezier(.2,1.2,.4,1) forwards}
+#cut .ctx b{font:44px/1.05 "Press Start 2P","Chakra Petch",monospace;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke;text-shadow:5px 5px 0 #000;text-align:center;letter-spacing:1px}
+#cut .ctx span{font:16px "Press Start 2P","Chakra Petch",monospace;color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke;text-shadow:3px 3px 0 #000;text-align:center}
+#cut .cpor.c2~.ctx{left:330px;right:330px}#cut .cpor.c2~.ctx b{font-size:30px}
+#cut.cb .cband{background:linear-gradient(90deg,#3a0610,#e8243b 40%,#e8243b)}#cut.cb .ctx b{font-size:64px;color:#ffe14d}#cut.cb .cpor img{filter:drop-shadow(6px 0 0 #000) brightness(.9)}
+#cut.out .cband{animation:cbout .25s ease-in forwards}#cut.out .cpor{animation:cpout .25s ease-in forwards}#cut.out .ctx{animation:ctout .25s ease-in forwards}#cut.out .cpor.c2{animation:none;opacity:0;transition:opacity .2s}
+@keyframes cbin{to{transform:scaleY(1)}}@keyframes cbout{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes cpin{to{transform:translateX(0)}}@keyframes cpin2{to{transform:translateX(0) scaleX(-1)}}@keyframes cpdr{from{transform:translateX(0)}to{transform:translateX(24px)}}@keyframes cpout{to{transform:translateX(-600px)}}
+@keyframes ctin{to{transform:translateX(0)}}@keyframes ctout{from{transform:translateX(0)}to{transform:translateX(800px)}}@keyframes csl{to{background-position:64px 0}}
+
 #tcine{position:absolute;inset:0;z-index:8;overflow:hidden;cursor:pointer;background:#04030a;--d0:0s}
 #tcine .tbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--rc) 0,var(--rg) 32%,#04030a 75%);opacity:0;animation:fin0 .5s .2s forwards}
 #tcine .cfx{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
@@ -1207,7 +1224,7 @@ const SLOTN={w:'อาวุธ',a:'เกราะ',c:'เครื่องร
 const KEY='psc_save_v1';
 const fresh=()=>({set:{skipAnim:false,shake:true,dmgNum:true,rotate:true},gold:600,gems:500,heroes:{},team:[],items:[],uid:1,mats:{cry:0,core:0,tok:5},food:{berry:20,kebab:6},best:0,cur:0,speed:1,autoSk:true,next:true,tix:3,tixT:Date.now(),cleared:{}});
 let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
-S.set=Object.assign({skipAnim:false,shake:true,dmgNum:true,rotate:true,sfx:true,music:true},S.set||{});S.ach=Object.assign({cl:{}},S.ach||{});
+S.set=Object.assign({skipAnim:false,shake:true,dmgNum:true,rotate:true,sfx:true,music:true,cutin:true},S.set||{});S.ach=Object.assign({cl:{}},S.ach||{});
 S.mats=Object.assign({cry:0,core:0,tok:5},S.mats||{});S.form=S.form||{};S.story=S.story||{};S.pity=Object.assign({hm:0,hs:0,tm:0,ts:0},S.pity||{});S.tlock=S.tlock||{};S.food=S.food||{berry:20,kebab:6};S.st=Object.assign({kills:0,stages:0,floors:0,sums:0,raids:0,rolls:0,pots:0},S.st||{});S.stones=Object.assign({fire:3,ice:3,nature:3,storm:3,light:3,dark:3},S.stones||{});if(S.mats.cube==null)S.mats.cube=10;S.q=Object.assign({day:-1,base:{},claimed:{},done:{},inf:{}},S.q||{});S.ev=Object.assign({start:dayNum(),opened:{},pday:-1,pt:0},S.ev||{});S.ev.pass=Object.assign({xp:0,cl:{},elite:false},S.ev.pass||{});S.pfil=Object.assign({atk:99,spd:99,hp:99},S.pfil||{});if(S.mats.scroll){S.food.berry=(S.food.berry||0)+S.mats.scroll*3;delete S.mats.scroll}S.tower=Object.assign({best:0},S.tower||{});S.luck=Object.assign({n:0,m:0},S.luck||{});S.asell=S.asell||{};S.gx=S.gx||{d:-1,n:{}};S.bsel=S.bsel||'aria';S.items.forEach(it=>{if(it.sl==='w'&&!it.st)it.st='atk'});
 let dirty=false;const save=()=>{dirty=true};
 setInterval(()=>{if(!dirty)return;dirty=false;S.lastSeen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},2000);setInterval(()=>{dirty=true},20000);
@@ -1283,16 +1300,16 @@ function formHtml(){const T=S.team,ord=T.slice().sort((a,b)=>(rowOf(a)==='f'?0:1
 function waveShield(){for(const u of B.heroes)if(!u.dead&&u.mods.shieldStart)u.shield=Math.round(u.maxHp*u.mods.shieldStart)}
 function startTower(f,farm){B=newB('tower');B.floor=Math.max(1,f);B.farm=!!farm;spawnTower();buildCards();hud();save()}
 function spawnTower(){const f=B.floor,w=Math.floor((f-1)/5)%3,Wd=WORLDS[w],M=Wd.mobs,lv=(f-1)*.8,P=[[560,412],[640,378],[660,440],[735,402]],list=[];
- if(f%5===0){list.push(mkEnemy(M[0],Wd.el,lv,'mob',[560,388],'m'+w+'0'),mkEnemy(M[1],Wd.el,lv,'mob',[575,440],'m'+w+'1'));const b=mkEnemy(Wd.boss,Wd.el,lv,'boss',[705,436],'b'+w);b.sk=Wd.bsk;bossTip(b);list.push(b);B.banner={t:0,d:1.6,txt:'FLOOR '+f+' BOSS',sub:Wd.boss.n,c:'#c98bff'}}
+ if(f%5===0){list.push(mkEnemy(M[0],Wd.el,lv,'mob',[560,388],'m'+w+'0'),mkEnemy(M[1],Wd.el,lv,'mob',[575,440],'m'+w+'1'));const b=mkEnemy(Wd.boss,Wd.el,lv,'boss',[705,436],'b'+w);b.sk=Wd.bsk;bossTip(b);list.push(b);if(!cutBoss('b'+w,Wd.boss))B.banner={t:0,d:1.6,txt:'FLOOR '+f+' BOSS',sub:Wd.boss.n,c:'#c98bff'}}
  else{const n=f>10?4:3;for(let i=0;i<n;i++){const k=(i+f)%M.length;list.push(mkEnemy(M[k],Wd.el,lv,'mob',P[i],'m'+w+k))}}
  B.enemies=list;waveShield();hud()}
 function towerClear(){const f=B.floor,first=f>S.tower.best,L=Math.pow(1.22,(f-1)*.8);B.state='win';B.timer=1.6;const tok=f%5===0?3:1,sc=1+Math.floor(f/10),gems=first?10+f:0,gold=Math.round(25*L);S.mats.tok+=tok;addFood('bento',sc);S.st.floors++;S.ev.pass.xp+=3;S.mats.cube+=f%5===0?6:2;{const el=['fire','storm','light'][Math.floor(Math.random()*3)];S.stones[el]+=f%5===0?3:1}if(f%5===0)addFood('cake',1);S.gems+=gems;S.gold+=gold;if(first)S.tower.best=f;
  const msg=[`+${tok} โทเคนลักษณะ`,`+${sc} Spirit Bento${f%5===0?' +1 Rainbow Cake':''}`,`+${gems} เพชร`,`+${fmt(gold)} ทอง`];B.banner={t:0,d:1.5,txt:'FLOOR '+f+' CLEAR',sub:msg.slice(0,2).join('  '),c:'#c98bff'};toast(msg.join('<br>'),'#c98bff');hud();save()}
 function startStage(idx){S.cur=clamp(idx,0,Math.min(S.best,NST-1));B=newB('stage');spawnWave();buildCards();hud();save();if(S.cur%5===0&&S.tut&&!S.story['w'+S.cur/5])setTimeout(()=>{if(!$('#modal').hidden)return;storyPlay('w'+S.cur/5)},700)}
-function startRaid(){if(S.tix<=0)return toast('ตั๋วเรดหมดแล้ว','#ff5a6a');S.tix--;if(S.tix<3&&!S.tixRun)S.tixT=Date.now();B=newB('raid');const e=mkEnemy(RAID,'dark',S.best+2,'raid',[690,440],'raid');e.sk=RAIDSK;bossTip(e);B.enemies=[e];B.banner={t:0,d:2,txt:'RAID BOSS',sub:RAID.n,c:'#ff3b3b'};buildCards();hud();save();closeM()}
+function startRaid(){if(S.tix<=0)return toast('ตั๋วเรดหมดแล้ว','#ff5a6a');S.tix--;if(S.tix<3&&!S.tixRun)S.tixT=Date.now();B=newB('raid');const e=mkEnemy(RAID,'dark',S.best+2,'raid',[690,440],'raid');e.sk=RAIDSK;bossTip(e);B.enemies=[e];if(!cutBoss('raid',RAID))B.banner={t:0,d:2,txt:'RAID BOSS',sub:RAID.n,c:'#ff3b3b'};buildCards();hud();save();closeM()}
 function spawnWave(){const idx=S.cur,w=Math.floor(idx/5),s=idx%5,Wd=WORLDS[w],M=Wd.mobs;const list=[];const mob=(i,pos)=>{const d=M[i%M.length];return mkEnemy(d,Wd.el,idx,'mob',pos,'m'+w+(i%M.length))};
  if(B.wave<3){const P=[[560,412],[640,378],[660,440],[735,402]];const n=B.wave===1?2+(s>1?1:0):3+(s>2?1:0);for(let i=0;i<n;i++)list.push(mob(i+B.wave+s,P[i]))}
- else if(s===4){list.push(mob(0,[560,388]),mob(1,[575,440]));const b=mkEnemy(Wd.boss,Wd.el,idx,'boss',[705,436],'b'+w);b.sk=Wd.bsk;bossTip(b);list.push(b);B.banner={t:0,d:1.8,txt:'BOSS!',sub:Wd.boss.n,c:'#ff5a6a'}}
+ else if(s===4){list.push(mob(0,[560,388]),mob(1,[575,440]));const b=mkEnemy(Wd.boss,Wd.el,idx,'boss',[705,436],'b'+w);b.sk=Wd.bsk;bossTip(b);list.push(b);if(!cutBoss('b'+w,Wd.boss))B.banner={t:0,d:1.8,txt:'BOSS!',sub:Wd.boss.n,c:'#ff5a6a'}}
  else{list.push(mob(s,[560,410]));const d=M[(s+1)%M.length];const e=mkEnemy(Object.assign({},d,{n:'Elite '+d.n}),Wd.el,idx,'elite',[670,432],'m'+w+((s+1)%M.length));e.sk=ELITESK;list.push(e)}
  B.enemies=list;waveShield();hud()}
 const alive=a=>a.filter(u=>!u.dead);
@@ -1309,7 +1326,7 @@ const DUO=[['kaito','sora','พายุคู่ฟ้า',{n:'Storm Gale Arrow
  ['tetsu','daichi','ป้อมปราการคู่',{n:'Twin Fortress',fx:'meteor',m:2.2,c:'#ffb03a',stun:.5}],['luna','yuki','จันทร์หิมะ',{n:'Moonfrost Waltz',fx:'nova',m:2.3,c:'#bfe8ff',stun:.6}],['shion','sora','อสนีบาตคู่',{n:'Thunder Hunt',fx:'lightning',m:2.8,c:'#ffe14d'}],['tetsu','hana','เตาหลอมเวท',{n:'Forge of Phoenix',fx:'pillar',m:2.5,c:'#ff6a2a',burn:1}]];
 DUO.forEach(d=>d[3].tg='all');
 function duoTry(u){B.dcd=B.dcd||{};for(const[a,b,n,sk]of DUO){if(u.id!==a&&u.id!==b)continue;const p=B.heroes.find(h=>h.id===(u.id===a?b:a)&&!h.dead);if(!p)continue;const k=a+b;if((B.dcd[k]||0)>B.t)continue;B.dcd[k]=B.t+18;
- B.fx.push(mkfx(.7,[[.6,()=>{if(p.dead||B.state!=='fight')return;if(sk.fx!=='eclipse'){B.banner={t:0,d:1.3,txt:'DUO · '+sk.n,sub:HEROES[a].n+' × '+HEROES[b].n,c:sk.c};B.dim=Math.max(B.dim,.8)}castSkill(p,sk,true)}]],()=>{}));break}}
+ B.fx.push(mkfx(.7,[[.6,()=>{if(p.dead||B.state!=='fight')return;const cu=cutIn({img:heroSpr(p.id,p.evo).url,img2:heroSpr(u.id,u.evo).url,c:sk.c,t:sk.n,sub:'DUO · '+HEROES[a].n+' × '+HEROES[b].n,force:1});if(!cu&&sk.fx!=='eclipse'){B.banner={t:0,d:1.3,txt:'DUO · '+sk.n,sub:HEROES[a].n+' × '+HEROES[b].n,c:sk.c};B.dim=Math.max(B.dim,.8)}castSkill(p,sk,true);if(cu&&B.banner&&B.banner.txt===sk.n)B.banner=null}]],()=>{}));break}}
 const ELSYN=[[2,{atkP:.06}],[3,{atkP:.12,hpP:.08}],[4,{atkP:.2,hpP:.12}]];
 const CLSYN=[['tank',2,'กำแพงเหล็ก','ทั้งทีมเริ่มเวฟด้วยโล่ 10%',{shieldStart:.1},1],['fighter',2,'นักสู้ประชิด','ไฟเตอร์ ATK +12% · ความเร็ว +5%',{atkP:.12,spdP:.05},0],['ranged',2,'ห่าธนู','สายระยะ โอกาสคริ +10%',{crit:.1},0],['mage',2,'วงเวทคู่','เมจ ดาเมจสกิล +20%',{skillDmg:.2},0],['assassin',2,'เงาสังหาร','แอสซาซิน ดาเมจคริ +30% · หลบ +5%',{critD:.3,dodge:.05},0],['heal',2,'ศรัทธา','ทั้งทีมฟื้นเลือด 1.5%/3 วิ',{teamRegen:.015},2]];
 const TKH={n:'แนวป้องกัน',d:'มีแทงก์ + ฮีลเลอร์ · ทั้งทีม HP +8%',m:{hpP:.08}};
@@ -1366,7 +1383,7 @@ function castSkill(u,sk,s2){sk=sk||u.sk;if(!s2){u.energy=0;u.wantCast=false}cons
  B.fx.push(FX[sk.fx](u,tg,sk,ap));
  if(sk.dmg&&foes.length){B.fx.push(FX.pillar(u,foes,sk,(t,fr)=>hit(u,t,sk.dmg*fr,so)))}
  const c=ctr(u);addText(c.x,c.y-u.sc*14,sk.n,sk.c,s2?8:9,false);u.lunge=.25;
- if(!s2&&u.side===0&&B.mode!=='arena')duoTry(u);if(!s2&&u.side===0&&u.evo===2&&sk.fx!=='eclipse'){B.banner={t:0,d:1.2,txt:sk.n,sub:u.name,c:sk.c};B.dim=Math.max(B.dim,.9)}}
+ if(!s2&&u.side===0&&B.mode!=='arena')duoTry(u);if(!s2&&u.side===0&&cutSkill(u,sk)){if(B.banner&&B.banner.txt===sk.n)B.banner=null}else if(!s2&&u.side===0&&u.evo===2&&sk.fx!=='eclipse'){B.banner={t:0,d:1.2,txt:sk.n,sub:u.name,c:sk.c};B.dim=Math.max(B.dim,.9)}}
 function basic(u){const foes=u.side?B.heroes:B.enemies,t=pickT(u,foes);if(!t)return;u.lunge=u.ranged?0:.25;const col=EL[u.el].c;
  if(u.ranged){const s=ctr(u),e=ctr(t);B.fx.push(mkfx(.24,[[.2,()=>hit(u,t,1,{basic:1})]],(g,f)=>{const q=Math.min(1,f.t/.2);orbDraw(g,s.x+(e.x-s.x)*q,s.y+(e.y-s.y)*q,4,col)}))}
  else B.fx.push(mkfx(.3,[[.12,()=>hit(u,t,1,{basic:1})]],(g,f)=>{if(f.t<.1)return;const c=ctr(t),p=(f.t-.1)/.2;LIT(g);g.globalAlpha=Math.max(0,1-p);g.strokeStyle=u.side?'#ffffff':col;g.lineWidth=5*(1-p)+1;g.beginPath();const a=u.side?2:-1.2;g.arc(c.x,c.y,22,a,a+1.8);g.stroke();RST(g)}));
@@ -1781,7 +1798,7 @@ function pStarter(){const pool=HIDS.filter(k=>HEROES[k].r==='R');return`<h2>เ�
  <div class="starter scrl">${pool.map(k=>{const h=HEROES[k],on=pick.includes(k);return`<button class="pk rR${on?' on':''}" data-pk="${k}"><img src="${heroSpr(k,0).url}" alt=""><img class="aw" src="${heroSpr(k,2).url}" alt=""><div><b>${h.n}</b><small><span style="color:${EL[h.el].c}">ธาตุ${EL[h.el].n}</span> · ${ROLE[h.role]}</small><small>สกิล: ${h.sk[0].n}</small><small>AWK: <span style="color:${h.sk[2].c}">${h.sk[2].n}</span></small></div><span class="ck">${on?pick.indexOf(k)+1:''}</span></button>`}).join('')}</div>
  <div class="acts" style="align-items:center;justify-content:flex-end;margin-top:10px"><span class="px" style="font-size:11px;color:var(--gd)">${pick.length}/4</span><button class="btn g" data-go="1" ${pick.length===4?'':'disabled'}>เริ่มผจญภัย!</button></div>`}
 let pick=[],resetArm=false;
-const OPTS=[['sfx','เสียงเอฟเฟกต์','เสียงตี สกิล สุ่ม และปุ่มกด'],['music','เพลงประกอบ','เพลงชิปทูนระหว่างเล่น'],['rotate','หมุนเกมเป็นแนวนอนอัตโนมัติ','ถ้าจอเป็นแนวตั้ง เกมจะหมุน 90° ให้เต็มจอ แค่ตะแคงมือถือเล่นได้เลย'],['skipAnim','ข้ามอนิเมชั่นตอนสุ่ม','เปิดไว้จะเห็นผลสุ่มทันที ไม่มีประตูมิติและการ์ดพลิก'],['shake','จอสั่นตอนใช้สกิล','ปิดได้ถ้าเวียนหัวหรืออยากให้จอนิ่ง'],['dmgNum','แสดงตัวเลขดาเมจ','ตัวเลขดาเมจ ฮีล และ WEAK! ที่ลอยขึ้นมา']];
+const OPTS=[['cutin','คัตอินสกิล','แบนเนอร์ใหญ่พร้อมหน้าตัวละครตอนใช้อัลติ สกิลคู่ และตอนบอสโผล่ (ปิดได้ถ้ารำคาญ)'],['sfx','เสียงเอฟเฟกต์','เสียงตี สกิล สุ่ม และปุ่มกด'],['music','เพลงประกอบ','เพลงชิปทูนระหว่างเล่น'],['rotate','หมุนเกมเป็นแนวนอนอัตโนมัติ','ถ้าจอเป็นแนวตั้ง เกมจะหมุน 90° ให้เต็มจอ แค่ตะแคงมือถือเล่นได้เลย'],['skipAnim','ข้ามอนิเมชั่นตอนสุ่ม','เปิดไว้จะเห็นผลสุ่มทันที ไม่มีประตูมิติและการ์ดพลิก'],['shake','จอสั่นตอนใช้สกิล','ปิดได้ถ้าเวียนหัวหรืออยากให้จอนิ่ง'],['dmgNum','แสดงตัวเลขดาเมจ','ตัวเลขดาเมจ ฮีล และ WEAK! ที่ลอยขึ้นมา']];
 function pSettings(){return`<h2>ตั้งค่า</h2><div class="scrl" style="flex:1"><div class="opt svx"><div><b>สำรองเซฟ</b><small>คัดลอกโค้ดไปเก็บไว้ หรือวางโค้ดเพื่อโหลดเซฟ</small></div><span><button class="synb" data-svx="out">ส่งออก</button><button class="synb" data-svx="in">นำเข้า</button></span></div><textarea id="svt" spellcheck="false" placeholder="โค้ดเซฟจะแสดงที่นี่ / วางโค้ดแล้วกดนำเข้า"></textarea><div class="opt svx"><div><b>เนื้อเรื่อง</b><small>ดูฉากเนื้อเรื่องที่ปลดล็อกแล้วย้อนหลัง</small></div><span>${Object.keys(STORY).map((k,i)=>{const ok=k==='end'?S.best>=NST-1&&S.cleared[NST-1]:S.best>=i*5;return`<button class="synb" data-sty="${k}" ${ok?'':'disabled'}>${k==='end'?'ตอนจบ':'บท '+(i+1)}</button>`}).join('')}</span></div>${OPTS.map(([k,t,d])=>`<div class="opt"><div><b>${t}</b><small>${d}</small></div><button class="tg${S.set[k]?' on':''}" data-set="${k}" role="switch" aria-checked="${!!S.set[k]}" aria-label="${t}"></button></div>`).join('')}
  <div class="opt"><div><b>วิธีเล่น</b><small>ดูแนะนำปุ่มต่างๆ อีกครั้ง</small></div><button class="btn t" data-tutr="1">ดูวิธีเล่น</button></div>
  <div class="opt"><div><b>เริ่มเกมใหม่</b><small>ลบเซฟทั้งหมด แล้วกลับไปเลือกฮีโร่เริ่มต้น 4 ตัว (การตั้งค่ายังอยู่)</small></div><button class="btn r" data-reset="1">${resetArm?'แตะอีกครั้งเพื่อยืนยัน':'เริ่มใหม่'}</button></div></div>`}
@@ -2040,6 +2057,17 @@ async function preFx(el,best){const d=document.createElement('div');d.className=
 
 
 
+
+/* ================= CUT-IN ================= */
+let cutT=0,cutLast=-9;
+const TGN={one:'SINGLE TARGET',all:'ALL ENEMIES',allies:'HEAL ALL',ally1:'HEAL ONE'};
+function cutIn(o){if(!S.set.cutin||S.set.skipAnim||storyOn)return false;const now=performance.now()/1000;if(!o.force&&now-cutLast<2.2)return false;cutLast=now;const old=$('#cut');if(old)old.remove();
+ const d=document.createElement('div');d.id='cut';d.className=o.boss?'cb':'';d.style.setProperty('--cc',o.c);d.style.setProperty('--cd',sh(o.c,.45));
+ d.innerHTML=`<div class="cband"><i class="cs1"></i><i class="cs2"></i><i class="csl"></i></div><div class="cpor"><img src="${o.img}" alt=""></div>${o.img2?`<div class="cpor c2"><img src="${o.img2}" alt=""></div>`:''}<div class="ctx"><b>${o.t}</b><span>${o.sub}</span></div>`;
+ $('#game').append(d);cutT=o.boss?1.1:.9;setTimeout(()=>d.classList.add('out'),o.boss?1500:1150);setTimeout(()=>d.remove(),o.boss?1800:1450);return true}
+function cutSkill(u,sk,duo){const img=heroSpr(u.id,u.evo).url;return cutIn({img,c:duo?sk.c:EL[u.el].c,t:sk.n,sub:duo?`DUO · ${duo}`:`${HEROES[u.id].n} — ${TGN[sk.tg]||''}`,img2:duo?heroSpr(duo.pid,S.heroes[duo.pid].evo).url:null,force:!!duo})}
+function cutBoss(b,d){return cutIn({boss:1,img:anySpr(b,d).url,c:'#e8243b',t:'BOSS!',sub:`${d.n} ปรากฏตัว!`,force:1})}
+
 /* ================= STORY ================= */
 const STORY={
  w0:{t:'บทที่ 1 · ป่ากระซิบ',l:[['n','ป่า Whisperwood เคยร้องเพลงได้... จนกระทั่งพลังมืดเริ่มกัดกินรากของมัน'],['h','ได้ยินไหม? เสียงร้องจากส่วนลึกของป่า... มีใครกำลังเจ็บปวดอยู่'],['h2','ภูตป่าหายไปหมดเลย ต้องมีอะไรบางอย่างอยู่ข้างในแน่'],['b','ใครกล้าเหยียบป่าของข้า! Thornback Ogre จะบดพวกเจ้าให้เป็นปุ๋ย!'],['n','การเดินทางของเหล่า Spirit Hero เริ่มต้นขึ้นแล้ว']]},
@@ -2194,7 +2222,7 @@ if(location.hash==='#dev')window.DEV={playGacha,closeG,traitCine,TRAITS,get B(){
 function fit(){const de=document.documentElement,vw=de.clientWidth||innerWidth,vh=de.clientHeight||innerHeight,rot=S.set.rotate&&vh>vw*1.05,s=rot?Math.min((vh-56)/W,(vw-8)/H):Math.min(vw/W,vh/H);window.GROT=rot;window.GSC=s;$('#game').style.transform=`translate(-50%,-50%)${rot?' rotate(90deg)':''} scale(${s})`;$('#rot').style.display=!rot&&vh>vw&&vw<700?'block':'none';K=clamp(Math.ceil(s*(devicePixelRatio||1)),1,3);cv.width=W*K;cv.height=H*K}
 addEventListener('resize',fit);fit();
 let last=performance.now(),tick=0;
-function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;update(storyOn?0:rdt*S.speed,rdt);render();updCards();tick+=rdt;if(tick>1){tick=0;evTick();if(S.tix<3&&Date.now()-S.tixT>=15*60*1000){S.tix++;S.tixT=Date.now();save();hud()}if(cur==='raid')rp()}requestAnimationFrame(frame)}
+function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;if(cutT>0)cutT-=rdt;update(storyOn?0:rdt*S.speed*(cutT>0?.3:1),rdt);render();updCards();tick+=rdt;if(tick>1){tick=0;evTick();if(S.tix<3&&Date.now()-S.tixT>=15*60*1000){S.tix++;S.tixT=Date.now();save();hud()}if(cur==='raid')rp()}requestAnimationFrame(frame)}
 S.team=S.team.filter(k=>S.heroes[k]&&HEROES[k]);if(S.team.length){startStage(S.cur);setTimeout(()=>{offCheck();if(!S.tut&&!offRw)tutStart()},500)}else{hud();buildCards();openM('starter')}
 document.fonts&&document.fonts.ready.then(()=>{});
 requestAnimationFrame(frame);
