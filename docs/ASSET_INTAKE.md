@@ -85,9 +85,10 @@ registerChar({id:'kaito', heroId:'kaito', name:'Kaito', rarity:'R', position:'fr
 ```
 
 - Each animation is its own strip, and every frame keeps its own foot anchor (`ax, ay`).
-- `impact` = the frame where the blade connects. The game delays damage and the skill effect until that frame, with the VFX on a separate layer (`sprVfx`).
+- Frames are cut by ownership: every shape belongs to the frame whose cell contains its centre, and it is kept whole even when it reaches past the cell edge (large VFX no longer get clipped). Pieces of neighbouring frames are left out.
+- `impact` = the frame where the blade connects; damage lands at the middle of that frame. The game delays damage and the skill effect until that frame, with the VFX on a separate layer (`sprVfx`).
 - Only `idle/walk/run` loop. `evolve` plays once when evolving (BASE→EVO, EVO→MAX).
-- Build the files with `python3 -I tools/build_kaito.py <asset_dir> art/kaito`. It detects frames from the art itself (dark outline / foreground projection) and writes `art/kaito/manifest.json`, which records the frame counts that were verified.
+- Build the files with `python3 -I tools/build_kaito.py <asset_dir> art/kaito`, then `python3 -I tools/kaito_registry.py index.html art/kaito/manifest.json` to refresh the registry data in `index.html`. It detects frames from the art itself (dark outline / foreground projection) and writes `art/kaito/manifest.json`, which records the frame counts that were verified.
 
 ### KAITO — verified results
 | Form | Weapon | Battle | Ultimate | Notes |
