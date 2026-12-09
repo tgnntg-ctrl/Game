@@ -1065,6 +1065,30 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 .pan .x:hover{background:#ff4450}
 #pbody>h2:first-child{align-self:center;display:inline-block;margin:-4px auto 10px;padding:6px 26px 7px;background:linear-gradient(180deg,#ffe07a 0,#f0b832 55%,#c88a1a 100%);color:#2a1406;text-shadow:1px 1px 0 rgba(255,255,255,.45);border:3px solid #050308;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.5);font-size:18px;letter-spacing:.5px;text-align:center}
 .btn{border-radius:0}
+
+.vbtn.dt{right:70px;background:#e8a41fcc;color:#2a1406;border-color:#ffe07a}
+.fdw{flex:1;min-height:0;display:grid;grid-template-columns:318px 1fr;gap:10px}
+.fdl,.fdr{display:flex;flex-direction:column;gap:7px;min-height:0}
+.fdtabs{display:flex;gap:4px}.fdt{flex:1;padding:6px 0;font:13px "Silkscreen","Kanit",monospace;background:#2a2458;border:3px solid #050308;color:#a9a3d6;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.fdt.on{background:linear-gradient(#ffe07a,#e8a41f);color:#2a1406}.fdt.lk{color:#6a6490}
+.fdp{position:relative;height:178px;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--ec) 35%,transparent),#120e2c 70%);border:3px solid #050308;box-shadow:inset 0 0 0 2px var(--rc);overflow:hidden}
+.fdp img{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);height:168px;image-rendering:pixelated;filter:drop-shadow(0 0 6px var(--ec))}.fdp img.sil{filter:brightness(0) drop-shadow(0 0 4px rgba(255,255,255,.6))}
+.fdring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border:3px dashed var(--ec);border-radius:50%;opacity:.55;animation:fdsp 9s linear infinite}.fdring.b{width:110px;height:110px;margin:-55px;border-style:dotted;animation-direction:reverse;animation-duration:6s}
+@keyframes fdsp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.fdring{animation:none}}
+.fdel{position:absolute;left:6px;top:6px;font:12px "Silkscreen","Kanit",monospace;display:flex;align-items:center;gap:4px;text-shadow:2px 2px 0 #000}.fdel svg{width:16px;height:16px}
+.fdrole{position:absolute;left:6px;bottom:6px;font-size:11px;background:#000a;padding:2px 6px;border:2px solid #050308}.fdlk{position:absolute;right:6px;top:6px;font-size:11px;background:#000c;padding:2px 6px}
+.fdbar{display:flex;align-items:center;gap:8px;font:12px "Silkscreen","Kanit",monospace}.fdbar b{color:#ffd34d}.fdbar em{margin-left:auto;font-style:normal;color:#ffb04a;font-size:14px}
+.fdlv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;background:#141034;border:3px solid #050308;padding:5px 8px}.fdlv small{display:block;font-size:10px;color:#a9a3d6}.fdlv b{font:15px "Silkscreen",monospace;color:#ffd34d}
+.fdxp{height:10px;background:#050308;border:2px solid #3a3470}.fdxp u{display:block;height:100%;background:linear-gradient(#ffe07a,#e8a41f)}
+.fdps{flex:1;min-height:0;overflow:auto;background:#141034;border:3px solid #050308;padding:6px 8px;font-size:12px}.fdps ul{margin:4px 0;padding-left:16px}.fdps small{color:#a9a3d6}
+.fdst{display:grid;grid-template-columns:1fr 1fr;gap:4px}.fdst>div{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:6px;background:#141034;border:2px solid #050308;box-shadow:inset 0 0 0 1px #3a3470;padding:3px 8px;font:11px "Silkscreen","Kanit",monospace}
+.fdst i svg{width:16px;height:16px}.fdst span{color:#a9a3d6}.fdst b{color:#fff;font-size:13px}
+.fdatk{background:#141034;border:3px solid #050308;padding:6px 9px;font-size:12px;flex:1;min-height:0;overflow:auto}.fdatk p{margin:3px 0 6px;color:#dcd8ff}
+.fdh{display:flex;justify-content:space-between;gap:8px;font:12px "Silkscreen","Kanit",monospace}.fdh em{font-style:normal;color:#ff6a6a;white-space:nowrap}
+.fdgl small{font:11px "Silkscreen",monospace;color:#7fd8ff}.fdgs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.fdg{text-align:left;color:inherit;font-family:inherit;cursor:pointer;display:flex;gap:6px;align-items:center;background:#141034;border:3px solid #050308;padding:4px;font-size:11px}.fdg i{width:30px;height:30px;display:grid;place-items:center;background:#0b0920;border:2px solid #3a3470;font-style:normal}.fdg i svg{width:24px;height:24px}.fdg i.em{color:#6a6490}
+.fdg small{display:block;color:#a9a3d6}.fdg.c3 i{border-color:#ffb02e}.fdg.c2 i{border-color:#b866ff}.fdg.c1 i{border-color:#4f8fd8}
+.fdact{display:flex;gap:6px;justify-content:flex-end}.fdact .btn{min-height:40px}
 </style>
 </head>
 <body>
@@ -1077,6 +1101,7 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
     <div id="cur" class="plate"><span><svg class="ico" id="icG"></svg><b id="gold">0</b></span><span><svg class="ico" id="icD"></svg><b id="gems">0</b></span></div>
   </div>
   <div id="ctrl">
+    <button class="btn p" id="bPause">PAUSE</button>
     <button class="btn" id="bSpd">1x</button>
     <button class="btn g" id="bAuto">AUTO SKILL</button>
     <button class="btn t" id="bNext">AUTO: NEXT</button>
@@ -2373,7 +2398,7 @@ function hud(){$('#gold').textContent=fmt(S.gold);$('#gems').textContent=fmt(S.g
  {const tp=S.team.reduce((a,id)=>a+power(id),0);$('#pw').textContent=fmt(tp);if(tp>(S.st.maxPow||0))S.st.maxPow=tp;const tl=$('#ptl');if(tl)tl.textContent=S.title||''}
  $('#d_heroes').classList.toggle('on',Object.keys(S.heroes).some(canUp));$('#d_summon').classList.toggle('on',S.gems>=100);hudDots();{const dp=$('#d_play');if(dp)dp.classList.toggle('on',S.tix>0&&S.best>=5)}}
 function canUp(id){const o=S.heroes[id];if(o.lv<CAP[o.evo]){const nd=xpNeed(o.lv)-(o.xp||0);return foodXp()>=nd&&S.gold>=nd*FEE}if(o.evo<2)return canEvo(id);return false}
-$('#bSpd').onclick=()=>{S.speed=S.speed%3+1;hud();save()};
+let PAUSED=false;$('#bPause').onclick=()=>{PAUSED=!PAUSED;$('#bPause').textContent=PAUSED?'RESUME':'PAUSE';$('#bPause').className='btn '+(PAUSED?'y':'p')};$('#bSpd').onclick=()=>{S.speed=S.speed%3+1;hud();save()};
 $('#bAuto').onclick=()=>{S.autoSk=!S.autoSk;hud();save()};
 $('#bNext').onclick=()=>{S.next=!S.next;hud();save()};
 function buildCards(){const c=$('#cards');let h='';for(let i=0;i<4;i++){const id=S.team[i];if(!id){h+=`<button class="card plate empty" data-e="1">+ เพิ่มฮีโร่</button>`;continue}const o=S.heroes[id],hh=HEROES[id];h+=`<button class="card plate r${hh.r}" data-i="${i}" style="--ec:${EL[hh.el].c}"><span class="cpt">${pImg(id,o.evo)}</span><div style="flex:1"><div class="nm">${evoTag(o.evo)}${hh.n}</div><div class="st">Lv${o.lv} ${'★'.repeat(o.evo+1)}</div><div class="bar"><i id="hp${i}"></i><span id="ht${i}"></span></div><div class="bar e"><i id="en${i}"></i></div></div><div class="rdy">READY</div></button>`}c.innerHTML=h}
@@ -2388,7 +2413,35 @@ function openM(p,arg){cur=p;tip=null;pend=null;if(['heroes','trait','enchant','e
 function closeM(){if(cur==='starter'||cur==='offline')return;autoR=false;pAuto=false;pfOpen=false;pIdx=false;$('#modal').hidden=true;cur=null;tip=null;pend=null;resetArm=false;if(B&&B.mode==='stage'&&teamChanged){teamChanged=false;startStage(S.cur)}}
 let teamChanged=false;
 $('#mx').onclick=closeM;$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#view')){closeView();return}if(G)gskip();else if(tip){tip=null;pend=null;rp()}else if(cur)closeM()});
-function rp(){const b=$('#pbody');$('#mx').hidden=cur==='starter'||cur==='offline';$('.pan').classList.toggle('wide',['heroes','index','trait','bag','enchant','evolve','potential','craft','events','quests','summon','shop','ach','arena','play','more','assets'].includes(cur));b.innerHTML=({assets:pAssets,play:pPlay,more:pMore,enchant:pEnchant,evolve:pEvolve,potential:pPotential,craft:pCraft,events:pEvents,quests:pQuests,trait:pTrait,stages:pStages,heroes:pHeroes,bag:pBag,summon:pSummon,raid:pRaid,starter:pStarter,settings:pSettings,index:pIndex,tower:pTower,shop:pShop,offline:pOffline,ach:pAch,arena:pArena})[cur]();if(cur==='events')passBind()}
+/* ---------- Fighter detail (form tabs, portrait, stats grid, attacks, passive, gear, actions) ---------- */
+let fdF=null;
+function fdPortrait(id,f){const e=charOf(id),F=e&&e.forms&&e.forms[f];return F&&F._profileUrl||(f===0&&e&&e._profileUrl)||heroSpr(id,f).url}
+function pFdet(){const id=sel,h=HEROES[id],o=S.heroes[id];if(fdF==null||fdF>2)fdF=o.evo;const f=fdF,lk=f>o.evo,st=stats(id),md=st.md,inT=S.team.includes(id),e=charOf(id),col=EL[h.el].c,sk=h.sk[f],s2=h.s2,
+ skD=m=>fmt(Math.round(st.pw*m*(1+(md.skillDmg||0)))),TG=s=>s.fx==='heal'?'HEAL':s.tg==='all'?'AOE':s.tg==='ally1'||s.tg==='allies'?'ALLY':'SINGLE',
+ I=(k,c)=>pxsvg(TSH[k],{c,w:'#ffffff',d:sh(c,.45)}),pct=v=>Math.round((v||0)*100)+'%',
+ SR=[['heart','#ff4a5a','HP',fmt(st.hp)],['sword','#bfe8ff',h.dt==='mag'?'MAG':'ATK',fmt(st.pw)],['bolt','#7ff0ff','SPEED',st.spd.toFixed(2)],['star','#ffd34d','CRIT',pct(st.crit)],
+  ['clover','#6fff7a','ENERGY','+'+pct(md.energy)],['flame','#ff8a3d','CRIT DMG','+'+pct(st.critD)],['drop','#ff3b5c','LIFESTEAL',pct(md.lifesteal)],['crown','#ff6ad8','SPECIAL','+'+pct(md.skillDmg)],
+  ['shield','#7ab8ff','DEFENSE',pct(Math.min(.6,md.guard||0))],['eye','#bfe8ff','DODGE',pct(md.dodge)]],
+ PM=PSM[f],pm={};for(const k in h.ps.m)pm[k]=h.ps.m[k]*PM;
+ const FN=['BASE','EVO','MAX'],tabs=FN.map((n,i)=>`<button class="fdt${i===f?' on':''}${i>o.evo?' lk':''}" data-fdf="${i}">${i>o.evo?'🔒 ':''}${n}</button>`).join(''),
+ gear=['w','a','c'].map(sl=>{const it=S.items.find(x=>x.o===id&&x.sl===sl);return`<button class="fdg${it?' c'+it.r:''}" data-fdgear="${sl}">${it?`<i>${gIcon(it)}</i><div><b>${SLOTN[sl]}</b><small>${itStat(it)}</small></div>`:`<i class="em">+</i><div><b>${SLOTN[sl]}</b><small>ว่าง · แตะใส่</small></div>`}</button>`}).join(''),
+ bn=e&&e.basic&&e.basic.name?e.basic:{name:'โจมตีปกติ',desc:'พุ่งเข้าโจมตีศัตรูตรงหน้า แล้วกลับตำแหน่ง'};
+ return`<h2>${lk?'???':h.f[f].t}</h2><div class="fdw">
+ <div class="fdl"><div class="fdtabs">${tabs}</div>
+  <div class="fdp" style="--ec:${col};--rc:${RCOL[h.r]}"><div class="fdring"></div><div class="fdring b"></div><img src="${fdPortrait(id,f)}" alt="" class="${lk?'sil':''}">
+   <span class="fdel" style="color:${col}">${I(h.el==='fire'?'flame':h.el==='nature'?'clover':h.el==='light'?'star':h.el==='dark'?'skull':h.el==='ice'?'drop':'bolt',col)} ${EL[h.el].n}</span>
+   <span class="fdrole">${ROLE[h.role]} · ${ROWN[rowOf(id)]}</span>${lk?'<span class="fdlk">🔒 ยังไม่ปลดล็อก</span>':''}</div>
+  <div class="fdbar"><span class="t${h.r}">${RAR[h.r]}</span><b>${'★'.repeat(1+(o.star||0))}</b><span>${FN[o.evo]}</span><em>⚡ ${fmt(power(id))}</em></div>
+  <div class="fdlv"><div><small>LEVEL</small><b>${o.lv}/${CAP[o.evo]}</b></div><div class="fdxp"><u style="width:${Math.min(100,o.lv/CAP[o.evo]*100)}%"></u></div><button class="btn g" data-fdlv="1" ${o.lv>=CAP[o.evo]?'disabled':''}>${o.lv>=CAP[o.evo]?'MAX LEVEL':'LEVEL UP'}</button></div>
+  <div class="fdps"><b style="color:${col}">✦ พาสซีฟ: ${h.ps.n}</b><ul>${modLines(pm).map(x=>`<li>${x}</li>`).join('')}</ul><small>ร่าง ${FN[f]} · พาสซีฟ x${PM}</small></div></div>
+ <div class="fdr"><div class="fdst">${SR.map(([k,c,n,v])=>`<div><i>${I(k,c)}</i><span>${n}</span><b>${v}</b></div>`).join('')}</div>
+  <div class="fdatk"><div class="fdh"><b>ATTACK</b><em>BASE DMG ${fmt(st.pw)}</em></div><p><b>${bn.name}</b> — ${bn.desc}</p>
+   <div class="fdh"><b style="color:${s2.c||col}">✸ SPECIAL: ${s2.n}</b><em>${TG(s2)} · ${s2.fx==='heal'?'':'DMG '+skD(s2.m)} · CD ${s2.cd}s</em></div>
+   <div class="fdh"><b style="color:${lk?'#888':sk.c}">✹ ULTIMATE: ${lk?'???':sk.n}</b><em>${lk?'ปลดล็อกเมื่ออีโว':TG(sk)+(sk.fx==='heal'?'':' · DMG '+skD(sk.m)+(sk.tg==='all'?' TO EACH ENEMY':''))}</em></div>
+   ${e&&e.skill&&e.skill.desc&&!lk?`<p>${e.skill.desc}</p>`:''}</div>
+  <div class="fdgl"><small>GEAR</small><div class="fdgs">${gear}</div></div>
+  <div class="fdact"><button class="btn sm" data-tback="1">◀ กลับ</button><button class="btn ${inT?'r':'t'}" data-a="team">${inT?'REMOVE FROM TEAM':'ADD TO TEAM'}</button><button class="btn p" data-goto="evolve" ${o.evo>=2?'disabled':''}>${o.evo>=2?'AWAKENED!':'EVOLVE'}</button><button class="btn sm" data-view="1">VIEW</button></div></div></div>`}
+function rp(){const b=$('#pbody');$('#mx').hidden=cur==='starter'||cur==='offline';$('.pan').classList.toggle('wide',['heroes','fdet','index','trait','bag','enchant','evolve','potential','craft','events','quests','summon','shop','ach','arena','play','more','assets'].includes(cur));b.innerHTML=({assets:pAssets,play:pPlay,more:pMore,enchant:pEnchant,evolve:pEvolve,potential:pPotential,craft:pCraft,events:pEvents,quests:pQuests,trait:pTrait,stages:pStages,heroes:pHeroes,bag:pBag,summon:pSummon,raid:pRaid,starter:pStarter,fdet:pFdet,settings:pSettings,index:pIndex,tower:pTower,shop:pShop,offline:pOffline,ach:pAch,arena:pArena})[cur]();if(cur==='events')passBind()}
 function skDesc(sk){const t={one:'ศัตรู 1 ตัว',all:'ศัตรูทั้งหมด',ally1:'เพื่อนที่เลือดน้อยสุด',allies:'เพื่อนทั้งทีม'}[sk.tg];let s=`${t} · ${sk.fx==='heal'?'ฮีล':'ดาเมจ'} ${Math.round(sk.m*100)}% ATK`;if(sk.burn)s+=' · ติดไฟ';if(sk.stun)s+=` · สตัน ${sk.stun}s`;if(sk.shield)s+=' · โล่';if(sk.dmg)s+=` · เสาแสงใส่ศัตรู ${Math.round(sk.dmg*100)}%`;return s}
 let tip=null,pend=null;
 const GRD=['C','B','A','S','SS','SSS'],GCOL=['#9a96b8','#6fe08a','#5fb0ff','#ffd34d','#ff8a3d','#ff5ad8'];
@@ -2416,11 +2469,11 @@ function pHeroes(){const own=Object.keys(S.heroes).filter(k=>HEROES[k]).sort((a,
  const pwI=grade(st.pw,[50,100,200,400,700]),hpI=grade(st.hp,[500,1000,2000,4000,7000]),spI=grade(st.spd,[1.05,1.15,1.25,1.38,1.55]),crI=grade(st.crit,[.1,.15,.22,.3,.4]);
  const sks=[['s1',h.sk[o.evo],'สกิล 1 · อัลติ'],['s2',h.s2,`สกิล 2 · ${h.s2.cd} วิ`],['ps',h.ps,'พาสซีฟ']].map(([k,x,l])=>`<button class="chip" data-tip="${k}" style="--c:${x.c||EL[h.el].c}"><small>${l}</small><b>${x.n}</b></button>`).join('');
  const gear=['w','a','c'].map(sl=>{const it=S.items.find(x=>x.o===id&&x.sl===sl);return`<button class="chip" data-tip="g${sl}" style="--c:${it?['#9a96b8','#6fe08a','#5fb0ff','#c98bff','#ffb02e'][it.r]||'#fff':'#3a3550'}"><small>${SLOTN[sl]}${it&&wFit(it,id)<1?' · <em>ไม่เข้าสาย</em>':''}</small><b class="${it?'c'+it.r:''}">${it?itStat(it):'ว่าง · แตะใส่'}</b></button>`}).join('');
- const extra=`<div class="nmB">${h.n}</div><div class="sub"><span class="t${h.r}">${RAR[h.r]}</span><i class="bar"></i>${trLine(id)}</div><div class="frm">${h.f[o.evo].t} · <span style="color:${EL[h.el].c}">ธาตุ${EL[h.el].n}</span> · ${ROLE[h.role]} · ${ROWN[rowOf(id)]}</div><div class="pwr">POWER ${fmt(power(id))}</div><button class="vbtn" data-view="1">VIEW</button>`;
+ const extra=`<div class="nmB">${h.n}</div><div class="sub"><span class="t${h.r}">${RAR[h.r]}</span><i class="bar"></i>${trLine(id)}</div><div class="frm">${h.f[o.evo].t} · <span style="color:${EL[h.el].c}">ธาตุ${EL[h.el].n}</span> · ${ROLE[h.role]} · ${ROWN[rowOf(id)]}</div><div class="pwr">POWER ${fmt(power(id))}</div><button class="vbtn" data-view="1">VIEW</button><button class="vbtn dt" data-fdet="1">DETAIL</button>`;
  return`<div class="chd"><span class="ribbon">COLLECTION</span><button class="synb" data-tip="syn">⚡ Synergy <em>${synAll().act.length}</em></button><button class="synb" data-tip="form">⚔ จัดแถว</button><span class="tstrip">ทีม ${strip}</span></div>
  <div class="col"><div class="cl"><div class="teq"><div class="teqh"><b>EQUIPPED TEAM</b><span>TEAM POWER <em>${fmt(S.team.reduce((a,k)=>a+power(k),0))}</em></span></div><div class="tsls">${tslots}</div></div><div class="clsf">${clsb}<small>เลือกฮีโร่แล้วแตะช่องทีมเพื่อใส่ (เมาส์ลากได้) · ลากช่องทีมไปช่องอื่นเพื่อสลับ · ลากออกมาที่รายชื่อเพื่อเอาออก</small></div><div class="cgrid scrl">${list.map(k=>ccard(k,'data-h')).join('')||'<p class="note">ไม่มีฮีโร่ระดับนี้</p>'}</div>
   <div class="cft">${['all',...Object.keys(ORD)].map(r=>`<button data-cf="${r}" class="${cfil===r?'on':''}" style="${r!=='all'?'--rc:'+RCOL[r]:''}">${r==='all'?'ทั้งหมด':RAR[r]}</button>`).join('')}<button class="btn p sm" data-idx="1" style="margin-left:auto">INDEX</button><span class="cnt" style="margin-left:0">${ic('hero',14)} ${own.length}/${HIDS.length}</span></div></div>
- <div class="cr"><div class="stage side pfst" style="height:210px;--rc:${RCOL[h.r]};--ec:${EL[h.el].c}"><div class="rays"></div>${profileHtml(id)}<div class="pftext"><div class="nmB">${h.n}</div>${profileInfo(id)}<div class="pwr">POWER ${fmt(power(id))}</div></div><button class="vbtn" data-view="1">VIEW</button></div>
+ <div class="cr"><div class="stage side pfst" style="height:210px;--rc:${RCOL[h.r]};--ec:${EL[h.el].c}"><div class="rays"></div>${profileHtml(id)}<div class="pftext"><div class="nmB">${h.n}</div>${profileInfo(id)}<div class="pwr">POWER ${fmt(power(id))}</div></div><button class="vbtn" data-view="1">VIEW</button><button class="vbtn dt" data-fdet="1">DETAIL</button></div>
   <div class="abt"><button class="ab sk" data-tip="sks"><i>${ic('sword',14)}</i>SKILLS<em>2</em></button><button class="ab ps" data-tip="pss"><i>${ic('star',14)}</i>PASSIVES<em>${1+(o.tr&&TRAITS[o.tr]?1:0)}</em></button><button class="ab st" data-tip="star"><i>✦</i>STAR<em>${o.star||0}/5</em></button></div>
   <div class="lvb">Lv ${o.lv}<span class="tr3"><i style="width:${o.lv/cap*100}%"></i></span><span style="color:var(--mu)">${o.lv>=cap?(o.evo<2?'ตัน · อีโวได้':'MAX LEVEL'):'MAX '+cap}</span></div>
   <div class="gr"><div>${gHtml(pwI)}<span><small>${h.dt==='mag'?'MAG':'ATK'}</small><b>${fmt(st.pw)}</b></span></div><div>${gHtml(hpI)}<span><small>HP</small><b>${fmt(st.hp)}</b></span></div><div>${gHtml(spI)}<span><small>SPD</small><b>${st.spd.toFixed(2)}</b></span></div><div>${gHtml(crI)}<span><small>CRIT</small><b>${Math.round(st.crit*100)}%</b></span></div></div>
@@ -2844,6 +2897,10 @@ $('#pbody').onclick=e=>{if(e.target.classList.contains('tipw')){tip=null;pend=nu
  else if(d.cq){crQ=d.cq==='max'?'max':+d.cq;rp()}
  else if(d.craft){const c=CRAFT.find(x=>x.id===crSel),o=c.opts[crOpt],mx=crMax(o),q=crQ==='max'?mx:Math.min(crQ,mx);if(q>0){srcTake(o.src,q*o.n);if(o.gold)S.gold-=q*o.gold;c.give(q);toast(`คราฟ ${c.n} x${q} สำเร็จ!`,'#ffb02e');hud();save();rp()}}
  else if(d.view){openAnimViewer(sel)}
+ else if(d.fdet){cur='fdet';fdF=null;tip=null;rp()}
+ else if(d.fdf){fdF=+d.fdf;rp()}
+ else if(d.fdlv){cur='heroes';tip='lv';rp()}
+ else if(d.fdgear){cur='heroes';tip='g'+d.fdgear;rp()}
  else if(d.sw){const i=S.team.indexOf(d.sw);if(i>=0&&!S.team.includes(sel)){const old=d.sw;S.team[i]=sel;teamChanged=true;tip=null;toast(`${HEROES[sel].n} ลงทีมช่อง ${i+1} แทน ${HEROES[old].n}`,'#2fe0c0');hud();save();rp()}}
  else if(d.gotr){cur='trait';tip=null;ttab='detail';armRR=false;lastSel=null;rp()}
  else if(d.tback){autoR=false;cur='heroes';tip=null;lastSel=null;rp()}
@@ -3220,7 +3277,7 @@ if(location.hash==='#dev')window.DEV={CHAR_REGISTRY,openAnimViewer,evoCine,cutSk
 function fit(){const de=document.documentElement,vw=de.clientWidth||innerWidth,vh=de.clientHeight||innerHeight,rot=S.set.rotate&&vh>vw*1.05,s=rot?Math.min((vh-56)/W,(vw-8)/H):Math.min(vw/W,vh/H);window.GROT=rot;window.GSC=s;$('#game').style.transform=`translate(-50%,-50%)${rot?' rotate(90deg)':''} scale(${s})`;$('#rot').style.display=!rot&&vh>vw&&vw<700?'block':'none';K=clamp(Math.ceil(s*(devicePixelRatio||1)),1,3);cv.width=W*K;cv.height=H*K}
 addEventListener('resize',fit);fit();
 let last=performance.now(),tick=0;
-function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;if(cutT>0)cutT-=rdt;if(HS>0)HS-=rdt;update(storyOn?0:rdt*S.speed*(cutT>0?.3:1)*(HS>0?.08:1),rdt);render();updCards();tick+=rdt;if(tick>1){tick=0;evTick();if(S.tix<3&&Date.now()-S.tixT>=15*60*1000){S.tix++;S.tixT=Date.now();save();hud()}if(cur==='raid')rp()}requestAnimationFrame(frame)}
+function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;if(cutT>0)cutT-=rdt;if(HS>0)HS-=rdt;update(storyOn||PAUSED?0:rdt*S.speed*(cutT>0?.3:1)*(HS>0?.08:1),rdt);render();updCards();tick+=rdt;if(tick>1){tick=0;evTick();if(S.tix<3&&Date.now()-S.tixT>=15*60*1000){S.tix++;S.tixT=Date.now();save();hud()}if(cur==='raid')rp()}requestAnimationFrame(frame)}
 S.team=S.team.filter(k=>S.heroes[k]&&HEROES[k]);if(S.team.length){startStage(S.cur);setTimeout(()=>{offCheck();if(!S.tut&&!offRw)tutStart()},500)}else{hud();buildCards();openM('starter')}
 document.fonts&&document.fonts.ready.then(()=>{});
 requestAnimationFrame(frame);
