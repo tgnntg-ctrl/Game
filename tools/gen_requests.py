@@ -82,11 +82,43 @@ REQ = [
    'Gear, inventory, loot','sixteen RPG equipment icons: weapon, armour, accessory, relic, each in rare, epic, legendary and mythic quality with rising ornament','P3',UI_OK),
 ]
 
+# ---------------- representative roster (one per tier) — see design/roster/*.json ----------------
+ROSTER = [
+ ('MIREI','mirei','E','young frost archer girl with long pale-blue hair, white and navy hooded hunter coat with fur trim, crystal longbow, cool determined eyes','ice-blue crescent arrows, ricochet arcs, frost shards','#bff0ff'),
+ ('SEREN','seren','L','gentle priestess with long golden-white hair, white and gold robes with layered sashes, tall staff topped by a floating halo ring','golden halo rings, light pillars, feather motes','#ffe14d'),
+ ('VEX','vex','M','lean hooded reaper youth with dark violet cloak, crimson eyes, long curved scythe with violet edge, shadowy tattered hem','violet shadow slashes, crimson soul wisps, shadow clones','#c03aff'),
+ ('OBORO','oboro','S','mysterious forest summoner woman with long moss-green hair, layered green and black robes with mushroom-shaped ornaments, grimoire, a small orange fox spirit at her side','glowing lime spores, poison mist, gravity spore well, fox spirit','#b8ff6a'),
+ ('NULL','null','Z','silent young swordsman with stark white hair, black long coat with white lining, red eyes, a thin black blade with a white edge; aura of frozen time','monochrome time-stop shards, inverted colours, delayed white slash lines, clock-face rings','#ff2a4a'),
+]
+for code, cid, tier, desc, fxdesc, col in ROSTER:
+    pr = 'P2' if tier in ('E','L') else 'P2'
+    REQ += [
+     A(f'CHR-{code}-MASTER', f'art/{cid}/master_turnaround.png', 'character / master',
+       f'{cid} Character Master: front, side, back and 3/4 view, three forms (base, evo, max) side by side', '3072x1536', '2:1', 1, '3 forms x 4 views grid', 'plain flat grey', 'none (reference sheet)',
+       'n/a', 'n/a', 'reference only', 'normal', 'n/a', 'Locks the design for every later asset of this character',
+       f'original character design sheet, {desc}; front, side, back and three-quarter views; three evolution forms side by side with rising ornament and aura; consistent proportions, clean pixel-art rendering, neutral pose', pr,
+       'Approved by art lead before any other asset of this character is produced; becomes the Character Master'),
+     A(f'CHR-{code}-SHEETS', f'art/{cid}/{{base,evo,max}}_{{idle,attack,skill,skill2,hit,victory,defeat}}.png', 'character / sprite sheet',
+       f'{cid} battle animations per form, facing right', 'cell height 110-160 px', 'per cell', 0, 'one horizontal strip per animation: idle 6-8, attack 6-8, skill 8-10, skill2 6-8, hit 3-4, victory 6-8, defeat 6-8', 'transparent', 'RGBA',
+       'feet centre on ground line', 'feet centre (ax, ay per cell)', 'units', 'normal', 'attack 0.45-0.6 s, skill 0.6-1.0 s',
+       'Battle, preview, evolution', f'pixel-art sprite sheet of {desc}, facing right, side view battle pose, frames in one horizontal row with equal cell size, on transparent background; matches the approved Character Master exactly', pr, CHAR_OK),
+     A(f'CHR-{code}-PORTRAITS', f'art/{cid}/{{base,evo,max}}_{{profile,face,cutin}}.png', 'character / portrait',
+       f'{cid} profile (full body), face (square) and ultimate cut-in (bust) per form', 'profile 300x400, face 144x144, cutin 360x360', 'mixed', 9, '9 files', 'transparent', 'RGBA', 'feet / centre', 'feet / centre', 'UI, cinematic', 'normal', 'static',
+       'Heroes grid, detail, cut-in', f'{desc}; full-body portrait, square face portrait, and dramatic bust for an ultimate cut-in, each on transparent background', pr, CHAR_OK),
+     A(f'CHR-{code}-SUMMON', f'art/{cid}/summon.png', 'character / summon artwork',
+       f'{cid} reveal artwork for the {tier}-tier summon cinematic', '720x960', '3:4', 1, 'single image', 'none', 'RGBA transparent', 'feet centre (360,940)', 'feet centre', 'cinematic', 'normal', 'reveal 3-7 s',
+       'Summon reveal', f'heroic full-body splash pose of {desc}, surrounded by {fxdesc}, dynamic angle, facing right', pr, CHAR_OK),
+     A(f'VFX-{code}-SIGNATURE', f'art/{cid}/{{base,evo,max}}_vfx_{{basic,skill,ult}}.png', 'vfx / sheet',
+       f'{cid} signature effects: {fxdesc}', '8-12 frames, cells 192-320 px', 'per cell', 10, 'one strip per effect per form', 'transparent', 'RGBA, black-free', 'centre', 'centre', 'VFX above units', 'additive', 'basic 0.3 s, skill 0.5 s, ult 1.0-1.5 s',
+       'Combat VFX for this character only', f'pixel-art VFX sprite sheet: {fxdesc}, main colour {col}, bright core with soft falloff, 8-12 frames from spawn to dissipate, on transparent background', pr, VFX_OK),
+    ]
+
 def main():
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
     with open(os.path.join(ROOT, 'docs', 'ASSET_REQUESTS.json'), 'w', encoding='utf-8') as f:
         json.dump({'style': STYLE, 'fields': FIELDS, 'assets': REQ}, f, ensure_ascii=False, indent=1)
-    L = ['# Asset Request Manifest', '', 'Generated by `tools/gen_requests.py`; edit there, not here.',
+    L = ['# Asset Request Manifest (for Gemini / external art team)', '', 'Generated by `tools/gen_requests.py`; edit there, not here.', '',
+         '**How to use with Gemini:** generate each character MASTER first, get it approved, then attach the approved master as the reference image for every SHEETS / PORTRAITS / SUMMON / VFX prompt of that character. Ask for transparent PNG; if the tool returns a background, remove it before delivery. Deliver files under the exact filename; run `python3 -I tools/build_packs.py --check`.', '',
          'Every prompt ends with the shared style line:', '', f'> {STYLE}', '',
          'Approved masters (`art/kaito/`, `art/rook/`) must not be redrawn or overwritten.', '',
          '| Priority | ID | File | Category | Status |', '|---|---|---|---|---|']
