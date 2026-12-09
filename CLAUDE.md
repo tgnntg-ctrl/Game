@@ -12,7 +12,7 @@ KAITO: original premium anime pixel idle RPG. Single-file game `index.html`, Tha
 
 ## Hard rules
 - Talk to the user in Thai. Original IP only — no franchise characters.
-- Roster is **Brikk only** (user directive, 2026-12): `art/kaito`, `art/rook` and the design roster were removed; they live in git history and branch `backup/pre-brikk-only`. Brikk (`art/brikk/`) is the production benchmark for the next 49 characters.
+- Roster is **Brikk only** (user directive, 2026-12): `art/kaito`, `art/rook` and the design roster were removed; they live in git history and commit `f5b16c0`. Brikk (`art/brikk/`) is the production benchmark for the next 49 characters.
 - Never modify `raw/<id>/` (original deliveries). Do not generate character images; import delivered ZIPs with `tools/import_character.py`.
 - Keep hero IDs stable; preserve save data (`localStorage` `psc_save_v1`). Dev/preview tools must not write the save.
 - Gameplay must be deterministic w.r.t. visuals: no `Math.random` in visual code (use `VR`), damage via sim-time `evAt`, wave end on `!simBusy()`.

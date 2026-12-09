@@ -205,7 +205,7 @@ Implementation: a `cine` timeline in the same format as combat timelines (steps 
 
 ## 8. First character integration — 001 Brikk (2026-12-09)
 
-Roster reduced to Brikk only (user directive). Kaito, Rook and the 49-entry design roster were removed from the game; they remain in git history and branch `backup/pre-brikk-only`. Old saves load: unknown hero IDs move to `S.retired`, the team falls back to installed heroes, the starter screen shows Brikk.
+Roster reduced to Brikk only (user directive). Kaito, Rook and the 49-entry design roster were removed from the game; they remain in git history and commit `f5b16c0`. Old saves load: unknown hero IDs move to `S.retired`, the team falls back to installed heroes, the starter screen shows Brikk.
 
 Pipeline and QC: `docs/ASSET_PIPELINE.md`. Media: `docs/media/brikk_*.png`, `docs/media/brikk_combat.gif` (built from 100 real-battle canvas frames; a video recording was not possible in the headless container).
 
@@ -218,6 +218,7 @@ Pipeline and QC: `docs/ASSET_PIPELINE.md`. Media: `docs/media/brikk_*.png`, `doc
 | hit / guard / death / victory | knockback 0.16 s + flash; shield absorbs with reduced knockback (0.9) + BLOCK; 8-step dissolve alpha 1 → 0; victory reached |
 | `tbrikk_ui.js` | card, detail and summon reveal use the anime portrait (`base_face` / `base_profile`); preview summon does not change the save |
 | `tdet.js` | LOW vs ULTRA `SAME true` (40 s and 150 s runs) |
+| `tperf.js` | 10 sim-minutes: heap 9.5 MB start → 9.5 MB end (no growth); peak 39 fx / 329 particles / 18 queued events; ms per update+render in headless software Chromium: LOW 6.2, MED 16.2, HIGH 14.1, ULTRA 19.3 (not a real-device FPS) |
 | `te2.js` / `tpv.js` / `tds.js` | `[]` / save keys unchanged / only `lastSeen` differs |
 
 Fixes found while testing:
