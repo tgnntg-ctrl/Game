@@ -6,14 +6,16 @@
 - One file, `index.html` (~440 KB): HTML/CSS/JS on a 960×540 canvas, with no build step.
 - No image or audio files. Sprites, icons, backgrounds and VFX are all drawn with code. Music and sound effects are synthesized with WebAudio.
 - Systems that already worked and were kept: stages/waves/bosses, tower, raid, gacha, items, traits, potential, evolution (3 forms), save/backup, story, settings.
-- 24 heroes. **4 have been upgraded to Rig v2** (kaito, rin, kuro, aria). The remaining 20 still use the old skeleton sprites, which are below target.
+- 24 heroes. **All 24 now use Rig v2**, with poses grouped by weapon type: katana/sword, fist, staff, scythe, club, bow, gun, book.
 
 ## 2. What was done in this phase (P1 vertical slice)
 | Item | Details |
 |---|---|
 | Rig v2 | IK arms and legs, 4-tone hue-shifted shading, selective outline, fixed back-foot anchor (no foot sliding) |
 | Animation | idle 4 frames + attack 4 frames (wind-up → slash/strike → follow-through → recover) with smear arcs in the element color |
-| 4 weapon types | katana (Kaito), gauntlets (Rin), staff (Aria), scythe (Kuro) |
+| 9 weapon types | katana, sword (crossguard), gauntlets, staff, scythe, club (mace), bow (draw, nock, release), gun (aim, muzzle flash, recoil), book (open pages, cast circle). New hairstyles bob and mohawk |
+| Hit / death | Hit = recoil tilt + white flash; death = fall backward pivoting at the feet + fade (transforms, not dedicated frames) |
+| Cut-in | The hero cut-in crop moved onto the face (rig v2); the boss shows full body instead of a cropped section |
 | Evolution forms | Normal / Evolved / Awakened differ in costume color, hair, accessories (horns, crown, mask, wings, halo) and weapon glow tiers. In battle, Evolved adds an aura and motes; Awakened adds an outline glow and a rotating sigil ring |
 | Cinematic queue | `qB()` queues banners so they don't overlap, skips duplicates, and pauses while a cut-in is showing |
 | Accessibility | "Reduce flashing" setting plus the existing screen-shake toggle and `prefers-reduced-motion` support |
@@ -26,11 +28,12 @@
 | At least one normal/evolved pair visibly different | PASS | Rin EVO vs Kaito normal in `battle_mixed_forms.png` |
 | Detailed arena (background + ambient + torches) | PASS (procedural) | same image |
 | Enemy wave + boss | PASS (mechanically) | `ultimate_cutin.png` |
-| Boss art at reference level | **FAIL** | The boss sprite in the cut-in is a blurry, enlarged legacy sprite |
+| Boss art at reference level | **FAIL** | The cut-in now shows the full body (`boss_cutin.png`), but the boss is still a legacy sprite, not rig v2 or hand-drawn |
 | Ultimate cut-in + banners that don't overlap | PASS | `ultimate_cutin.png` → `skill_vfx.png` (banner waits until the cut-in ends) |
 | Distinct signature VFX per hero | PARTIAL | There are many VFX types (beam/nova/eclipse/meteor…), but they aren't designed specifically for each of the 4 heroes |
-| hit / death / skill-cast / victory animations | **FAIL** | No dedicated frames; the game uses white flash and fade instead |
-| Remaining 20 heroes at the same standard | **FAIL** | Still legacy sprites |
+| hit / death animations | PARTIAL | Uses transforms (recoil, fall-down), not dedicated frames |
+| victory animation | **FAIL** | None yet |
+| All 24 heroes at the same standard | PASS (procedural) | `battle_new_rigs.png`, `hero_cutin.png` |
 | Art quality near references 1–8 | **BLOCKED** | Needs hand-made assets (section 4) |
 
 ## 4. Assets needed to reach the references (not yet available)
