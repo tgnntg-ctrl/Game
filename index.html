@@ -1140,6 +1140,63 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 .hsr{display:flex;gap:6px;align-items:center;margin:4px 0}.hsr input{flex:1;background:#0b0920;border:3px solid #050308;box-shadow:inset 0 0 0 1px #3a3470;color:#fff;font:12px "Silkscreen","Kanit",monospace;padding:5px 8px}.hsr span{font:10px "Silkscreen",monospace;color:#a9a3d6;white-space:nowrap}
 #bStats{position:absolute;right:10px;top:62px;min-width:150px;font-size:11px;background:#2a2458}
 #stp{position:absolute;right:10px;top:100px;width:240px;background:#1d1846ee;border:3px solid #050308;box-shadow:inset 0 0 0 2px #e8b84a;padding:6px 8px;font:10px "Silkscreen","Kanit",monospace;z-index:2}#stp b{color:#ffd34d}#stp div{display:grid;grid-template-columns:60px 1fr;gap:2px 6px;margin-top:4px}#stp i{height:8px;background:#050308;align-self:center}#stp u{display:block;height:100%}#stp em{grid-column:2;font-style:normal;color:#a9a3d6}
+/* ===== shiny variant + cinematic summon / rare reveal ===== */
+.cc .shyk,.gc .gys{position:absolute;right:4px;top:18px;z-index:3;font:900 13px/1 sans-serif;font-style:normal;color:#fff6a0;text-shadow:0 0 6px #ffe14d,0 0 2px #000;animation:shyTw 1.2s ease-in-out infinite}
+.gc .fr i.gys{left:auto;right:3px;top:3px;background:none;padding:0}
+.gc.gy.on .fr{box-shadow:0 0 0 2px #fff6a0,0 0 22px #ffe14d,inset 0 0 14px #fff6a0}
+.shyb{position:absolute;left:8px;top:8px;z-index:3;font:9px "Silkscreen","Kanit",monospace;font-style:normal;color:#2a1a00;background:linear-gradient(90deg,#fff6a0,#ffc23a,#fff6a0);background-size:200% 100%;padding:3px 6px;border:2px solid #050308;animation:shySh 1.6s linear infinite}
+@keyframes shyTw{0%,100%{opacity:.55;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
+@keyframes shySh{to{background-position:-200% 0}}
+/* rarity hint beams */
+.gbm{position:absolute;inset:0;z-index:5;pointer-events:none}
+.gbm i{position:absolute;top:-10%;bottom:-10%;width:18px;margin-left:-9px;background:linear-gradient(90deg,transparent,var(--rc) 30%,#fff 50%,var(--rc) 70%,transparent);box-shadow:0 0 24px var(--rc);transform:scaleY(0);transform-origin:top;opacity:.9;animation:bmDn .42s calc(var(--i)*70ms) cubic-bezier(.3,1.4,.5,1) forwards}
+.gbm i.bR,.gbm i.bE{width:10px;margin-left:-5px;opacity:.6}
+.gbm i.bM,.gbm i.bS,.gbm i.bZ{width:30px;margin-left:-15px;animation-name:bmDn,bmPl;animation-duration:.42s,.22s;animation-iteration-count:1,infinite;animation-direction:normal,alternate}
+.gbm i.y::after{content:'✦';position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);color:#fff;font:900 22px sans-serif;text-shadow:0 0 10px #ffe14d,0 0 20px #ffe14d}
+.gbm b{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,var(--rc),transparent 60%);opacity:0;animation:bmFi .5s .3s forwards}
+@keyframes bmFi{to{opacity:.7}}
+.gbm.out{animation:fout .24s forwards}
+@keyframes bmDn{to{transform:scaleY(1)}}
+@keyframes bmPl{to{filter:brightness(1.6)}}
+@keyframes fout{to{opacity:0}}
+/* shiny tell before burst */
+.pshy{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,rgba(255,246,160,.35),transparent 60%)}
+.pshy b{font:900 120px/1 sans-serif;color:#fff;text-shadow:0 0 30px #ffe14d,0 0 60px #ffb02e;animation:pshB .9s cubic-bezier(.2,1.5,.4,1)}
+.pshy i{position:absolute;left:50%;top:50%;width:6px;height:6px;background:#fff6a0;box-shadow:0 0 8px #ffe14d}
+.pshy i:nth-child(odd){background:#fff}
+.pshy i{animation:pshI .9s ease-out forwards}
+.pshy i:nth-child(2){--a:0deg}.pshy i:nth-child(3){--a:30deg}.pshy i:nth-child(4){--a:60deg}.pshy i:nth-child(5){--a:90deg}.pshy i:nth-child(6){--a:120deg}.pshy i:nth-child(7){--a:150deg}.pshy i:nth-child(8){--a:180deg}.pshy i:nth-child(9){--a:210deg}.pshy i:nth-child(10){--a:240deg}.pshy i:nth-child(11){--a:270deg}.pshy i:nth-child(12){--a:300deg}.pshy i:nth-child(13){--a:330deg}
+@keyframes pshB{0%{transform:scale(0) rotate(-180deg)}60%{transform:scale(1.3) rotate(20deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes pshI{from{transform:rotate(var(--a)) translateX(0)}to{transform:rotate(var(--a)) translateX(260px) scale(.3);opacity:0}}
+/* reveal: summon artwork & pack backdrop */
+#cine .cbg{background:var(--sbg,radial-gradient(circle at 60% 50%,var(--ec) 0,color-mix(in srgb,var(--rc) 45%,#000) 35%,#05040c 80%))}
+#cine.cN .chr{height:360px;bottom:40px}
+#cine.cN .crays{opacity:.55}
+#cine.shy .chr img{filter:var(--shf)}
+#cine.shy .chr .cm{filter:var(--shf) drop-shadow(0 0 16px #ffe14d) drop-shadow(0 0 4px #fff)}
+.cshy{position:absolute;inset:0;z-index:6;pointer-events:none}
+.cshy b{position:absolute;right:40px;top:40px;font:22px "Silkscreen","Kanit",monospace;color:#2a1a00;background:linear-gradient(90deg,#fff6a0,#ffc23a,#fff6a0);background-size:200% 100%;padding:6px 12px;border:3px solid #050308;box-shadow:0 0 24px #ffe14d;opacity:0;animation:fin .3s 1.1s forwards,shySh 1.6s linear infinite}
+.cshy i{position:absolute;width:4px;height:14px;background:#fff;box-shadow:0 0 8px #ffe14d;animation:shyTw 1.1s ease-in-out infinite}
+.cshy i::after{content:'';position:absolute;left:-5px;top:5px;width:14px;height:4px;background:#fff}
+.cshy i:nth-child(1){left:62%;top:27%;animation-delay:-0.39s;transform:scale(0.53)}
+.cshy i:nth-child(2){left:76%;top:20%;animation-delay:-0.37s;transform:scale(0.54)}
+.cshy i:nth-child(3){left:74%;top:35%;animation-delay:-0.04s;transform:scale(0.80)}
+.cshy i:nth-child(4){left:46%;top:38%;animation-delay:-0.09s;transform:scale(0.80)}
+.cshy i:nth-child(5){left:78%;top:23%;animation-delay:-0.95s;transform:scale(0.94)}
+.cshy i:nth-child(6){left:79%;top:15%;animation-delay:-0.58s;transform:scale(0.78)}
+.cshy i:nth-child(7){left:56%;top:13%;animation-delay:-0.56s;transform:scale(0.59)}
+.cshy i:nth-child(8){left:68%;top:26%;animation-delay:-0.54s;transform:scale(0.90)}
+.cshy i:nth-child(9){left:77%;top:31%;animation-delay:-0.10s;transform:scale(0.90)}
+.cshy i:nth-child(10){left:54%;top:55%;animation-delay:-0.10s;transform:scale(1.00)}
+.cshy i:nth-child(11){left:78%;top:15%;animation-delay:-0.62s;transform:scale(0.85)}
+.cshy i:nth-child(12){left:76%;top:62%;animation-delay:-0.78s;transform:scale(0.83)}
+.cshy i:nth-child(13){left:71%;top:54%;animation-delay:-0.30s;transform:scale(1.06)}
+.cshy i:nth-child(14){left:86%;top:39%;animation-delay:-0.08s;transform:scale(0.71)}
+.cshy i:nth-child(15){left:73%;top:51%;animation-delay:-0.73s;transform:scale(0.70)}
+.cshy i:nth-child(16){left:46%;top:23%;animation-delay:-0.51s;transform:scale(0.62)}
+.cshy i:nth-child(17){left:63%;top:27%;animation-delay:-0.93s;transform:scale(0.80)}
+.cshy i:nth-child(18){left:84%;top:17%;animation-delay:-0.76s;transform:scale(0.90)}
+@media (prefers-reduced-motion:reduce){.gbm i,.pshy,.cshy i,.shyk,.gys,.shyb{animation:none!important;transform:none}}
 </style>
 </head>
 <body>
@@ -1702,7 +1759,18 @@ for(const P of PACKS)if(P.art&&P.art.forms)registerChar({id:P.id,heroId:P.id,nam
 
 function mkSpr(d){const f=[0,1,2,3,4].map(i=>build(d,i)),s=f[0],bf=d.kind==='slime'?null:Array.from({length:RIGN.N},(_,i)=>rig3(d,i));return{s,w:whiten(s),f,wf:f.map(whiten),bf,url:s.toDataURL()}}
 /* small portrait: dedicated face image when the character has one, else the profile sprite (cropped by CSS) */
-function pImg(id,evo,extra){const sp=heroSpr(id,evo);return sp.face?`<img class="fc" src="${sp.face}" alt="" ${extra||''}>`:`<img src="${sp.url}" alt="" ${extra||''}>`}
+/* ---------- shiny variant: palette-shift fallback, cached per sprite frame ---------- */
+const SHY_RATE=1/64,shyRate=()=>window.__shy!=null?window.__shy:SHY_RATE;
+const shyOf=id=>{const h=HEROES[id];return h&&h.pack&&h.pack.shiny||{hue:160,sat:1.3}};
+const isShy=id=>!!(S.heroes[id]&&S.heroes[id].shiny);
+const shyCss=id=>{const x=shyOf(id);return`filter:hue-rotate(${x.hue}deg) saturate(${x.sat})`};
+const shyAt=id=>isShy(id)?` style="${shyCss(id)}"`:'';
+const SHYC=new WeakMap();
+function shyTex(img,hue,sat){if(!img||!img.width)return img;let m=SHYC.get(img);if(m)return m;try{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data,
+ h0=hue/360;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;let r=a[i]/255,g=a[i+1]/255,b=a[i+2]/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;if(mx===mn)continue;const dd=mx-mn;let sa=l>.5?dd/(2-mx-mn):dd/(mx+mn),hh=mx===r?(g-b)/dd+(g<b?6:0):mx===g?(b-r)/dd+2:(r-g)/dd+4;hh=(hh/6+h0)%1;sa=Math.min(1,sa*sat);
+  const q=l<.5?l*(1+sa):l+sa-l*sa,pp=2*l-q,f=t=>{t=(t+1)%1;return t<1/6?pp+(q-pp)*6*t:t<.5?q:t<2/3?pp+(q-pp)*(2/3-t)*6:pp};a[i]=f(hh+1/3)*255;a[i+1]=f(hh)*255;a[i+2]=f(hh-1/3)*255}
+ x.putImageData(d,0,0);m=c}catch(e){m=img}SHYC.set(img,m);return m}
+function pImg(id,evo,extra){const sp=heroSpr(id,evo);const sy=isShy(id)?` style="${shyCss(id)}"`:'';return sp.face?`<img class="fc" src="${sp.face}" alt=""${sy} ${extra||''}>`:`<img src="${sp.url}" alt=""${sy} ${extra||''}>`}
 /* ===== KAITO: code-drawn rig (vector -> low-res pixel art), no image assets ===== */
 const KRIG=(()=>{
 const R=d=>d*Math.PI/180,dir=a=>[Math.sin(R(a)),Math.cos(R(a))],add=(p,v,l)=>[p[0]+v[0]*l,p[1]+v[1]*l],lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -2161,7 +2229,7 @@ const bgOf=k=>BGS[k]||(BGS[k]=makeScene(k));
 /* ---------- battle ---------- */
 const HPOS=[[410,418],[338,380],[318,440],[248,400]];
 let B=null;
-function mkHero(id,i,pi){if(pi==null)pi=i;const o=S.heroes[id],st=stats(id),sp=heroSpr(id,o.evo),h=HEROES[id];return{side:0,id,name:formName(id,o.evo),el:h.el,maxHp:st.hp,hp:st.hp,atk:st.pw,spd:st.spd,crit:st.crit,critD:st.critD,mods:st.md,row:rowOf(id),cls:h.role,x:HPOS[pi][0],y:HPOS[pi][1],sc:3,spr:sp.s,wh:sp.w,fr:sp.f,frw:sp.wf,bf:sp.bf,an:sp.an,sht:sp.sht,energy:0,cd:rnd(.2,.9),lunge:0,flash:0,dead:false,alpha:1,burn:null,bleed:null,stun:0,shield:0,enter:id==='kaito'?.55:0,ph:Math.random()*6,evo:o.evo,sk:h.sk[o.evo],s2:h.s2,s2cd:h.s2.cd*rnd(.4,.7),ranged:!!RANGED[h.wp],auraT:0,pts:h.pack&&h.pack.points||null,shiny:!!o.shiny,shx:h.pack&&h.pack.shiny||{hue:160,sat:1.3}}}
+function mkHero(id,i,pi){if(pi==null)pi=i;const o=S.heroes[id],st=stats(id),sp=heroSpr(id,o.evo),h=HEROES[id];return{side:0,id,name:formName(id,o.evo),el:h.el,maxHp:st.hp,hp:st.hp,atk:st.pw,spd:st.spd,crit:st.crit,critD:st.critD,mods:st.md,row:rowOf(id),cls:h.role,x:HPOS[pi][0],y:HPOS[pi][1],sc:3,spr:sp.s,wh:sp.w,fr:sp.f,frw:sp.wf,bf:sp.bf,an:sp.an,sht:sp.sht,energy:0,cd:rnd(.2,.9),lunge:0,flash:0,dead:false,alpha:1,burn:null,bleed:null,stun:0,shield:0,enter:id==='kaito'?.55:0,ph:Math.random()*6,evo:o.evo,sk:h.sk[o.evo],s2:h.s2,s2cd:h.s2.cd*rnd(.4,.7),ranged:!!RANGED[h.wp],auraT:0,pts:h.pack&&h.pack.points||null,shiny:!!o.shiny,shx:h.pack&&h.pack.shiny||{hue:160,sat:1.3},sig:h.pack&&h.pack.vfx&&h.pack.vfx.signature?h.pack.vfx.signature[o.evo]||h.pack.vfx.signature[0]:null}}
 function mkEnemy(d,el,lvl,type,pos,key){const L=Math.pow(1.22,lvl);const mul=type==='boss'?12:type==='elite'?4:type==='raid'?1:1;const am=type==='boss'?2.2:type==='elite'?1.5:type==='raid'?2.4:1;const sp=anySpr(key,d);const hp=type==='raid'?9e15:Math.round(120*L*mul);return{side:1,row:pos[0]<650?'f':'b',name:d.n,el,maxHp:hp,hp,atk:Math.round(10*L*am),spd:type==='raid'?1.1:.8,crit:.05,x:pos[0],y:pos[1],sc:type==='boss'?4.6:type==='raid'?6:type==='elite'?3.8:3,spr:sp.s,wh:sp.w,fr:sp.f,frw:sp.wf,bf:sp.bf,an:sp.an,sht:sp.sht,energy:0,cd:rnd(.6,1.4),lunge:0,flash:0,dead:false,alpha:1,burn:null,stun:0,shield:0,enter:.7,ph:Math.random()*6,boss:type==='boss'||type==='raid',type,sk:null,ranged:false,auraT:0,lvl,mech:type==='boss'||type==='raid'?(d.mech||(type==='raid'?'abyss':null)):null,gold:Math.round(6*Math.pow(L,.55)*(type==='boss'?8:type==='elite'?3:1))}}
 function newB(mode){const po=S.team.map((id,i)=>i).sort((a,b)=>(rowOf(S.team[a])==='f'?0:1)-(rowOf(S.team[b])==='f'?0:1)||a-b),hs=S.team.map((id,i)=>mkHero(id,i,po.indexOf(i))),ta=hs.reduce((a,u)=>a+u.mods.teamAtk,0),tr=hs.reduce((a,u)=>a+u.mods.teamRegen,0);hs.forEach(u=>u.atk=Math.round(u.atk*(1+ta)));return{mode,t:0,wave:1,heroes:hs,enemies:[],state:'fight',timer:0,fx:[],parts:[],texts:[],shake:0,dim:0,flash:0,banner:null,raidDmg:0,raidT:40,idx:S.cur,hard:mode==='stage'&&!!S.hm,teamAtk:ta,teamRegen:tr,regT:0,floor:1,farm:false}}
 const MECH={enrage:['คลั่ง','เลือดต่ำกว่า 50% จะคลั่ง ATK +50% ความเร็ว +40% · รีบปิดด้วยสกิลแรงๆ'],summon:['เรียกสมุน','เลือด 66% และ 33% เรียกสมุน 2 ตัว · บอสลดดาเมจที่ได้รับ 60% จนกว่าสมุนจะตาย · ใช้สกิลหมู่'],ice:['เกราะน้ำแข็ง','ทุก 10 วิ สร้างโล่ 12% และแช่แข็งฮีโร่ ATK สูงสุด 1.5 วิ · ธาตุไฟทำลายโล่ x2'],lava:['ลาวาปะทุ','ทุก 8 วิ ลาวาปะทุใส่แถวหน้า 9% HP + ติดไฟ และบอสแรงขึ้น 8% ทุกครั้ง · ปิดเกมให้เร็ว ใช้ธาตุน้ำแข็ง'],rift:['รอยแยกดวงดาว','ทุก 9 วิ ดูดพลังสกิลทั้งทีม 50% · เลือด 50% จะอมตะและเรียกเศษดาว 2 ตัว ถ้าไม่ฆ่าใน 8 วิ บอสฟื้น 15%'],abyss:['ตราเหว','ทุก 12 วิ ตราเหวกัดแถวหลัง 8% HP · เวลาเหลือ 15 วิ บอสคลั่ง ATK +60%']};
@@ -2274,7 +2342,7 @@ function xRing(g,x,y,r,w,col,a,sq){g.globalAlpha=a;g.strokeStyle=col;g.lineWidth
 function xSlash(g,x,y,r,a0,span,th,col,al){g.globalAlpha=al;g.fillStyle=col;g.beginPath();g.arc(x,y,r,a0,a0+span);g.arc(x+Math.cos(a0+span/2)*th,y+Math.sin(a0+span/2)*th,r-th*.4,a0+span,a0,true);g.closePath();g.fill()}
 function xParts(x,y,n,cols,sp,sh,life,grav){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.4+Math.random()*.8);B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(grav?20:0),l:life*(.6+Math.random()*.6),m:life,c:cols[i%cols.length],s:2+Math.floor(Math.random()*3),g:grav||0,sh})}}
 /* pow: 1 basic, 2 special, 3 ultimate */
-function eImpact(src,t,el,pow,delay){if(!t)return;const P=XPAL[el]||XPAL.light,dir=src&&src.side?-1:1,dur=pow===3?.75:pow===2?.55:.38,S0=pow===3?1.9:pow===2?1.4:1;
+function eImpact(src,t,el,pow,delay){if(!t)return;const P0=XPAL[el]||XPAL.light,P=src&&src.sig?[src.sig,P0[1],P0[2]]:P0,dir=src&&src.side?-1:1,dur=pow===3?.75:pow===2?.55:.38,S0=pow===3?1.9:pow===2?1.4:1;
  const fx=mkfx(dur,[[0,()=>{const c=ctr(t);if(pow>=2){B.shake=Math.max(B.shake||0,pow===3?6:3)}hitStop(pow===3?.09:pow===2?.05:.03);
    xParts(c.x,c.y,pow===3?26:pow===2?16:8,[P[0],P[1]],pow===3?150:110,el==='storm'||el==='light'?'st':el==='nature'?'lf':el==='fire'?'fl':null,.55,el==='fire'?-40:el==='nature'?30:0)}]],(g,f)=>{
   const c=ctr(t),q=f.t/dur,e=1-Math.pow(1-q,3),fade=Math.max(0,1-q);g.save();LIT(g);
@@ -2295,7 +2363,7 @@ function eImpact(src,t,el,pow,delay){if(!t)return;const P=XPAL[el]||XPAL.light,d
   g.restore();RST(g)});
  B.fx.push(delay?fxDelay(fx,delay):fx)}
 /* rear aura under a caster for specials/ultimates */
-function castAuraFx(u,el,ult){const P=XPAL[el]||XPAL.light,dur=ult?1:.6;B.fx.unshift(Object.assign(mkfx(dur,[],(g,f)=>{const q=f.t/dur,fade=q<.15?q/.15:1-Math.max(0,(q-.6)/.4),x=u.x+(u.dx||0),y=u.y+2;g.save();LIT(g);g.translate(x,y);g.scale(1,.32);g.rotate(f.t*(ult?2.4:3));const R0=ult?54:36;
+function castAuraFx(u,el,ult){const P0=XPAL[el]||XPAL.light,P=u.sig?[u.sig,P0[1],P0[2]]:P0,dur=ult?1:.6;B.fx.unshift(Object.assign(mkfx(dur,[],(g,f)=>{const q=f.t/dur,fade=q<.15?q/.15:1-Math.max(0,(q-.6)/.4),x=u.x+(u.dx||0),y=u.y+2;g.save();LIT(g);g.translate(x,y);g.scale(1,.32);g.rotate(f.t*(ult?2.4:3));const R0=ult?54:36;
  xRing(g,0,0,R0,3,P[0],fade*.9,1);xRing(g,0,0,R0*.8,1,P[1],fade*.7,1);g.globalAlpha=fade*.9;g.fillStyle=P[1];for(let k=0;k<12;k++){const a=k*.5236;g.fillRect(Math.cos(a)*R0*.9-2,Math.sin(a)*R0*.9-2,4,4)}
  g.strokeStyle=P[0];g.lineWidth=2;g.beginPath();for(let k=0;k<=6;k++){const a=k*2.094+(k%2?0:1.047);g.lineTo(Math.cos(a)*R0*.78,Math.sin(a)*R0*.78)}g.stroke();g.restore();
  g.save();LIT(g);const gr=g.createRadialGradient(x,y-20,0,x,y-20,R0);gr.addColorStop(0,P[0]+'66');gr.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=fade;g.fillStyle=gr;g.fillRect(x-R0,y-20-R0,R0*2,R0*2);g.restore();RST(g)}),{ground:1}))}
@@ -2415,7 +2483,8 @@ function drawUnit(u){if(!u.spr&&!u.fr)return;if(B.state!=='win')u.winS=null;cons
  if(u.id==='kaito'&&!u.dead)KRIG.aura(ctx,u,x,u.y,B.t);
  if(u.evo>0&&!u.dead){LIT(ctx);ctx.globalAlpha=.25+.1*Math.sin(B.t*6);ctx.fillStyle=EL[u.el].c;ctx.beginPath();ctx.ellipse(x,u.y,w*.42,w*.13,0,0,6.283);ctx.fill();RST(ctx)}
  if(u.trl&&u.trl.length&&!u.dead){const T=tintOf(WH,EL[u.el].c);LIT(ctx);for(const q of u.trl){ctx.globalAlpha=u.alpha*q.l/.18*.45;ctx.save();ctx.translate(Math.round(q.x),Math.round(q.y));if(u.side)ctx.scale(-1,1);ctx.drawImage(T,X0,Y0,w,h);ctx.restore()}RST(ctx)}
- ctx.globalAlpha=u.alpha;ctx.save();ctx.translate(Math.round(x),Math.round(y));if(u.side)ctx.scale(-1,1);if(!u.dead&&(u.evo>0||u.boss||u.rg||u.inv)){const col=u.inv?'#fff6a8':u.rg?'#ff3b3b':u.boss?'#ff4a6a':EL[u.el].c,T=tintOf(WH,col),pa=(u.evo===2||u.boss?.5:.3)+.18*Math.sin(B.t*5+u.ph),o=u.evo===2||u.boss?2.2:1.5;LIT(ctx);ctx.globalAlpha=u.alpha*pa;for(const[ox,oy]of[[-o,0],[o,0],[0,-o],[0,o]])ctx.drawImage(T,X0+ox,Y0+oy,w,h);if(u.evo===2||u.boss){ctx.globalAlpha=u.alpha*pa*.35;ctx.drawImage(T,X0-o*1.6,Y0-o*2,w+o*3.2,h+o*2)}RST(ctx);ctx.globalAlpha=u.alpha}ctx.drawImage(SP,X0,Y0,w,h);if(u.flash>0){ctx.globalAlpha=u.alpha*Math.min(1,u.flash*9);ctx.drawImage(WH,X0,Y0,w,h)}if(RG&&!u.dead&&!u.sht)rigVfx(u,fi,sc);ctx.restore();ctx.globalAlpha=1;
+ ctx.globalAlpha=u.alpha;ctx.save();ctx.translate(Math.round(x),Math.round(y));if(u.side)ctx.scale(-1,1);if(!u.dead&&(u.evo>0||u.boss||u.rg||u.inv)){const col=u.inv?'#fff6a8':u.rg?'#ff3b3b':u.boss?'#ff4a6a':EL[u.el].c,T=tintOf(WH,col),pa=(u.evo===2||u.boss?.5:.3)+.18*Math.sin(B.t*5+u.ph),o=u.evo===2||u.boss?2.2:1.5;LIT(ctx);ctx.globalAlpha=u.alpha*pa;for(const[ox,oy]of[[-o,0],[o,0],[0,-o],[0,o]])ctx.drawImage(T,X0+ox,Y0+oy,w,h);if(u.evo===2||u.boss){ctx.globalAlpha=u.alpha*pa*.35;ctx.drawImage(T,X0-o*1.6,Y0-o*2,w+o*3.2,h+o*2)}RST(ctx);ctx.globalAlpha=u.alpha}ctx.drawImage(u.shiny?shyTex(SP,u.shx.hue,u.shx.sat):SP,X0,Y0,w,h);if(u.flash>0){ctx.globalAlpha=u.alpha*Math.min(1,u.flash*9);ctx.drawImage(WH,X0,Y0,w,h)}if(RG&&!u.dead&&!u.sht)rigVfx(u,fi,sc);ctx.restore();ctx.globalAlpha=1;
+ if(u.shiny&&!u.dead){LIT(ctx);for(let i=0;i<4;i++){const ph=(B.t*1.3+i*.25+u.ph)%1,tw=Math.sin(ph*Math.PI),sx=x+Math.sin(i*2.4+u.ph)*w*.32,sy=y-h*.15-((i*37)%10)/10*h*.6-ph*10;ctx.globalAlpha=tw*.95;ctx.fillStyle=i%2?'#ffffff':'#fff08a';ctx.fillRect(sx-1,sy-4*tw,2,8*tw);ctx.fillRect(sx-4*tw,sy-1,8*tw,2)}RST(ctx);ctx.globalAlpha=1}
  if(u.dead)return;const top=y-27*sc-6;
  if(u.stun>0){for(let i=0;i<3;i++){const a=B.t*5+i*2.1;ctx.fillStyle='#ffe14d';ctx.fillRect(x+Math.cos(a)*14-2,top+4+Math.sin(a)*4-2,4,4)}}
  if(u.type==='raid')return;
@@ -2490,7 +2559,7 @@ function pFdet(){const id=sel,h=HEROES[id],o=S.heroes[id];if(fdF==null||fdF>2)fd
  bn=e&&e.basic&&e.basic.name?e.basic:{name:'โจมตีปกติ',desc:'พุ่งเข้าโจมตีศัตรูตรงหน้า แล้วกลับตำแหน่ง'};
  return`<h2>${lk?'???':h.f[f].t}</h2><div class="fdw">
  <div class="fdl"><div class="fdtabs">${tabs}</div>
-  <div class="fdp" style="--ec:${col};--rc:${RCOL[h.r]}"><div class="fdring"></div><div class="fdring b"></div><img src="${fdPortrait(id,f)}" alt="" class="${lk?'sil':''}">
+  <div class="fdp" style="--ec:${col};--rc:${RCOL[h.r]}"><div class="fdring"></div><div class="fdring b"></div><img src="${fdPortrait(id,f)}" alt="" class="${lk?'sil':''}"${lk?'':shyAt(id)}>${!lk&&isShy(id)?'<i class="shyb">✦ SHINY</i>':''}
    <span class="fdel" style="color:${col}">${I(h.el==='fire'?'flame':h.el==='nature'?'clover':h.el==='light'?'star':h.el==='dark'?'skull':h.el==='ice'?'drop':'bolt',col)} ${EL[h.el].n}</span>
    <span class="fdrole">${ROLE[h.role]} · ${ROWN[rowOf(id)]}</span>${lk?'<span class="fdlk">🔒 ยังไม่ปลดล็อก</span>':''}</div>
   <div class="fdbar"><span class="t${h.r}">${RAR[h.r]}</span><b>${'★'.repeat(1+(o.star||0))}</b><span>${FN[o.evo]}</span><em>⚡ ${fmt(power(id))}</em></div>
@@ -2557,7 +2626,7 @@ const pct=v=>(v>=1?+v.toFixed(2):+v.toFixed(3))+'%';
 const hiNum=s=>s.replace(/(\d+(?:\.\d+)?%?)/g,'<span class="n">$1</span>');
 let cfil='all',enterFx=true,lastSel=null,ttab='detail',rolling=false,autoR=false,armRR=false,thist=[],lvAdd=0;
 let hSort='r';function hFilter(q){q=(q||'').toLowerCase();document.querySelectorAll('.cgrid .cc').forEach(b=>{const k=b.dataset.h||'';b.hidden=q&&!(HEROES[k]&&HEROES[k].n.toLowerCase().includes(q))})}
-function ccard(k,attr){const o=S.heroes[k],h=HEROES[k],ti=S.team.indexOf(k);return`<button class="cc${k===sel?' sel':''}" ${attr}="${k}" style="--rc:${RCOL[h.r]};--rg:${RGB[h.r]};--ec:${EL[h.el].c};--d:${(-Math.random()*1.7).toFixed(2)}s">${ti>=0?`<i class="ck">${ti+1}</i>`:''}<span class="lv">Lv ${o.lv}</span><i class="el"></i>${o.tr&&TRAITS[o.tr]?`<span class="ti2">${tIcon(o.tr)}</span>`:''}<img src="${heroSpr(k,o.evo).url}" alt=""><span class="sv">${'★'.repeat(o.evo+1)}</span>${o.star?`<span class="sb">✦${o.star}</span>`:''}<span class="nm">${h.n}</span></button>`}
+function ccard(k,attr){const o=S.heroes[k],h=HEROES[k],ti=S.team.indexOf(k);return`<button class="cc${k===sel?' sel':''}" ${attr}="${k}" style="--rc:${RCOL[h.r]};--rg:${RGB[h.r]};--ec:${EL[h.el].c};--d:${(-Math.random()*1.7).toFixed(2)}s">${ti>=0?`<i class="ck">${ti+1}</i>`:''}<span class="lv">Lv ${o.lv}</span><i class="el"></i>${o.tr&&TRAITS[o.tr]?`<span class="ti2">${tIcon(o.tr)}</span>`:''}<img src="${heroSpr(k,o.evo).url}" alt=""${shyAt(k)}>${o.shiny?'<i class="shyk">✦</i>':''}<span class="sv">${'★'.repeat(o.evo+1)}</span>${o.star?`<span class="sb">✦${o.star}</span>`:''}<span class="nm">${h.n}</span></button>`}
 function stageHtml(id,h0,extra){const h=HEROES[id],o=S.heroes[id];let sp='';for(let i=0;i<9;i++)sp+=`<i class="sp" style="left:${10+Math.random()*80}%;animation-delay:${(Math.random()*3).toFixed(2)}s"></i>`;
  return`<div class="stage${enterFx?' enter':''}${h0?'':' grow'}" style="${h0?'height:'+h0+'px;':''}--rc:${RCOL[h.r]};--ec:${EL[h.el].c}"><div class="rays"></div><div class="fl"></div>${sp}<div class="sl"></div><div class="hw"><img src="${heroSpr(id,o.evo).url}" alt="${h.n}"></div>${extra}</div>`}
 function trLine(id){const o=S.heroes[id],t=o.tr&&TRAITS[o.tr];return t?`<button class="trchip" data-gotr="1" style="--c:${t.r==='Z'?'#fff':RCOL[t.r]}">${tIcon(o.tr)}${t.n} ⇄</button>`:`<button class="trchip" data-gotr="1">ไม่มีลักษณะ · สุ่ม ⇄</button>`}
@@ -3109,18 +3178,20 @@ let G=null;
 function gwait(ms){return new Promise(r=>{if(!G||G.skip)return r();const t=setTimeout(r,ms);G.res=()=>{clearTimeout(t);r()}})}
 function gskip(){if(!G)return;if(G.done){closeG();return}G.skip=true;if(G.res)G.res()}
 function closeG(){if(!G)return;G.el.remove();G=null;if(!$('#modal').hidden)rp()}
-async function playGacha(res,n){if(G)G.el.remove();const best=res.reduce((a,r)=>Math.max(a,ORD[HEROES[r.id].r]),0);const el=document.createElement('div');el.id='gacha';G={skip:false,res:null,el,done:false};
+async function playGacha(res,n){if(G)G.el.remove();const best=res.reduce((a,r)=>Math.max(a,ORD[HEROES[r.id].r]),0),anyShy=res.some(r=>r.shy);const el=document.createElement('div');el.id='gacha';G={skip:false,res:null,el,done:false};
  let pts='';for(let i=0;i<26;i++){const a=Math.random()*6.283,r=150+Math.random()*170;pts+=`<i class="pt" style="--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${(Math.random()).toFixed(2)}s"></i>`}
  el.innerHTML=`<button class="btn r skip" id="gskip">ข้าม</button><div class="portal" id="gp"><div class="mc"></div><div class="rg"></div><div class="rg rg2"></div><div class="core"></div>${pts}</div><div class="gtxt">SUMMONING x${n}</div><div class="gflash" id="gf"></div>`;
  $('#game').append(el);SFX.play('portal');const me=G;el.querySelector('#gskip').onclick=gskip;const gp=el.querySelector('#gp'),gf=el.querySelector('#gf');
  const steps=Object.keys(ORD).slice(0,best+1);for(let i=0;i<steps.length;i++){gp.style.setProperty('--gc',RCOL[steps[i]]);if(i){gf.className='gflash';void gf.offsetWidth;gf.className='gflash sm';gp.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:300})}await gwait(i?Math.max(380,900/steps.length):800);if(G!==me)return}
+ if(!RMO){await beams(el,res,best);if(G!==me)return}
  if(best>=4){await preFx(el,best);if(G!==me)return}
+ if(anyShy&&!RMO){await shyTell(el);if(G!==me)return}
  await gwait(250);if(G!==me)return;gf.className='gflash';void gf.offsetWidth;gf.className='gflash on';gp.remove();el.querySelector('.gtxt').remove();
  const cols=n===1?1:n===10?5:10,cw=n===1?170:n===10?120:76,ch=n===1?220:n===10?158:80;
  const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;align-items:center';
- wrap.innerHTML=`<div class="gtitle">ผลการสุ่ม x${n}</div><div class="ggrid" style="grid-template-columns:repeat(${cols},${cw}px);grid-auto-rows:${ch}px">${res.map(r=>{const h=HEROES[r.id],k=h.r;return`<div class="gc g${k}${ORD[k]>=3?' hi':''}${k==='Z'?' zz':''}" style="--rc:${RCOL[k]}"><div class="in"><div class="bk"></div><div class="fr">${r.nw?'<i>NEW</i>':''}<img src="${heroSpr(r.id,0).url}" alt=""><b>${RAR[k]}</b>${n<50?`<small>${h.n}</small>`:''}</div></div></div>`}).join('')}</div><div class="gend" id="gend"><div class="gsum">${sumSummary(res)}</div><button class="btn g" id="gok">ตกลง</button>${S.gems>=sumCost(n)?`<button class="btn p" id="gagain">สุ่มอีก ${n} ครั้ง</button>`:''}</div>`;
+ wrap.innerHTML=`<div class="gtitle">ผลการสุ่ม x${n}</div><div class="ggrid" style="grid-template-columns:repeat(${cols},${cw}px);grid-auto-rows:${ch}px">${res.map(r=>{const h=HEROES[r.id],k=h.r;return`<div class="gc g${k}${ORD[k]>=3?' hi':''}${k==='Z'?' zz':''}${r.shy?' gy':''}" style="--rc:${RCOL[k]}"><div class="in"><div class="bk"></div><div class="fr">${r.nw?'<i>NEW</i>':''}${r.shy?'<i class="gys">✦</i>':''}<img src="${heroSpr(r.id,0).url}" alt=""${r.shy?` style="${shyCss(r.id)}"`:''}><b>${RAR[k]}</b>${n<50?`<small>${h.n}</small>`:''}</div></div></div>`}).join('')}</div><div class="gend" id="gend"><div class="gsum">${sumSummary(res)}</div><button class="btn g" id="gok">ตกลง</button>${S.gems>=sumCost(n)?`<button class="btn p" id="gagain">สุ่มอีก ${n} ครั้ง</button>`:''}</div>`;
  el.append(wrap);const cards=[...wrap.querySelectorAll('.gc')];
- for(let i=0;i<cards.length;i++){if(G!==me)return;if(G.skip)break;await gwait(i?(n===50?40:n===10?140:0):350);if(G!==me)return;if(G.skip)break;cards[i].classList.add('on');SFX.play('flip');const k=HEROES[res[i].id].r;if(ORD[k]>=3){await gwait(320);if(G!==me)return;if(!G.skip)await spotlight(res[i])}}
+ for(let i=0;i<cards.length;i++){if(G!==me)return;if(G.skip)break;await gwait(i?(n===50?40:n===10?140:0):350);if(G!==me)return;if(G.skip)break;cards[i].classList.add('on');SFX.play('flip');const k=HEROES[res[i].id].r;if(ORD[k]>=3||((res[i].nw||res[i].shy)&&n<=10)){await gwait(320);if(G!==me)return;if(!G.skip)await spotlight(res[i])}}
  if(G!==me)return;cards.forEach(c=>c.classList.add('on'));G.done=true;el.querySelector('#gskip').hidden=true;wrap.querySelector('#gend').classList.add('on');
  wrap.querySelector('#gok').onclick=closeG;const ag=wrap.querySelector('#gagain');if(ag)ag.onclick=()=>{G.el.remove();G=null;summon(n)}}
 function refreshHero(id,evolved){if(!B)return;const i=S.team.indexOf(id),u=B.heroes[i];if(!u||u.id!==id)return;const st=stats(id),o=S.heroes[id],sp=heroSpr(id,o.evo);const r=u.hp/u.maxHp;Object.assign(u,{maxHp:st.hp,hp:Math.round(st.hp*r),atk:Math.round(st.pw*(1+(B.teamAtk||0))),critD:st.critD,mods:st.md,s2:HEROES[id].s2,spd:st.spd,crit:st.crit,spr:sp.s,wh:sp.w,evo:o.evo,sk:HEROES[id].sk[o.evo],name:formName(id,o.evo)});if(evolved){spark(u.x,u.y-40,EL[u.el].c,40,260,1,4);spark(u.x,u.y-40,'#ffffff',20,200,.8,3);B.banner={t:0,d:1.8,txt:'EVOLUTION!',sub:u.name,c:EL[u.el].c};B.flash=.2}buildCards()}
@@ -3138,9 +3209,11 @@ const sumCost=n=>n===50?4500:n===10?900:100;
 function summon(n,auto){const cost=sumCost(n);if(S.gems<cost){autoRoll=false;return false}S.gems-=cost;S.st.sums+=n;sumRes=[];const F=feat(bnr);
  for(let i=0;i<n;i++){const W=heroRates(),r=gachaTier('h',['Z','S','M','L','E','R'].map(k=>[k,W[k]]));if(S.luck.n>0&&--S.luck.n<=0){S.luck.n=0;S.luck.m=0}
   const fp=F.filter(k=>HEROES[k].r===r),pool0=HIDS.filter(k=>HEROES[k].r===r),pool=pool0.length?pool0:HIDS,id=fp.length&&Math.random()<.5?fp[Math.floor(Math.random()*fp.length)]:pool[Math.floor(Math.random()*pool.length)];
-  if(!S.heroes[id]){S.heroes[id]={lv:1,evo:0};sumRes.push({id,nw:1});if(S.team.length<4){S.team.push(id);teamChanged=true}}
+  const shy=Math.random()<shyRate()?1:0;
+  if(S.heroes[id]&&shy&&!S.heroes[id].shiny){S.heroes[id].shiny=1;sumRes.push({id,shy:1});continue}
+  if(!S.heroes[id]){S.heroes[id]={lv:1,evo:0,shiny:shy};sumRes.push({id,nw:1,shy});if(S.team.length<4){S.team.push(id);teamChanged=true}}
   else if((S.heroes[id].sh=(S.heroes[id].sh||0)+1)&&S.asell[r]){S.gold+=SELLG[r];sumRes.push({id,g:SELLG[r]})}else{const c=DUPC[r];S.mats.cry+=c;sumRes.push({id,c})}}
- hud();save();const hi=sumRes.some(x=>ORD[HEROES[x.id].r]>=3);if(auto&&hi)autoRoll=false;rp();if(!(auto&&!hi)&&!S.set.skipAnim)playGacha(sumRes.slice(),n);return true}
+ hud();save();const hi=sumRes.some(x=>ORD[HEROES[x.id].r]>=3||x.shy);if(auto&&hi)autoRoll=false;rp();if(!(auto&&!hi)&&!S.set.skipAnim)playGacha(sumRes.slice(),n);return true}
 function autoStep(){if(!autoRoll||cur!=='summon'||G)return;if(!summon(10,true)){autoRoll=false;rp();toast('เพชรไม่พอ หยุด Auto Roll','#ff5a6a');return}if(autoRoll)setTimeout(autoStep,850)}
 function pityBar(lb,col,v,mx){return`<div class="bp"><div><span style="color:${col}">${lb}</span><b>${v} / ${mx}</b></div><i><u style="width:${Math.min(100,v/mx*100)}%;background:${col}"></u></i></div>`}
 function pSummon(){const B=BAN[bnr],F=feat(bnr),mm=60-new Date().getMinutes(),ss=59-new Date().getSeconds();
@@ -3210,17 +3283,25 @@ function cfx(cv,mode,col){const g=cv.getContext('2d'),P=[];let bolt=0,run=true,t
   g.globalAlpha=1;requestAnimationFrame(loop)};requestAnimationFrame(loop);return()=>run=false}
 function spotlight(r){return new Promise(done=>{const h=HEROES[r.id],k=h.r,ec=EL[h.el].c,tier=k==='Z'?'cZ':k==='S'?'cS':'cM',sk=h.sk[2]||h.sk[0];
  const sp=document.createElement('div');sp.id='cine';sp.className=tier;sp.style.setProperty('--rc',RCOL[k]);sp.style.setProperty('--ec',ec);
- const img=heroSpr(r.id,0).url,lt=RAR[k].split('').map((c,i)=>`<i style="animation-delay:${(k==='Z'?2.3:k==='S'?1.7:.5)+i*(k==='Z'?.16:.07)}s">${c}</i>`).join('');
+ const img=summonArt(r.id),lt=RAR[k].split('').map((c,i)=>`<i style="animation-delay:${(k==='Z'?2.3:k==='S'?1.7:.5)+i*(k==='Z'?.16:.07)}s">${c}</i>`).join('');
  let shards='';if(k!=='M')for(let i=0;i<14;i++){const a=i/14*6.283;shards+=`<i style="--x:${Math.cos(a)*700}px;--y:${Math.sin(a)*450}px;--r:${(Math.random()*720-360)|0}deg;clip-path:polygon(50% 50%,${50+Math.cos(a)*80}% ${50+Math.sin(a)*80}%,${50+Math.cos(a+.45)*80}% ${50+Math.sin(a+.45)*80}%)"></i>`}
+ if(r.shy){sp.classList.add('shy');sp.style.setProperty('--shf',`hue-rotate(${shyOf(r.id).hue}deg) saturate(${shyOf(r.id).sat})`)}const pk=h.pack&&h.pack.summon&&h.pack.summon.bg;if(pk)sp.style.setProperty('--sbg',`radial-gradient(circle at 60% 55%,${pk[1]}66,${pk[0]} 55%,#05040c)`);if(ORD[k]<3)sp.classList.add('cN');
  sp.innerHTML=`<div class="cbg"></div><canvas class="cfx" width="960" height="540"></canvas><div class="crays"></div>${k==='M'?'':`<div class="cring"></div><div class="cring c2"></div>`}
   <div class="band b1"></div><div class="band b2"></div><div class="slines"></div>
   <div class="chr"><img class="ca" src="${img}" alt=""><img class="cb" src="${img}" alt=""><img class="cm" src="${img}" alt=""></div>
-  ${k==='Z'?`<div class="zlt">${lt}</div>`:''}<div class="ctxt">${k==='Z'?'':`<div class="clt">${lt}</div>`}<b>${r.nw?'<span class="nw">NEW!</span>':''}${h.n}</b><span>${h.f[0].t} · <em style="color:${ec}">ธาตุ${EL[h.el].n}</em> · ${ROLE[h.role]}</span><q>${CQ[r.id]||''}</q><small>ULT · ${sk.n}</small></div>
+  ${k==='Z'?`<div class="zlt">${lt}</div>`:''}<div class="ctxt">${k==='Z'?'':`<div class="clt">${lt}</div>`}<b>${r.nw?'<span class="nw">NEW!</span>':''}${h.n}</b><span>${h.f[0].t} · <em style="color:${ec}">ธาตุ${EL[h.el].n}</em> · ${ROLE[h.role]}</span><q>${CQ[r.id]||(HQ[r.id]&&HQ[r.id][0])||''}</q><small>ULT · ${sk.n}</small></div>
   ${k==='S'?`<div class="ceye"><img src="${img}" alt=""></div><div class="cglt"></div>`:''}
   ${k==='Z'?`<div class="zdot"></div><div class="ztx">. . .</div><div class="zcut"></div><div class="zhalf zh1"></div><div class="zhalf zh2"></div><div class="zinv"></div><div class="zflare"></div>`:''}
-  ${k!=='M'?`<div class="cshd">${shards}</div>`:''}<div class="cfl"></div><div class="hint">แตะเพื่อไปต่อ</div>`;
- G.el.append(sp);SFX.play(k==='Z'?'zero':k==='S'?'secret':'mythic');const stop=cfx(sp.querySelector('.cfx'),k==='Z'?'zero':h.el,ec);const dur=k==='Z'?7600:k==='S'?5600:3800,minT=k==='Z'?2600:k==='S'?1800:500,t1=performance.now();
+  ${k!=='M'?`<div class="cshd">${shards}</div>`:''}<div class="cfl"></div>${r.shy?`<div class="cshy">${'<i></i>'.repeat(18)}<b>✦ SHINY ✦</b></div>`:''}<div class="hint">แตะเพื่อไปต่อ</div>`;
+ G.el.append(sp);SFX.play(k==='Z'?'zero':k==='S'?'secret':ORD[k]<3?'portal':'mythic');const stop=cfx(sp.querySelector('.cfx'),k==='Z'?'zero':h.el,ec);const dur=k==='Z'?7600:k==='S'?5600:ORD[k]<3?3400:3800,minT=k==='Z'?2600:k==='S'?1800:500,t1=performance.now();
  const fin=()=>{if(performance.now()-t1<minT&&!G.skip)return;clearTimeout(t);stop();sp.remove();done()};const t=setTimeout(fin,dur);sp.onclick=fin;G.res=()=>{clearTimeout(t);stop();sp.remove();done()}})}
+/* summon artwork: pack.summon.art -> form-0 profile -> sprite */
+function summonArt(id){const h=HEROES[id],a=h&&h.pack&&h.pack.summon&&h.pack.summon.art;if(a)return/[:/]/.test(a)?a:`art/${id}/${a}`;return fdPortrait(id,0)}
+/* rarity hint beams: one light column per pull, coloured by its rarity, highest last */
+async function beams(el,res,best){const L=res.length>10?res.filter((r,i)=>i%5===0||ORD[HEROES[r.id].r]>=2).slice(0,12):res,d=document.createElement('div');d.className='gbm';
+ d.innerHTML=L.map((r,i)=>{const k=HEROES[r.id].r;return`<i class="b${k}${r.shy?' y':''}" style="--rc:${RCOL[k]};--i:${i};left:${8+(i+.5)/L.length*84}%"></i>`}).join('')+`<b style="--rc:${RCOL[Object.keys(ORD)[best]]}"></b>`;
+ el.append(d);SFX.play('flip');await gwait(650+L.length*70);d.classList.add('out');await gwait(240);d.remove()}
+async function shyTell(el){const d=document.createElement('div');d.className='pshy';d.innerHTML='<b>✦</b>'+'<i></i>'.repeat(12);el.append(d);SFX.play('flip');await gwait(900);d.remove()}
 async function preFx(el,best){const d=document.createElement('div');d.className='pre'+(best===5?' pz':' ps');d.innerHTML=best===5?'<div class="pcrack"></div><div class="ptx">!?</div>':'<div class="ptx">!!</div>';el.append(d);await gwait(best===5?1300:800);d.remove()}
 
 
@@ -3413,7 +3494,7 @@ function arenaEnd(win){if(B.state!=='fight')return;B.state='done';const A=S.aren
 let msell=false,sellR={0:1};
 function msellHtml(){const L=S.items.filter(x=>!x.o&&sellR[x.r]),g=L.reduce((a,x)=>a+sellV(x),0);return`<div class="tipw"><div class="tipb plate msw"><h3>ขายอุปกรณ์หลายชิ้น</h3><p class="note">เลือกระดับที่จะขาย · ของที่ใส่อยู่จะไม่ถูกขาย</p><div class="msr">${RNAME.map((n,i)=>`<button class="${sellR[i]?'on':''}" data-msr="${i}" style="--rc:${GRC[i]}">${n} (${S.items.filter(x=>!x.o&&x.r===i).length})</button>`).join('')}</div><div class="mss">ขาย <b>${L.length}</b> ชิ้น ได้ ${ic('gold',13)} <b>${fmt(g)}</b></div><div class="acts" style="justify-content:flex-end"><button class="btn sm" data-msx="1">ยกเลิก</button><button class="btn r" data-msdo="1" ${L.length?'':'disabled'}>ขายเลย</button></div></div></div>`}
 
-if(location.hash==='#dev')window.DEV={CHAR_REGISTRY,openAnimViewer,evoCine,cutSkill,rig3,look,bgOf,spr:heroSpr,anySpr,WORLDS,playGacha,closeG,traitCine,TRAITS,get B(){return B},startStage,storyPlay,HEROES,get S(){return S},update,power,stats,eLv,ECV,offCalc,foodXp,xpNeed,raidTiers,set storyOff(v){storyOn=v}};
+if(location.hash==='#dev')window.DEV={CHAR_REGISTRY,openAnimViewer,evoCine,cutSkill,rig3,look,bgOf,spr:heroSpr,anySpr,WORLDS,playGacha,closeG,traitCine,TRAITS,get B(){return B},startStage,storyPlay,HEROES,get S(){return S},update,power,stats,eLv,ECV,offCalc,foodXp,xpNeed,raidTiers,set storyOff(v){storyOn=v},summon,openM,gskip,get G(){return G},shyTex};
 /* ---------- loop ---------- */
 function fit(){const de=document.documentElement,vw=de.clientWidth||innerWidth,vh=de.clientHeight||innerHeight,rot=S.set.rotate&&vh>vw*1.05,s=rot?Math.min((vh-56)/W,(vw-8)/H):Math.min(vw/W,vh/H);window.GROT=rot;window.GSC=s;$('#game').style.transform=`translate(-50%,-50%)${rot?' rotate(90deg)':''} scale(${s})`;$('#rot').style.display=!rot&&vh>vw&&vw<700?'block':'none';K=clamp(Math.ceil(s*(devicePixelRatio||1)),1,3);cv.width=W*K;cv.height=H*K}
 addEventListener('resize',fit);fit();
