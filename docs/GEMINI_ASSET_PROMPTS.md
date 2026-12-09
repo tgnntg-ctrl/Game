@@ -166,3 +166,13 @@ it gives the skill names and descriptions for the game.
 - Effects on black → additive `lighter`, no chroma key. Row 5 = VIEW/idle aura.
 - Model sheet → profile + face per form; cut-in → 3 panels; evolution rows → evolve per transition.
 - Made in code: hit/dodge/defeat/victory, icons.
+
+---
+
+## Character setups (use instead of attaching reference images)
+
+### ROOK — Rare, Front, Fighter (miner archetype, original design)
+Forms: Stone Delver → Obsidian Knight → Crystal Abyss Slayer.
+Passive **Infinite Pocket**: carries huge amounts of gear and resists knockback while holding a stance.
+Skill **Block Breaker Slash**: raises a stone block wall in front of himself, then smashes through it, breaking enemy armor.
+(Gemini message: see the chat log / README section "ROOK SETUP".)
