@@ -19,6 +19,7 @@
 | Cut-in | The hero cut-in crop moved onto the face (rig v2); the boss shows full body instead of a cropped section |
 | Evolution forms | Normal / Evolved / Awakened differ in costume color, hair, accessories (horns, crown, mask, wings, halo) and weapon glow tiers. In battle, Evolved adds an aura and motes; Awakened adds an outline glow and a rotating sigil ring |
 | Cinematic queue | `qB()` queues banners so they don't overlap, skips duplicates, and pauses while a cut-in is showing |
+| Compact UI | The side menu is now a translucent 2-column icon panel (labels on hover) and collapses to a single ☰ button, with a red dot if anything needs attention; the setting is remembered. Hero cards are slimmer (84→58 px) and translucent — `menu_compact.png`, `menu_collapsed.png` |
 | Accessibility | "Reduce flashing" setting plus the existing screen-shake toggle and `prefers-reduced-motion` support |
 | Performance | Headless Chromium (software render): average **60.2 FPS**, p95 frame time **16.7 ms** during battle. This is a headless test, not a real phone |
 

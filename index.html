@@ -409,7 +409,32 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 #menu .mic{width:36px;height:36px;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
 #menu .mhi{display:flex;height:36px;align-items:flex-end}#menu .mhi img{width:28px;height:28px;image-rendering:pixelated;filter:drop-shadow(1px 0 0 #120a1c) drop-shadow(-1px 0 0 #120a1c) drop-shadow(0 1px 0 #120a1c) drop-shadow(0 -1px 0 #120a1c)}#menu .mhi img+img{margin-left:-10px;transform:scaleX(-1)}
 #menu .ml{font:700 11px/1 "Chakra Petch",sans-serif;color:#fff;text-shadow:-1px -1px 0 #120a1c,1px -1px 0 #120a1c,-1px 1px 0 #120a1c,1px 1px 0 #120a1c,0 2px 0 #120a1c;letter-spacing:.2px}
-#menu .dot{top:-6px!important;right:-6px!important;width:16px!important;height:16px!important;border-radius:50%;border:2px solid #120a1c!important;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ff6a7a 18%,#e0182e 60%,#8a0a18 100%)!important;box-shadow:0 2px 0 rgba(0,0,0,.5)}
+/*m*/#menu .dot{top:-6px!important;right:-6px!important;width:16px!important;height:16px!important;border-radius:50%;border:2px solid #120a1c!important;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ff6a7a 18%,#e0182e 60%,#8a0a18 100%)!important;box-shadow:0 2px 0 rgba(0,0,0,.5)}
+
+
+/* slim hero cards */
+#cards{left:118px!important;gap:6px!important;bottom:6px!important}
+#cards .card{height:58px;padding:4px 6px;gap:6px;background:rgba(18,13,40,.66);border-width:2px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 3px 10px rgba(0,0,0,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#cards .card img{width:46px;height:46px;border-radius:8px;border-width:2px}
+#cards .card .st{margin:2px 0;font-size:11px}
+#cards .card .bar{height:8px;margin-top:2px;border-width:1px;border-radius:3px}
+#cards .card .bar span{font-size:8px!important;line-height:8px!important}
+#cards .card .rdy{left:58px;height:14px;line-height:10px;bottom:4px}
+#power{transform:scale(.82);transform-origin:bottom left;opacity:.92}
+/* compact glass side menu */
+#mwrap{position:absolute;left:8px;top:8px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#mwrap #menu{position:static!important;grid-template-columns:40px 40px!important;gap:6px!important;padding:7px;border-radius:14px;background:rgba(14,10,30,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.35);transform-origin:top left;transition:transform .22s cubic-bezier(.2,1.1,.4,1),opacity .18s}
+#mwrap #menu button{width:40px!important;height:40px!important;padding:0!important;justify-content:center!important;border-width:2px!important;border-radius:10px;position:relative}
+#mwrap #menu .mic{width:28px;height:28px}
+#mwrap #menu .mhi{height:28px;align-items:center}#mwrap #menu .mhi img{width:22px;height:22px}#mwrap #menu .mhi img+img{margin-left:-9px}
+#mwrap #menu .ml{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%) translateX(-4px);white-space:nowrap;padding:5px 8px;border-radius:7px;background:rgba(14,10,30,.92);box-shadow:0 0 0 1px rgba(255,255,255,.12);font-size:12px;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:5}
+#mwrap #menu button:nth-child(even) .ml{left:calc(100% + 8px)}
+#mwrap #menu button:hover .ml,#mwrap #menu button:focus-visible .ml{opacity:1;transform:translateY(-50%)}
+#mwrap #menu .dot{top:-5px!important;right:-5px!important;width:12px!important;height:12px!important}
+#mtog{position:relative;width:40px;height:30px;border-radius:10px;border:2px solid #120a1c;background:linear-gradient(180deg,#5a4a9a,#3a2c6e);color:#fff;font:700 15px/1 "Chakra Petch",sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 #05030c;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+#mtog .dot{position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;border:2px solid #120a1c;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ff6a7a 18%,#e0182e 60%,#8a0a18 100%);display:none}
+#mwrap.off #mtog .dot.on{display:block}
+#mwrap.off #menu{transform:scale(.6) translateX(-20px);opacity:0;pointer-events:none}
 
 .ribbon.gd{background:linear-gradient(90deg,#b8801a,#ffd34d)}.ribbon.rbpk{background:linear-gradient(90deg,#b01ab8,#ff5ad8)}.ribbon.pk2{background:linear-gradient(90deg,#c0287a,#ff7ac8)}.ribbon.or{background:linear-gradient(90deg,#8a4a10,#ffb02e);font-size:12px}.ribbon.ev{background:linear-gradient(90deg,#7a2ae0,#ff5ad8);font-size:18px;padding:8px 26px 8px 12px}
 .btn.bk{margin-left:auto;font:700 13px "Chakra Petch",sans-serif}
@@ -973,7 +998,7 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 <div id="rot">เปิด "หมุนเกมเป็นแนวนอนอัตโนมัติ" ในหน้าตั้งค่าเพื่อเล่นเต็มจอ</div>
 <div id="game">
   <canvas id="cv" width="960" height="540"></canvas>
-  <nav id="menu"></nav>
+  <div id="mwrap"><button id="mtog" aria-label="เมนู" aria-expanded="true">☰<i class="dot"></i></button><nav id="menu"></nav></div>
   <div id="top">
     <div id="stbox" class="plate"><div id="stname">1-1</div><div id="stsub"><span id="wv">WAVE 1/3</span><span id="wn">WHISPERWOOD</span></div></div>
     <div id="cur" class="plate"><span><svg class="ico" id="icG"></svg><b id="gold">0</b></span><span><svg class="ico" id="icD"></svg><b id="gems">0</b></span></div>
@@ -1885,6 +1910,7 @@ const MENU=[['stages','ด่าน','sword','#d8414f'],['heroes','ทีม','h
 const menuIco=k=>k==='heroes'?`<span class="mhi"><img src="${heroSpr('kaito',0).bust}" alt=""><img src="${heroSpr('rin',0).bust}" alt=""></span>`:`<img class="mic" src="${MICO[k]||MICO.stages}" alt="">`;
 $('#menu').innerHTML=MENU.map(m=>`<button data-p="${m[0]}" style="--mb:${m[3]}">${menuIco(m[0])}<span class="ml">${m[1]}</span><i class="dot" id="d_${m[0]}"></i></button>`).join('');
 $('#menu').onclick=e=>{const b=e.target.closest('button');if(b)openM(b.dataset.p)};
+{const mw=$('#mwrap'),mt=$('#mtog');let off=false;try{off=localStorage.getItem('psc_menu_off')==='1'}catch(e){}const ap=()=>{mw.classList.toggle('off',off);mt.setAttribute('aria-expanded',String(!off))};ap();mt.onclick=()=>{off=!off;try{localStorage.setItem('psc_menu_off',off?'1':'0')}catch(e){}ap();SFX.play('flip')};setInterval(()=>{mt.querySelector('.dot').classList.toggle('on',!!document.querySelector('#menu .dot.on'))},800)}
 function hud(){$('#gold').textContent=fmt(S.gold);$('#gems').textContent=fmt(S.gems);
  if(B&&B.mode==='tower'){$('#stname').textContent='TOWER';$('#wv').textContent='FLOOR '+B.floor;$('#wn').innerHTML=B.floor%5===0?'<b>BOSS!</b>':B.farm?'FARM':'INFINITY'}
  else if(B&&B.mode==='arena'){$('#stname').textContent='ARENA';$('#wv').textContent='TIME 60s';$('#wn').innerHTML='<b>PVP</b>'}
