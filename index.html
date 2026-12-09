@@ -963,6 +963,9 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 .arh{display:flex;gap:10px;align-items:baseline}.arh b{font:700 17px "Chakra Petch",sans-serif}.arh span{font:700 12px "Chakra Petch",sans-serif}.arh em{margin-left:auto;font:700 12px "Chakra Petch",sans-serif;font-style:normal;color:var(--dc);border:2px solid var(--dc);padding:0 8px;border-radius:8px}
 .art{display:flex;gap:8px;flex:1;align-items:flex-end}.art div{display:flex;flex-direction:column;align-items:center}.art img{height:46px;image-rendering:pixelated;transform:scaleX(-1)}.art small{font:700 11px "Chakra Petch",sans-serif;color:var(--mu)}
 .arf{display:flex;align-items:center;gap:10px;font:600 13px "Chakra Petch",sans-serif}.arf b{color:var(--gd)}.arf button{margin-left:auto}
+.btn{background-image:linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,.08) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.22) 100%)!important;border-color:#120a1c!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 2px 0 0 rgba(255,255,255,.15),inset -2px 0 0 rgba(0,0,0,.2),inset 0 -4px 0 rgba(0,0,0,.35),0 3px 0 #05030c!important;text-shadow:-1px -1px 0 #120a1c,1px -1px 0 #120a1c,-1px 1px 0 #120a1c,1px 2px 0 #120a1c!important}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.35)!important}
+.card{background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.18))}.card img{background:radial-gradient(circle at 50% 40%,#3a3170,#120f2c 75%)!important}
 </style>
 </head>
 <body>
@@ -1222,10 +1225,22 @@ const HEROES={
   sk:[{n:'Flash Strike',fx:'lightning',tg:'one',m:3.2,c:'#ffe14d'},{n:'Thunder Assassination',fx:'multi',tg:'one',m:4.2,c:'#fff070',stun:.4},{n:'Raijin: Thousand Flashes',fx:'lightning',tg:'all',m:4.8,c:'#ffe14d',stun:.8}]},
  zero:{n:'Zero',r:'Z',el:'light',role:'dps',hs:'spiky',wp:'katana',skin:'#f4ece8',hair:'#d8d8e4',c1:'#101018',c2:'#ffffff',eye:'#ff2a4a',pants:'#08080c',grip:'#ffffff',
   f:[{t:'ผู้ไร้นาม',add:['cape']},{t:'Null Walker',hair:'#ffffff',c2:'#5ff0ff',eye:'#5ff0ff',add:['cape','marks']},{t:'Origin Zero',hair:'#ffffff',c1:'#050508',c2:'#ffffff',eye:'#ffffff',add:['cape','marks','halo','wings'],wing:'#f0f0ff'}],
-  sk:[{n:'Null Slash',fx:'multi',tg:'all',m:2.5,c:'#ffffff'},{n:'Reality Break',fx:'beam',tg:'all',m:3.8,c:'#5ff0ff',stun:.5},{n:'Zero Point: World End',fx:'eclipse',tg:'all',m:7,c:'#ffffff',stun:1.5}]}
+  sk:[{n:'Null Slash',fx:'multi',tg:'all',m:2.5,c:'#ffffff'},{n:'Reality Break',fx:'beam',tg:'all',m:3.8,c:'#5ff0ff',stun:.5},{n:'Zero Point: World End',fx:'eclipse',tg:'all',m:7,c:'#ffffff',stun:1.5}]},
+ raiga:{n:'Raiga',r:'E',el:'storm',role:'fighter',hs:'mohawk',wp:'fist',skin:'#e0b08a',hair:'#3ab0ff',c1:'#2a2a3a',c2:'#ffe14d',eye:'#3ab0ff',pants:'#1a1a2a',
+  f:[{t:'นักมวยอสนี',add:['band']},{t:'Volt Brawler',hair:'#7fe0ff',c1:'#1a2a4a',c2:'#5ff0ff',add:['band','armor']},{t:'Thunderclap King',hair:'#ffe14d',c1:'#0f0f24',c2:'#ffe14d',eye:'#ffffff',add:['band','armor','marks','cape']}],
+  sk:[{n:'Volt Knuckle',fx:'lightning',tg:'one',m:2.5,c:'#7fe0ff'},{n:'Thunder Rush',fx:'lightning',tg:'all',m:1.6,c:'#ffe14d',stun:.4},{n:'Thunderclap Breaker',fx:'lightning',tg:'all',m:3,c:'#5ff0ff',stun:.8}]},
+ kaede:{n:'Kaede',r:'L',el:'nature',role:'assassin',hs:'pony',wp:'katana',skin:'#f6d3b3',hair:'#2a4a2a',c1:'#e8e0c8',c2:'#3fa84a',eye:'#3fdc6a',pants:'#2a3a2a',grip:'#3fa84a',
+  f:[{t:'นักดาบใบไผ่'},{t:'Bamboo Wraith',hair:'#3a7a3a',c1:'#1a3a1a',c2:'#b8ff8a',add:['mask']},{t:'Jade Tempest',hair:'#c8ff8a',c1:'#0f2a14',c2:'#ffd34d',eye:'#ffe14d',add:['mask','cape','marks']}],
+  sk:[{n:'Leaf Cut',fx:'slash',tg:'one',m:2.8,c:'#8fff6a',bleed:1},{n:'Bamboo Storm',fx:'multi',tg:'all',m:1.8,c:'#6fdc4f'},{n:'Jade Thousand Petals',fx:'multi',tg:'all',m:3.8,c:'#b8ff8a',bleed:1}]},
+ iris:{n:'Iris',r:'R',el:'light',role:'ranged',hs:'bob',wp:'gun',skin:'#fbe6dc',hair:'#ff9ad8',c1:'#f0f0ff',c2:'#ff5ad8',eye:'#ff5ad8',pants:'#5a5a8a',
+  f:[{t:'มือปืนดวงดาว'},{t:'Starlight Shooter',hair:'#ffb8e8',c1:'#ffffff',c2:'#ffd34d',add:['crown']},{t:'Prism Valkyrie',hair:'#ffffff',c1:'#fff6ff',c2:'#5fd0ff',eye:'#5fd0ff',add:['crown','wings','armor'],wing:'#ffe0f6'}],
+  sk:[{n:'Star Shot',fx:'orb',tg:'one',m:2.3,c:'#ffb0e8'},{n:'Prism Spread',fx:'beam',tg:'all',m:1.5,c:'#ff8ad8'},{n:'Rainbow Overdrive',fx:'beam',tg:'all',m:2.8,c:'#5fd0ff'}]},
+ garo:{n:'Garo',r:'M',el:'dark',role:'tank',hs:'wild',wp:'club',skin:'#c8a090',hair:'#3a1a4a',c1:'#2a1a3a',c2:'#b36bff',eye:'#ff3b5c',pants:'#140c1e',
+  f:[{t:'อสูรเฝ้าประตู',add:['horns']},{t:'Abyss Warden',hair:'#5a2a7a',c1:'#1a0f2a',c2:'#ff3b8a',add:['horns','armor']},{t:'Eternal Gatekeeper',hair:'#f0e0ff',c1:'#0a0510',c2:'#b36bff',eye:'#ffe14d',add:['horns','armor','cape','marks']}],
+  sk:[{n:'Dark Bulwark',fx:'heal',tg:'allies',m:1.2,c:'#b36bff',shield:1},{n:'Abyss Slam',fx:'nova',tg:'all',m:1.6,c:'#c88bff',stun:.6},{n:'Gate of Eternity',fx:'eclipse',tg:'all',m:3.2,c:'#b36bff',stun:1}]}
 };
 const HIDS=Object.keys(HEROES);
-const CLS={kaito:'fighter',rin:'fighter',hikari:'tank',midori:'heal',daichi:'tank',mio:'ranged',ren:'assassin',hana:'mage',yuki:'mage',sora:'ranged',gin:'ranged',kuro:'assassin',akane:'fighter',aria:'heal',ryuu:'fighter',nyx:'mage',zero:'assassin',tetsu:'tank',luna:'heal',shion:'assassin'};for(const k in CLS)HEROES[k].role=CLS[k];
+const CLS={kaito:'fighter',rin:'fighter',hikari:'tank',midori:'heal',daichi:'tank',mio:'ranged',ren:'assassin',hana:'mage',yuki:'mage',sora:'ranged',gin:'ranged',kuro:'assassin',akane:'fighter',aria:'heal',ryuu:'fighter',nyx:'mage',zero:'assassin',tetsu:'tank',luna:'heal',shion:'assassin',raiga:'fighter',kaede:'assassin',iris:'ranged',garo:'tank'};for(const k in CLS)HEROES[k].role=CLS[k];
 const FRONTC={tank:1,fighter:1,assassin:1},defRow=id=>FRONTC[HEROES[id].role]?'f':'b',rowOf=id=>(S.form&&S.form[id])||defRow(id),ROWN={f:'แถวหน้า',b:'แถวหลัง'};
 const KIT={
  kaito:['phy',{n:'Quick Draw',fx:'slash',tg:'one',m:1.4,cd:6},{n:'Wind Step',m:{dodge:.1,spdP:.1}}],
@@ -1247,7 +1262,11 @@ const KIT={
  tetsu:['phy',{n:'Hammer Toss',fx:'orb',tg:'one',m:1.1,cd:7,stun:.5},{n:'Molten Skin',m:{guard:.12,hpP:.12}}],
  luna:['mag',{n:'Frost Petal',fx:'orb',tg:'one',m:1.3,cd:6,stun:.3},{n:'Moon Blessing',m:{teamRegen:.02,energy:.15}}],
  shion:['phy',{n:'Static Kunai',fx:'orb',tg:'one',m:1.6,cd:5},{n:'Lightning Veil',m:{dodge:.12,crit:.12,critD:.25}}],
- zero:['phy',{n:'Null Step',fx:'multi',tg:'all',m:1.6,cd:6},{n:'Origin',m:{atkP:.25,crit:.15,dodge:.15,energy:.25}}]
+ zero:['phy',{n:'Null Step',fx:'multi',tg:'all',m:1.6,cd:6},{n:'Origin',m:{atkP:.25,crit:.15,dodge:.15,energy:.25}}],
+ raiga:['phy',{n:'Spark Jab',fx:'lightning',tg:'one',m:1.4,cd:5,stun:.3},{n:'Overcharge',m:{atkP:.1,energy:.15,stunHit:.08}}],
+ kaede:['phy',{n:'Needle Leaf',fx:'slash',tg:'one',m:1.7,cd:6,bleed:1},{n:'Forest Shadow',m:{dodge:.12,bleed:.25,execute:.2}}],
+ iris:['phy',{n:'Twin Flash',fx:'orb',tg:'one',m:1.4,cd:5},{n:'Prism Sight',m:{crit:.12,critD:.2,spdP:.05}}],
+ garo:['phy',{n:'Gate Crush',fx:'nova',tg:'all',m:.9,cd:8,stun:.5},{n:'Abyss Hide',m:{hpP:.2,guard:.15,lifesteal:.05}}]
 };
 for(const k in KIT){const[dt,s2,ps]=KIT[k],h=HEROES[k];s2.c=s2.c||EL[h.el].c;Object.assign(h,{dt,s2,ps})}
 const TRAITS={
@@ -1473,7 +1492,7 @@ function burst(c,col,n,col2){spark(c.x,c.y,col,n,220,.6,4);if(col2)spark(c.x,c.y
 
 const DUO=[['kaito','sora','พายุคู่ฟ้า',{n:'Storm Gale Arrow',fx:'lightning',m:2.4,c:'#7ff0ff'}],['rin','akane','เปลวเพลิงคู่',{n:'Twin Inferno',fx:'meteor',m:2.6,c:'#ff4a1a',burn:1}],['hikari','aria','แสงศักดิ์สิทธิ์',{n:'Sacred Judgment',fx:'pillar',m:2.4,c:'#fff3a0'}],['ren','kuro','เงาราตรี',{n:'Night Requiem',fx:'multi',m:2.6,c:'#b36bff',bleed:1}],['mio','yuki','น้ำแข็งพันปี',{n:'Eternal Frost',fx:'nova',m:2.2,c:'#bff0ff',stun:.8}],['midori','daichi','ผืนป่าโบราณ',{n:'Ancient Grove',fx:'nova',m:2,c:'#8fdc5a',stun:.6}],['ryuu','kaito','มังกรสายฟ้า',{n:'Dragon Tempest',fx:'lightning',m:2.8,c:'#5fd0ff'}],['hana','rin','ดอกไม้ไฟ',{n:'Firework Fiesta',fx:'meteor',m:2.4,c:'#ffb03a',burn:1}],['gin','mio','มือปืนแม่นยำ',{n:'Twin Barrel Snipe',fx:'beam',m:2.6,c:'#ff8ab0'}],['nyx','kuro','ราชินีกับเคียว',{n:'Eclipse of Souls',fx:'eclipse',m:3,c:'#ff2a6a'}],
  ['tetsu','daichi','ป้อมปราการคู่',{n:'Twin Fortress',fx:'meteor',m:2.2,c:'#ffb03a',stun:.5}],['luna','yuki','จันทร์หิมะ',{n:'Moonfrost Waltz',fx:'nova',m:2.3,c:'#bfe8ff',stun:.6}],['shion','sora','อสนีบาตคู่',{n:'Thunder Hunt',fx:'lightning',m:2.8,c:'#ffe14d'}],['tetsu','hana','เตาหลอมเวท',{n:'Forge of Phoenix',fx:'pillar',m:2.5,c:'#ff6a2a',burn:1}]];
-DUO.forEach(d=>d[3].tg='all');
+DUO.push(['raiga','ryuu','หมัดมังกรอสนี',{n:'Twin Thunder Fist',fx:'lightning',m:2.6,c:'#5ff0ff',stun:.5}],['kaede','midori','ป่าคู่ใบมีด',{n:'Verdant Blade Dance',fx:'multi',m:2.5,c:'#8fff6a',bleed:1}],['iris','gin','ห่ากระสุนดาว',{n:'Starfall Barrage',fx:'beam',m:2.5,c:'#ff8ad8'}],['garo','kuro','ประตูเหวคู่',{n:'Abyssal Gate',fx:'eclipse',m:2.7,c:'#b36bff',stun:.6}]);DUO.forEach(d=>d[3].tg='all');
 function duoTry(u){B.dcd=B.dcd||{};for(const[a,b,n,sk]of DUO){if(u.id!==a&&u.id!==b)continue;const p=B.heroes.find(h=>h.id===(u.id===a?b:a)&&!h.dead);if(!p)continue;const k=a+b;if((B.dcd[k]||0)>B.t)continue;B.dcd[k]=B.t+18;
  B.fx.push(mkfx(.7,[[.6,()=>{if(p.dead||B.state!=='fight')return;const cu=cutIn({img:heroSpr(p.id,p.evo).url,img2:heroSpr(u.id,u.evo).url,c:sk.c,t:sk.n,sub:'DUO · '+HEROES[a].n+' × '+HEROES[b].n,force:1});if(!cu&&sk.fx!=='eclipse'){B.banner={t:0,d:1.3,txt:'DUO · '+sk.n,sub:HEROES[a].n+' × '+HEROES[b].n,c:sk.c};B.dim=Math.max(B.dim,.8)}castSkill(p,sk,true);if(cu&&B.banner&&B.banner.txt===sk.n)B.banner=null}]],()=>{}));break}}
 const ELSYN=[[2,{atkP:.06}],[3,{atkP:.12,hpP:.08}],[4,{atkP:.2,hpP:.12}]];
@@ -1915,6 +1934,10 @@ function skillInfo(id,k){const h=HEROES[id],o=S.heroes[id],st=stats(id),sk=k==='
  return`<h3 style="color:${sk.c||EL[h.el].c}">${k==='s1'?'สกิล 1 · อัลติ':'สกิล 2'} · ${sk.n}</h3><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${nx}`}
 function passiveInfo(id){const h=HEROES[id],o=S.heroes[id],f=PSM[o.evo],m={};for(const k in h.ps.m)m[k]=h.ps.m[k]*f;return`<h3 style="color:${EL[h.el].c}">พาสซีฟ · ${h.ps.n}</h3><ul>${modLines(m).map(x=>`<li>${x}</li>`).join('')}<li><b>ทำงาน:</b> ตลอดเวลา ไม่ต้องกด</li><li><b>อีโว:</b> พาสซีฟแรงขึ้น x1 → x1.25 → x1.5 (ตอนนี้ x${f})</li></ul>`}
 const HQ={
+raiga:['"เร็วกว่าฟ้าแลบ ก็ข้านี่แหละ"','"หมัดเดียวก็พอ!"','"ฟ้าร้องเมื่อไหร่ ข้ามาเมื่อนั้น"'],
+kaede:['"ใบไผ่ไหว... เจ้าก็จบแล้ว"','"เงียบเหมือนป่า คมเหมือนใบมีด"','"ข้าไม่พลาดเป้าสองครั้ง"'],
+iris:['"เล็งดาวดวงไหนก็ได้ ข้ายิงโดนหมด!"','"ปริซึมพร้อม ยิง!"','"สวยและแม่น นี่แหละสไตล์ข้า"'],
+garo:['"ประตูนี้ ไม่มีใครผ่านไปได้"','"ข้าคือกำแพงสุดท้าย"','"มาสิ ลองทุบข้าดู"'],
 kaito:['"ลมพัดผ่านแค่ครั้งเดียว ศัตรูก็ไม่เหลือแล้ว"','"ดาบออกจากฝักเมื่อไหร่ ก็จบเมื่อนั้น"','"ไล่ตามสายลมให้ทันก่อนสิ"'],
 rin:['"เผาให้หมด! ไม่ต้องเหลือแม้แต่ขี้เถ้า!"','"หมัดแรกแค่อุ่นเครื่องนะ"','"ยิ่งเจ็บ ยิ่งร้อน ยิ่งแรง!"'],
 hikari:['"ตราบที่โล่นี้ยังอยู่ ไม่มีใครผ่านไปได้"','"ถอยไป! นี่คือแนวหน้าของข้า"','"แสงศักดิ์สิทธิ์ คุ้มครองข้าอยู่เสมอ"'],
