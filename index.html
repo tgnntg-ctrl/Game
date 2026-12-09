@@ -180,7 +180,7 @@ button:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
 .tg{width:74px;height:36px;border:3px solid var(--ed);background:#3a3550;position:relative;flex:none}
 .tg::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;background:#8a84b0;transition:left .15s}
 .tg.on{background:#2fae5a}.tg.on::after{left:41px;background:#fff}
-.pan.wide{width:940px;height:526px;padding:12px 14px}
+.pan.wide{width:940px;height:526px;padding:12px 14px}.pan.wide .x{right:16px;top:14px}.pan .x{width:44px;height:44px;z-index:3}.pan .x::after{content:'';position:absolute;inset:-10px}
 .tm2{display:flex;gap:12px;flex:1;min-height:0}
 .tl{width:270px;flex:none;display:flex;flex-direction:column;min-height:0}
 .sec{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:2px 0 5px;font-size:15px}.sec b{font-weight:700}.sec small{color:var(--mu);font-size:12px;display:flex;align-items:center;gap:4px}
@@ -632,6 +632,21 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 @keyframes crk{to{transform:scaleX(1) rotate(-12deg)}}
 @keyframes glt{0%{transform:translate(4px,-2px);filter:hue-rotate(0)}50%{transform:translate(-4px,2px);filter:hue-rotate(60deg)}}
 /* cinematic */
+
+.fmp{width:760px}.fmg{display:flex;gap:10px;flex:1;min-height:0}.fmc{flex:1;background:#0b0d1e;border:2px solid #263060;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:5px}.fmc.f{border-color:#c8402a}.fmc.b{border-color:#2ab0ff}
+.fmc h4{margin:0 0 2px;font-size:12px;color:#ffd34d}.fmk{display:flex;align-items:center;gap:6px;background:#141834;border:2px solid #000;border-radius:6px;padding:4px 6px}.fmk.cu{box-shadow:0 0 0 1px #ffd34d}
+.fmk img{width:40px;height:40px;image-rendering:pixelated}.fmk>div{flex:1;min-width:0}.fmk b{display:block;font-size:13px}.fmk small{font-size:10px;color:#aab}.fmk span{display:flex;gap:3px}.fmk .synb{margin:0;padding:3px 6px!important}.fmk .synb:disabled{opacity:.35}
+#story{position:absolute;inset:0;z-index:9;overflow:hidden;cursor:pointer;animation:fin0 .35s forwards;opacity:0}#story.out{animation:none;opacity:0;transition:opacity .3s}
+#story .stbg{position:absolute;inset:0;background-size:cover;background-position:center bottom;image-rendering:pixelated;filter:brightness(.45) saturate(.8)}
+#story .stttl{position:absolute;top:22px;left:0;right:0;text-align:center;font:16px "Press Start 2P",monospace;color:#ffd34d;text-shadow:3px 3px 0 #000;animation:fin .6s .1s both}
+#story .stp{position:absolute;bottom:120px;height:300px;image-rendering:pixelated;opacity:0;transition:opacity .25s,filter .25s,transform .25s;filter:drop-shadow(0 0 12px rgba(0,0,0,.8))}
+#story .stp.l{left:60px}#story .stp.r{right:60px;transform:scaleX(-1)}#story .stp.on{opacity:1}#story .stp.dim{filter:brightness(.35)}
+#story .stbox{position:absolute;left:30px;right:30px;bottom:18px;min-height:96px;background:linear-gradient(#141834f2,#07081af2);border:3px solid #000;box-shadow:inset 0 0 0 2px #5fb0ff,0 6px 0 #000;border-radius:10px;padding:12px 18px 18px}
+#story .stbox.bos{box-shadow:inset 0 0 0 2px #ff5a6a,0 6px 0 #000}#story .stbox.nar{box-shadow:inset 0 0 0 2px #ffd34d,0 6px 0 #000}#story .stbox.nar .stt{font-style:italic;color:#ffe9a8}
+#story .stn{position:absolute;top:-16px;left:16px;font:12px "Press Start 2P",monospace;background:#000;color:#9fd8ff;padding:6px 10px;border-radius:6px}#story .bos .stn{color:#ff8a8a}
+#story .stt{margin:6px 0 0;font:600 19px/1.45 "Chakra Petch",sans-serif;color:#fff;text-shadow:2px 2px 0 #000}
+#story small{position:absolute;right:14px;bottom:6px;font-size:11px;color:#9a96b8;animation:bfi 1s infinite}
+#story .stsk{position:absolute;top:16px;right:18px;font:700 13px "Chakra Petch",sans-serif;background:#000a;color:#fff;border:2px solid #fff6;border-radius:6px;padding:6px 12px;cursor:pointer}
 
 #tcine{position:absolute;inset:0;z-index:8;overflow:hidden;cursor:pointer;background:#04030a;--d0:0s}
 #tcine .tbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--rc) 0,var(--rg) 32%,#04030a 75%);opacity:0;animation:fin0 .5s .2s forwards}
@@ -1086,13 +1101,22 @@ const HEROES={
  nyx:{n:'Nyx',r:'S',el:'dark',role:'mage',hs:'long',wp:'book',skin:'#e8d8f0',hair:'#3a1a5a',c1:'#1a0f2a',c2:'#ff3b8a',eye:'#ff3b8a',pants:'#140c1e',robe:1,
   f:[{t:'แม่มดราตรี',add:['horns']},{t:'Night Empress',hair:'#6a2a9a',c2:'#b36bff',add:['horns','crown','cape']},{t:'Queen of Endless Night',hair:'#ffffff',c1:'#07020c',c2:'#ff2a6a',eye:'#ffe14d',add:['horns','crown','cape','wings'],wing:'#3a0a2a'}],
   sk:[{n:'Void Orb',fx:'orb',tg:'one',m:3.6,c:'#b36bff',burn:1},{n:'Night Nova',fx:'nova',tg:'all',m:2.7,c:'#ff3b8a',stun:.6},{n:'Endless Night',fx:'eclipse',tg:'all',m:5.6,c:'#ff2a6a',stun:1,burn:1}]},
+ tetsu:{n:'Tetsu',r:'E',el:'fire',role:'tank',hs:'wild',wp:'club',skin:'#e0b08a',hair:'#ff6a2a',c1:'#5a3a2a',c2:'#ffb03a',eye:'#ff8a2a',pants:'#2a1a12',
+  f:[{t:'ช่างตีเหล็กเพลิง',add:['band']},{t:'Forge Bulwark',hair:'#ffb03a',c1:'#3a2a2a',c2:'#ff6a2a',add:['band','armor']},{t:'Volcanic Colossus',hair:'#ffe14d',c1:'#1a0a08',c2:'#ff4a1a',eye:'#ffe14d',add:['armor','horns','cape']}],
+  sk:[{n:'Anvil Smash',fx:'slash',tg:'one',m:2,c:'#ffb03a',stun:.4,burn:1},{n:'Magma Wall',fx:'heal',tg:'allies',m:1.1,c:'#ff8a3d',shield:1},{n:'Volcanic Fortress',fx:'meteor',tg:'all',m:2.4,c:'#ff6a2a',burn:1}]},
+ luna:{n:'Luna',r:'L',el:'ice',role:'heal',hs:'long',wp:'staff',skin:'#fbe6dc',hair:'#b8b0ff',c1:'#2a2a5a',c2:'#bfe8ff',eye:'#8fa8ff',pants:'#1a1a3a',robe:1,
+  f:[{t:'นักบวชจันทรา'},{t:'Moonlit Saint',hair:'#d8d0ff',c2:'#ffffff',add:['crown']},{t:'Lunar Goddess',hair:'#ffffff',c1:'#14143a',c2:'#8fdcff',eye:'#bfe8ff',add:['crown','halo','wings'],wing:'#d8e8ff'}],
+  sk:[{n:'Moon Drop',fx:'heal',tg:'allies',m:1.2,c:'#bfe8ff'},{n:'Moon Tide',fx:'heal',tg:'allies',m:1.6,c:'#d8d0ff',shield:1},{n:'Silver Moon Requiem',fx:'heal',tg:'allies',m:2.3,c:'#bfe8ff',dmg:1.8}]},
+ shion:{n:'Shion',r:'M',el:'storm',role:'assassin',hs:'hood',wp:'katana',skin:'#f0d8c8',hair:'#5a3a8a',c1:'#1a1a2a',c2:'#ffe14d',eye:'#ffe14d',pants:'#101018',robe:1,
+  f:[{t:'นักฆ่าอสนี',add:['mask']},{t:'Thunder Phantom',c1:'#14142a',c2:'#5ff0ff',add:['mask','marks']},{t:'Raijin Shadow',hair:'#fff060',c1:'#08080f',c2:'#ffe14d',eye:'#5ff0ff',add:['mask','marks','cape','wings'],wing:'#3a3a6a'}],
+  sk:[{n:'Flash Strike',fx:'lightning',tg:'one',m:3.2,c:'#ffe14d'},{n:'Thunder Assassination',fx:'multi',tg:'one',m:4.2,c:'#fff070',stun:.4},{n:'Raijin: Thousand Flashes',fx:'lightning',tg:'all',m:4.8,c:'#ffe14d',stun:.8}]},
  zero:{n:'Zero',r:'Z',el:'light',role:'dps',hs:'spiky',wp:'katana',skin:'#f4ece8',hair:'#d8d8e4',c1:'#101018',c2:'#ffffff',eye:'#ff2a4a',pants:'#08080c',grip:'#ffffff',
   f:[{t:'ผู้ไร้นาม',add:['cape']},{t:'Null Walker',hair:'#ffffff',c2:'#5ff0ff',eye:'#5ff0ff',add:['cape','marks']},{t:'Origin Zero',hair:'#ffffff',c1:'#050508',c2:'#ffffff',eye:'#ffffff',add:['cape','marks','halo','wings'],wing:'#f0f0ff'}],
   sk:[{n:'Null Slash',fx:'multi',tg:'all',m:2.5,c:'#ffffff'},{n:'Reality Break',fx:'beam',tg:'all',m:3.8,c:'#5ff0ff',stun:.5},{n:'Zero Point: World End',fx:'eclipse',tg:'all',m:7,c:'#ffffff',stun:1.5}]}
 };
 const HIDS=Object.keys(HEROES);
-const CLS={kaito:'fighter',rin:'fighter',hikari:'tank',midori:'heal',daichi:'tank',mio:'ranged',ren:'assassin',hana:'mage',yuki:'mage',sora:'ranged',gin:'ranged',kuro:'assassin',akane:'fighter',aria:'heal',ryuu:'fighter',nyx:'mage',zero:'assassin'};for(const k in CLS)HEROES[k].role=CLS[k];
-const FRONTC={tank:1,fighter:1,assassin:1},rowOf=id=>FRONTC[HEROES[id].role]?'f':'b',ROWN={f:'แถวหน้า',b:'แถวหลัง'};
+const CLS={kaito:'fighter',rin:'fighter',hikari:'tank',midori:'heal',daichi:'tank',mio:'ranged',ren:'assassin',hana:'mage',yuki:'mage',sora:'ranged',gin:'ranged',kuro:'assassin',akane:'fighter',aria:'heal',ryuu:'fighter',nyx:'mage',zero:'assassin',tetsu:'tank',luna:'heal',shion:'assassin'};for(const k in CLS)HEROES[k].role=CLS[k];
+const FRONTC={tank:1,fighter:1,assassin:1},defRow=id=>FRONTC[HEROES[id].role]?'f':'b',rowOf=id=>(S.form&&S.form[id])||defRow(id),ROWN={f:'แถวหน้า',b:'แถวหลัง'};
 const KIT={
  kaito:['phy',{n:'Quick Draw',fx:'slash',tg:'one',m:1.4,cd:6},{n:'Wind Step',m:{dodge:.1,spdP:.1}}],
  rin:['phy',{n:'Ember Jab',fx:'orb',tg:'one',m:1.2,cd:5,burn:1},{n:'Hot Blood',m:{burnHit:.25,atkP:.05}}],
@@ -1110,6 +1134,9 @@ const KIT={
  aria:['mag',{n:'Blessing',fx:'heal',tg:'allies',m:1,cd:8},{n:'Divine Grace',m:{teamAtk:.12,teamRegen:.02}}],
  ryuu:['phy',{n:'Dragon Kick',fx:'slash',tg:'one',m:2.2,cd:6,stun:.5},{n:'Dragon Soul',m:{atkP:.15,stunHit:.1,energy:.15}}],
  nyx:['mag',{n:'Curse',fx:'nova',tg:'all',m:1.2,cd:7,bleed:1},{n:'Night Queen',m:{skillDmg:.3,lifesteal:.1,teamAtk:.08}}],
+ tetsu:['phy',{n:'Hammer Toss',fx:'orb',tg:'one',m:1.1,cd:7,stun:.5},{n:'Molten Skin',m:{guard:.12,hpP:.12}}],
+ luna:['mag',{n:'Frost Petal',fx:'orb',tg:'one',m:1.3,cd:6,stun:.3},{n:'Moon Blessing',m:{teamRegen:.02,energy:.15}}],
+ shion:['phy',{n:'Static Kunai',fx:'orb',tg:'one',m:1.6,cd:5},{n:'Lightning Veil',m:{dodge:.12,crit:.12,critD:.25}}],
  zero:['phy',{n:'Null Step',fx:'multi',tg:'all',m:1.6,cd:6},{n:'Origin',m:{atkP:.25,crit:.15,dodge:.15,energy:.25}}]
 };
 for(const k in KIT){const[dt,s2,ps]=KIT[k],h=HEROES[k];s2.c=s2.c||EL[h.el].c;Object.assign(h,{dt,s2,ps})}
@@ -1129,16 +1156,17 @@ const WORLDS=[
  {n:'Whisperwood',el:'nature',bg:'forest',
   mobs:[{n:'Moss Slime',kind:'slime',c1:'#6fdc4f'},{n:'Thorn Goblin',skin:'#86b85a',hair:'#3d5a2a',hs:'mohawk',c1:'#6b4a2e',c2:'#c9a14a',eye:'#ff3030',pants:'#3a2a1a',wp:'club'},{n:'Bramble Imp',skin:'#a85a3a',hair:'#2a1a12',hs:'spiky',c1:'#2e5a2a',c2:'#8fdc5a',eye:'#ffe14d',wp:'sword',add:['horns']}],
   boss:{n:'Thornback Ogre',skin:'#6f9a4a',hair:'#2a3a1a',hs:'wild',c1:'#4a3a2a',c2:'#b8e05a',eye:'#ff2020',pants:'#2a1a12',wp:'club',add:['horns','armor']},
-  bsk:{n:'Thorn Quake',fx:'nova',tg:'all',m:1.1,c:'#8fdc5a'}},
+  bsk:{n:'Thorn Quake',fx:'nova',tg:'all',m:1.1,c:'#8fdc5a'},mech:'enrage'},
  {n:'Hollow Dunes',el:'dark',bg:'ruins',
   mobs:[{n:'Gloom Slime',kind:'slime',c1:'#7a5ab8',eye:'#ff4dd8'},{n:'Dune Wraith',skin:'#9a8ab8',hair:'#2a2244',hs:'hood',c1:'#3a2f5a',c2:'#b36bff',eye:'#ff4dd8',wp:'scythe',robe:1},{n:'Masked Hollow',skin:'#e8e2f0',hair:'#1a1a2a',hs:'spiky',c1:'#f0eef8',c2:'#2a2a3a',eye:'#ffd34d',wp:'katana',add:['mask','horns']}],
   boss:{n:'Hollow King Vaskar',skin:'#d8d2e8',hair:'#111122',hs:'long',c1:'#efeaf8',c2:'#2fd0a0',eye:'#2fffb0',wp:'katana',add:['mask','horns','cape']},
-  bsk:{n:'Hollow Requiem',fx:'multi',tg:'all',m:1.2,c:'#2fffb0'}},
+  bsk:{n:'Hollow Requiem',fx:'multi',tg:'all',m:1.2,c:'#2fffb0'},mech:'summon'},
  {n:'Frostspire',el:'ice',bg:'ice',
   mobs:[{n:'Frost Slime',kind:'slime',c1:'#8fdcff'},{n:'Ice Knight',skin:'#bcd8f0',hair:'#5a7aa0',hs:'hood',c1:'#7aa8d8',c2:'#e8f6ff',eye:'#33ffff',wp:'sword',add:['armor']},{n:'Snow Oni',skin:'#e8f0ff',hair:'#ffffff',hs:'wild',c1:'#3a5a8a',c2:'#9fd8ff',eye:'#ff3060',wp:'club',add:['horns']}],
   boss:{n:'Glacia, Frost Queen',skin:'#dff0ff',hair:'#bfe8ff',hs:'long',c1:'#2f5f9f',c2:'#ffffff',eye:'#55ffff',wp:'staff',robe:1,add:['crown','cape']},
-  bsk:{n:'Blizzard Crown',fx:'nova',tg:'all',m:1,c:'#9fe8ff',stun:.5}}
+  bsk:{n:'Blizzard Crown',fx:'nova',tg:'all',m:1,c:'#9fe8ff',stun:.5},mech:'ice'}
 ];
+WORLDS.forEach(w=>w.boss.mech=w.mech);
 const RAID={n:'Gorvath, Abyss Titan',skin:'#4a2030',hair:'#1a0a12',hs:'wild',c1:'#2a1020',c2:'#ff3b3b',eye:'#ff2020',wp:'scythe',add:['horns','armor','wings','marks'],wing:'#5a1a2a'};
 const RAIDSK={n:'Abyssal Eclipse',fx:'eclipse',tg:'all',m:1.1,c:'#ff3b3b'};
 const ELITESK={n:'Power Strike',fx:'orb',tg:'one',m:2,c:'#ffffff'};
@@ -1180,7 +1208,7 @@ const KEY='psc_save_v1';
 const fresh=()=>({set:{skipAnim:false,shake:true,dmgNum:true,rotate:true},gold:600,gems:500,heroes:{},team:[],items:[],uid:1,mats:{cry:0,core:0,tok:5},food:{berry:20,kebab:6},best:0,cur:0,speed:1,autoSk:true,next:true,tix:3,tixT:Date.now(),cleared:{}});
 let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
 S.set=Object.assign({skipAnim:false,shake:true,dmgNum:true,rotate:true,sfx:true,music:true},S.set||{});S.ach=Object.assign({cl:{}},S.ach||{});
-S.mats=Object.assign({cry:0,core:0,tok:5},S.mats||{});S.pity=Object.assign({hm:0,hs:0,tm:0,ts:0},S.pity||{});S.tlock=S.tlock||{};S.food=S.food||{berry:20,kebab:6};S.st=Object.assign({kills:0,stages:0,floors:0,sums:0,raids:0,rolls:0,pots:0},S.st||{});S.stones=Object.assign({fire:3,ice:3,nature:3,storm:3,light:3,dark:3},S.stones||{});if(S.mats.cube==null)S.mats.cube=10;S.q=Object.assign({day:-1,base:{},claimed:{},done:{},inf:{}},S.q||{});S.ev=Object.assign({start:dayNum(),opened:{},pday:-1,pt:0},S.ev||{});S.ev.pass=Object.assign({xp:0,cl:{},elite:false},S.ev.pass||{});S.pfil=Object.assign({atk:99,spd:99,hp:99},S.pfil||{});if(S.mats.scroll){S.food.berry=(S.food.berry||0)+S.mats.scroll*3;delete S.mats.scroll}S.tower=Object.assign({best:0},S.tower||{});S.luck=Object.assign({n:0,m:0},S.luck||{});S.asell=S.asell||{};S.gx=S.gx||{d:-1,n:{}};S.bsel=S.bsel||'aria';S.items.forEach(it=>{if(it.sl==='w'&&!it.st)it.st='atk'});
+S.mats=Object.assign({cry:0,core:0,tok:5},S.mats||{});S.form=S.form||{};S.story=S.story||{};S.pity=Object.assign({hm:0,hs:0,tm:0,ts:0},S.pity||{});S.tlock=S.tlock||{};S.food=S.food||{berry:20,kebab:6};S.st=Object.assign({kills:0,stages:0,floors:0,sums:0,raids:0,rolls:0,pots:0},S.st||{});S.stones=Object.assign({fire:3,ice:3,nature:3,storm:3,light:3,dark:3},S.stones||{});if(S.mats.cube==null)S.mats.cube=10;S.q=Object.assign({day:-1,base:{},claimed:{},done:{},inf:{}},S.q||{});S.ev=Object.assign({start:dayNum(),opened:{},pday:-1,pt:0},S.ev||{});S.ev.pass=Object.assign({xp:0,cl:{},elite:false},S.ev.pass||{});S.pfil=Object.assign({atk:99,spd:99,hp:99},S.pfil||{});if(S.mats.scroll){S.food.berry=(S.food.berry||0)+S.mats.scroll*3;delete S.mats.scroll}S.tower=Object.assign({best:0},S.tower||{});S.luck=Object.assign({n:0,m:0},S.luck||{});S.asell=S.asell||{};S.gx=S.gx||{d:-1,n:{}};S.bsel=S.bsel||'aria';S.items.forEach(it=>{if(it.sl==='w'&&!it.st)it.st='atk'});
 let dirty=false;const save=()=>{dirty=true};
 setInterval(()=>{if(!dirty)return;dirty=false;S.lastSeen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},2000);setInterval(()=>{dirty=true},20000);
 const hardSave=()=>{S.lastSeen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};addEventListener('pagehide',hardSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)hardSave();else if(S.team.length&&$('#modal').hidden&&!G)offCheck()});
@@ -1236,21 +1264,35 @@ const bgOf=k=>BGS[k]||(BGS[k]=makeBG(k));
 const HPOS=[[410,418],[338,380],[318,440],[248,400]];
 let B=null;
 function mkHero(id,i,pi){if(pi==null)pi=i;const o=S.heroes[id],st=stats(id),sp=heroSpr(id,o.evo),h=HEROES[id];return{side:0,id,name:formName(id,o.evo),el:h.el,maxHp:st.hp,hp:st.hp,atk:st.pw,spd:st.spd,crit:st.crit,critD:st.critD,mods:st.md,row:rowOf(id),cls:h.role,x:HPOS[pi][0],y:HPOS[pi][1],sc:3,spr:sp.s,wh:sp.w,energy:0,cd:rnd(.2,.9),lunge:0,flash:0,dead:false,alpha:1,burn:null,bleed:null,stun:0,shield:0,enter:0,ph:Math.random()*6,evo:o.evo,sk:h.sk[o.evo],s2:h.s2,s2cd:h.s2.cd*rnd(.4,.7),ranged:!!RANGED[h.wp],auraT:0}}
-function mkEnemy(d,el,lvl,type,pos,key){const L=Math.pow(1.22,lvl);const mul=type==='boss'?12:type==='elite'?4:type==='raid'?1:1;const am=type==='boss'?2.2:type==='elite'?1.5:type==='raid'?2.4:1;const sp=anySpr(key,d);const hp=type==='raid'?9e15:Math.round(120*L*mul);return{side:1,row:pos[0]<650?'f':'b',name:d.n,el,maxHp:hp,hp,atk:Math.round(10*L*am),spd:type==='raid'?1.1:.8,crit:.05,x:pos[0],y:pos[1],sc:type==='boss'?4.6:type==='raid'?6:type==='elite'?3.8:3,spr:sp.s,wh:sp.w,energy:0,cd:rnd(.6,1.4),lunge:0,flash:0,dead:false,alpha:1,burn:null,stun:0,shield:0,enter:.7,ph:Math.random()*6,boss:type==='boss'||type==='raid',type,sk:null,ranged:false,auraT:0,gold:Math.round(6*L*(type==='boss'?8:type==='elite'?3:1))}}
+function mkEnemy(d,el,lvl,type,pos,key){const L=Math.pow(1.22,lvl);const mul=type==='boss'?12:type==='elite'?4:type==='raid'?1:1;const am=type==='boss'?2.2:type==='elite'?1.5:type==='raid'?2.4:1;const sp=anySpr(key,d);const hp=type==='raid'?9e15:Math.round(120*L*mul);return{side:1,row:pos[0]<650?'f':'b',name:d.n,el,maxHp:hp,hp,atk:Math.round(10*L*am),spd:type==='raid'?1.1:.8,crit:.05,x:pos[0],y:pos[1],sc:type==='boss'?4.6:type==='raid'?6:type==='elite'?3.8:3,spr:sp.s,wh:sp.w,energy:0,cd:rnd(.6,1.4),lunge:0,flash:0,dead:false,alpha:1,burn:null,stun:0,shield:0,enter:.7,ph:Math.random()*6,boss:type==='boss'||type==='raid',type,sk:null,ranged:false,auraT:0,lvl,mech:type==='boss'||type==='raid'?(d.mech||(type==='raid'?'abyss':null)):null,gold:Math.round(6*L*(type==='boss'?8:type==='elite'?3:1))}}
 function newB(mode){const po=S.team.map((id,i)=>i).sort((a,b)=>(rowOf(S.team[a])==='f'?0:1)-(rowOf(S.team[b])==='f'?0:1)||a-b),hs=S.team.map((id,i)=>mkHero(id,i,po.indexOf(i))),ta=hs.reduce((a,u)=>a+u.mods.teamAtk,0),tr=hs.reduce((a,u)=>a+u.mods.teamRegen,0);hs.forEach(u=>u.atk=Math.round(u.atk*(1+ta)));return{mode,t:0,wave:1,heroes:hs,enemies:[],state:'fight',timer:0,fx:[],parts:[],texts:[],shake:0,dim:0,flash:0,banner:null,raidDmg:0,raidT:40,idx:S.cur,teamAtk:ta,teamRegen:tr,regT:0,floor:1,farm:false}}
+const MECH={enrage:['คลั่ง','เลือดต่ำกว่า 50% จะคลั่ง ATK +50% ความเร็ว +40% · รีบปิดด้วยสกิลแรงๆ'],summon:['เรียกสมุน','เลือด 66% และ 33% เรียกสมุน 2 ตัว · บอสลดดาเมจที่ได้รับ 60% จนกว่าสมุนจะตาย · ใช้สกิลหมู่'],ice:['เกราะน้ำแข็ง','ทุก 10 วิ สร้างโล่ 12% และแช่แข็งฮีโร่ ATK สูงสุด 1.5 วิ · ธาตุไฟทำลายโล่ x2'],abyss:['ตราเหว','ทุก 12 วิ ตราเหวกัดแถวหลัง 8% HP · เวลาเหลือ 15 วิ บอสคลั่ง ATK +60%']};
+function bossTip(b){if(!b.mech)return;const m=MECH[b.mech];setTimeout(()=>{if(B&&B.enemies.includes(b))toast(`<b style="color:#ff8a8a">กลไกบอส · ${m[0]}</b><br>${m[1]}`,'#ff5a6a')},1900)}
+function summonAdds(u){const w=WORLDS.findIndex(x=>x.boss.mech==='summon'),d=WORLDS[w].mobs[2];[[560,388],[575,440]].forEach(pos=>{const e=mkEnemy(d,u.el,u.lvl,'mob',pos,'m'+w+'2');e.minion=true;e.row='f';e.enter=.4;B.enemies.push(e)});B.banner={t:0,d:1.3,txt:'SUMMON!',sub:u.name+' เรียกสมุน · ลดดาเมจ 60%',c:'#2fffb0'};SFX.play('portal')}
+function bossTick(u,dt){const m=u.mech,c=ctr(u);u.mt=(u.mt||0)+dt;
+ if(m==='enrage'&&!u.rg&&u.hp<u.maxHp*.5){u.rg=1;u.atk=Math.round(u.atk*1.5);u.spd*=1.4;B.banner={t:0,d:1.4,txt:'ENRAGE!',sub:u.name+' คลั่งแล้ว',c:'#ff3b3b'};B.shake=10;spark(c.x,c.y,'#ff3b3b',30,240,.8,4);SFX.play('skill')}
+ if(m==='enrage'&&u.rg&&Math.random()<dt*12)B.parts.push({x:u.x+rnd(-26,26),y:u.y-rnd(0,80),vx:0,vy:-rnd(40,90),l:.6,m:.6,c:'#ff3b3b',s:3,g:0});
+ if(m==='summon'){u.sm=u.sm||0;const th=[.66,.33];if(u.sm<2&&u.hp<u.maxHp*th[u.sm]){u.sm++;summonAdds(u)}u.mods={guard:B.enemies.some(e=>e.minion&&!e.dead)?.6:0}}
+ if(m==='ice'&&u.mt>=10){u.mt=0;u.shield=Math.round(u.maxHp*.12);u.iceSh=1;const tg=alive(B.heroes).sort((a,b)=>b.atk-a.atk)[0];if(tg){tg.stun=Math.max(tg.stun,1.5);const t=ctr(tg);addText(t.x,t.y-50,'FROZEN','#9fe8ff',10,false);spark(t.x,t.y,'#bff0ff',16,160,.6,3)}addText(c.x,c.y-70,'ICE SHIELD','#9fe8ff',10,false);spark(c.x,c.y,'#9fe8ff',20,180,.6,3)}
+ if(m==='abyss'){if(u.mt>=12){u.mt=0;const al=alive(B.heroes),bk=al.filter(h=>h.row==='b');(bk.length?bk:al).forEach(h=>{const d=Math.round(h.maxHp*.08);h.hp-=d;const t=ctr(h);addText(t.x,t.y-40,fmt(d),'#ff3b3b',11);spark(t.x,t.y,'#ff3b3b',10,150,.5,3);if(h.hp<=0)kill(h)});B.banner={t:0,d:1.1,txt:'ABYSS MARK',sub:'แถวหลังโดนตราเหว!',c:'#ff3b3b'}}if(!u.rg&&B.raidT<=15){u.rg=1;u.atk=Math.round(u.atk*1.6);B.banner={t:0,d:1.4,txt:'ABYSS RAGE',sub:u.name+' คลั่งแล้ว!',c:'#ff3b3b'}}}}
+function applyForm(){if(!B||!B.heroes)return;const hs=B.heroes.slice().sort((a,b)=>(rowOf(a.id)==='f'?0:1)-(rowOf(b.id)==='f'?0:1)||S.team.indexOf(a.id)-S.team.indexOf(b.id));hs.forEach((u,i)=>{u.row=rowOf(u.id);if(HPOS[i]){u.x=HPOS[i][0];u.y=HPOS[i][1]}})}
+function formHtml(){const T=S.team,ord=T.slice().sort((a,b)=>(rowOf(a)==='f'?0:1)-(rowOf(b)==='f'?0:1)||T.indexOf(a)-T.indexOf(b));
+ const card=k=>{const i=T.indexOf(k),r=rowOf(k),h=HEROES[k];return`<div class="fmk${S.form[k]?' cu':''}"><img src="${heroSpr(k,S.heroes[k].evo).url}" alt=""><div><b>${h.n}</b><small>${ROLE[h.role]} · ตำแหน่ง ${ord.indexOf(k)+1}${S.form[k]?' · ปรับเอง':''}</small></div><span><button class="synb" data-fmu="${i}" ${i===0?'disabled':''} aria-label="เลื่อนขึ้น">▲</button><button class="synb" data-fmd="${i}" ${i===T.length-1?'disabled':''} aria-label="เลื่อนลง">▼</button><button class="synb" data-fmt="${k}">${r==='f'?'ไปแถวหลัง ▶':'◀ ไปแถวหน้า'}</button></span></div>`};
+ const col=r=>{const L=ord.filter(k=>rowOf(k)===r);return`<div class="fmc ${r}"><h4>${r==='f'?'⚔ แถวหน้า · รับดาเมจก่อน':'✦ แถวหลัง · ปลอดภัยกว่า'} (${L.length})</h4>${L.map(card).join('')||'<p class="note">ว่าง</p>'}</div>`};
+ return`<div class="abp fmp"><button class="rx" data-close="1">X</button><h3>จัดแถว</h3><p>ศัตรูตีแถวหน้าก่อน แถวหลังจะโดนเมื่อแถวหน้าล้มหมด (แอสซาซินกับตราเหวของบอสเรดเจาะแถวหลังได้) · ▲▼ เปลี่ยนลำดับ</p><div class="fmg">${col('f')}${col('b')}</div><div class="acts" style="justify-content:flex-end;margin-top:6px"><button class="synb" data-fmr="1">รีเซ็ตตามสายอาชีพ</button></div></div>`}
 function waveShield(){for(const u of B.heroes)if(!u.dead&&u.mods.shieldStart)u.shield=Math.round(u.maxHp*u.mods.shieldStart)}
 function startTower(f,farm){B=newB('tower');B.floor=Math.max(1,f);B.farm=!!farm;spawnTower();buildCards();hud();save()}
 function spawnTower(){const f=B.floor,w=Math.floor((f-1)/5)%3,Wd=WORLDS[w],M=Wd.mobs,lv=(f-1)*.8,P=[[560,412],[640,378],[660,440],[735,402]],list=[];
- if(f%5===0){list.push(mkEnemy(M[0],Wd.el,lv,'mob',[560,388],'m'+w+'0'),mkEnemy(M[1],Wd.el,lv,'mob',[575,440],'m'+w+'1'));const b=mkEnemy(Wd.boss,Wd.el,lv,'boss',[705,436],'b'+w);b.sk=Wd.bsk;list.push(b);B.banner={t:0,d:1.6,txt:'FLOOR '+f+' BOSS',sub:Wd.boss.n,c:'#c98bff'}}
+ if(f%5===0){list.push(mkEnemy(M[0],Wd.el,lv,'mob',[560,388],'m'+w+'0'),mkEnemy(M[1],Wd.el,lv,'mob',[575,440],'m'+w+'1'));const b=mkEnemy(Wd.boss,Wd.el,lv,'boss',[705,436],'b'+w);b.sk=Wd.bsk;bossTip(b);list.push(b);B.banner={t:0,d:1.6,txt:'FLOOR '+f+' BOSS',sub:Wd.boss.n,c:'#c98bff'}}
  else{const n=f>10?4:3;for(let i=0;i<n;i++){const k=(i+f)%M.length;list.push(mkEnemy(M[k],Wd.el,lv,'mob',P[i],'m'+w+k))}}
  B.enemies=list;waveShield();hud()}
 function towerClear(){const f=B.floor,first=f>S.tower.best,L=Math.pow(1.22,(f-1)*.8);B.state='win';B.timer=1.6;const tok=f%5===0?3:1,sc=1+Math.floor(f/10),gems=first?10+f:0,gold=Math.round(25*L);S.mats.tok+=tok;addFood('bento',sc);S.st.floors++;S.ev.pass.xp+=3;S.mats.cube+=f%5===0?6:2;{const el=['fire','storm','light'][Math.floor(Math.random()*3)];S.stones[el]+=f%5===0?3:1}if(f%5===0)addFood('cake',1);S.gems+=gems;S.gold+=gold;if(first)S.tower.best=f;
  const msg=[`+${tok} โทเคนลักษณะ`,`+${sc} Spirit Bento${f%5===0?' +1 Rainbow Cake':''}`,`+${gems} เพชร`,`+${fmt(gold)} ทอง`];B.banner={t:0,d:1.5,txt:'FLOOR '+f+' CLEAR',sub:msg.slice(0,2).join('  '),c:'#c98bff'};toast(msg.join('<br>'),'#c98bff');hud();save()}
-function startStage(idx){S.cur=clamp(idx,0,Math.min(S.best,NST-1));B=newB('stage');spawnWave();buildCards();hud();save()}
-function startRaid(){if(S.tix<=0)return toast('ตั๋วเรดหมดแล้ว','#ff5a6a');S.tix--;if(S.tix<3&&!S.tixRun)S.tixT=Date.now();B=newB('raid');const e=mkEnemy(RAID,'dark',S.best+2,'raid',[690,440],'raid');e.sk=RAIDSK;B.enemies=[e];B.banner={t:0,d:2,txt:'RAID BOSS',sub:RAID.n,c:'#ff3b3b'};buildCards();hud();save();closeM()}
+function startStage(idx){S.cur=clamp(idx,0,Math.min(S.best,NST-1));B=newB('stage');spawnWave();buildCards();hud();save();if(S.cur%5===0&&S.tut&&!S.story['w'+S.cur/5])setTimeout(()=>{if(!$('#modal').hidden)return;storyPlay('w'+S.cur/5)},700)}
+function startRaid(){if(S.tix<=0)return toast('ตั๋วเรดหมดแล้ว','#ff5a6a');S.tix--;if(S.tix<3&&!S.tixRun)S.tixT=Date.now();B=newB('raid');const e=mkEnemy(RAID,'dark',S.best+2,'raid',[690,440],'raid');e.sk=RAIDSK;bossTip(e);B.enemies=[e];B.banner={t:0,d:2,txt:'RAID BOSS',sub:RAID.n,c:'#ff3b3b'};buildCards();hud();save();closeM()}
 function spawnWave(){const idx=S.cur,w=Math.floor(idx/5),s=idx%5,Wd=WORLDS[w],M=Wd.mobs;const list=[];const mob=(i,pos)=>{const d=M[i%M.length];return mkEnemy(d,Wd.el,idx,'mob',pos,'m'+w+(i%M.length))};
  if(B.wave<3){const P=[[560,412],[640,378],[660,440],[735,402]];const n=B.wave===1?2+(s>1?1:0):3+(s>2?1:0);for(let i=0;i<n;i++)list.push(mob(i+B.wave+s,P[i]))}
- else if(s===4){list.push(mob(0,[560,388]),mob(1,[575,440]));const b=mkEnemy(Wd.boss,Wd.el,idx,'boss',[705,436],'b'+w);b.sk=Wd.bsk;list.push(b);B.banner={t:0,d:1.8,txt:'BOSS!',sub:Wd.boss.n,c:'#ff5a6a'}}
+ else if(s===4){list.push(mob(0,[560,388]),mob(1,[575,440]));const b=mkEnemy(Wd.boss,Wd.el,idx,'boss',[705,436],'b'+w);b.sk=Wd.bsk;bossTip(b);list.push(b);B.banner={t:0,d:1.8,txt:'BOSS!',sub:Wd.boss.n,c:'#ff5a6a'}}
  else{list.push(mob(s,[560,410]));const d=M[(s+1)%M.length];const e=mkEnemy(Object.assign({},d,{n:'Elite '+d.n}),Wd.el,idx,'elite',[670,432],'m'+w+((s+1)%M.length));e.sk=ELITESK;list.push(e)}
  B.enemies=list;waveShield();hud()}
 const alive=a=>a.filter(u=>!u.dead);
@@ -1263,7 +1305,11 @@ function addText(x,y,txt,col,sz=12,num=true){if(num&&!S.set.dmgNum)return;B.text
 function spark(x,y,col,n=8,sp=120,life=.5,sz=3,gr=200){for(let i=0;i<n;i++){const a=rnd(0,6.283),v=rnd(sp*.3,sp);B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,l:life*rnd(.6,1),m:life,c:col,s:sz,g:gr})}}
 function burst(c,col,n,col2){spark(c.x,c.y,col,n,220,.6,4);if(col2)spark(c.x,c.y,col2,n/2,160,.5,3)}
 
-const DUO=[['kaito','sora','พายุคู่ฟ้า'],['rin','akane','เปลวเพลิงคู่'],['hikari','aria','แสงศักดิ์สิทธิ์'],['ren','kuro','เงาราตรี'],['mio','yuki','น้ำแข็งพันปี'],['midori','daichi','ผืนป่าโบราณ'],['ryuu','kaito','มังกรสายฟ้า'],['hana','rin','ดอกไม้ไฟ'],['gin','mio','มือปืนแม่นยำ'],['nyx','kuro','ราชินีกับเคียว']];
+const DUO=[['kaito','sora','พายุคู่ฟ้า',{n:'Storm Gale Arrow',fx:'lightning',m:2.4,c:'#7ff0ff'}],['rin','akane','เปลวเพลิงคู่',{n:'Twin Inferno',fx:'meteor',m:2.6,c:'#ff4a1a',burn:1}],['hikari','aria','แสงศักดิ์สิทธิ์',{n:'Sacred Judgment',fx:'pillar',m:2.4,c:'#fff3a0'}],['ren','kuro','เงาราตรี',{n:'Night Requiem',fx:'multi',m:2.6,c:'#b36bff',bleed:1}],['mio','yuki','น้ำแข็งพันปี',{n:'Eternal Frost',fx:'nova',m:2.2,c:'#bff0ff',stun:.8}],['midori','daichi','ผืนป่าโบราณ',{n:'Ancient Grove',fx:'nova',m:2,c:'#8fdc5a',stun:.6}],['ryuu','kaito','มังกรสายฟ้า',{n:'Dragon Tempest',fx:'lightning',m:2.8,c:'#5fd0ff'}],['hana','rin','ดอกไม้ไฟ',{n:'Firework Fiesta',fx:'meteor',m:2.4,c:'#ffb03a',burn:1}],['gin','mio','มือปืนแม่นยำ',{n:'Twin Barrel Snipe',fx:'beam',m:2.6,c:'#ff8ab0'}],['nyx','kuro','ราชินีกับเคียว',{n:'Eclipse of Souls',fx:'eclipse',m:3,c:'#ff2a6a'}],
+ ['tetsu','daichi','ป้อมปราการคู่',{n:'Twin Fortress',fx:'meteor',m:2.2,c:'#ffb03a',stun:.5}],['luna','yuki','จันทร์หิมะ',{n:'Moonfrost Waltz',fx:'nova',m:2.3,c:'#bfe8ff',stun:.6}],['shion','sora','อสนีบาตคู่',{n:'Thunder Hunt',fx:'lightning',m:2.8,c:'#ffe14d'}],['tetsu','hana','เตาหลอมเวท',{n:'Forge of Phoenix',fx:'pillar',m:2.5,c:'#ff6a2a',burn:1}]];
+DUO.forEach(d=>d[3].tg='all');
+function duoTry(u){B.dcd=B.dcd||{};for(const[a,b,n,sk]of DUO){if(u.id!==a&&u.id!==b)continue;const p=B.heroes.find(h=>h.id===(u.id===a?b:a)&&!h.dead);if(!p)continue;const k=a+b;if((B.dcd[k]||0)>B.t)continue;B.dcd[k]=B.t+18;
+ B.fx.push(mkfx(.7,[[.6,()=>{if(p.dead||B.state!=='fight')return;if(sk.fx!=='eclipse'){B.banner={t:0,d:1.3,txt:'DUO · '+sk.n,sub:HEROES[a].n+' × '+HEROES[b].n,c:sk.c};B.dim=Math.max(B.dim,.8)}castSkill(p,sk,true)}]],()=>{}));break}}
 const ELSYN=[[2,{atkP:.06}],[3,{atkP:.12,hpP:.08}],[4,{atkP:.2,hpP:.12}]];
 const CLSYN=[['tank',2,'กำแพงเหล็ก','ทั้งทีมเริ่มเวฟด้วยโล่ 10%',{shieldStart:.1},1],['fighter',2,'นักสู้ประชิด','ไฟเตอร์ ATK +12% · ความเร็ว +5%',{atkP:.12,spdP:.05},0],['ranged',2,'ห่าธนู','สายระยะ โอกาสคริ +10%',{crit:.1},0],['mage',2,'วงเวทคู่','เมจ ดาเมจสกิล +20%',{skillDmg:.2},0],['assassin',2,'เงาสังหาร','แอสซาซิน ดาเมจคริ +30% · หลบ +5%',{critD:.3,dodge:.05},0],['heal',2,'ศรัทธา','ทั้งทีมฟื้นเลือด 1.5%/3 วิ',{teamRegen:.015},2]];
 const TKH={n:'แนวป้องกัน',d:'มีแทงก์ + ฮีลเลอร์ · ทั้งทีม HP +8%',m:{hpP:.08}};
@@ -1272,19 +1318,19 @@ function synAll(){const key=S.team.join(',');if(synC.k===key)return synC.v;const
  const act=[];for(const el in ec){let tier=null;ELSYN.forEach(t=>{if(ec[el]>=t[0])tier=t});if(tier)act.push({t:'el',el,n:`ธาตุ${EL[el].n} x${ec[el]}`,m:tier[1],who:T.filter(k=>HEROES[k].el===el),d:modLines(tier[1]).join(' · ')})}
  CLSYN.forEach(([c,need,n,d,m,team])=>{if((cc[c]||0)>=need)act.push({t:'cl',n,d,m,who:team?T:T.filter(k=>HEROES[k].role===c),one:team===2})});
  if(cc.tank&&cc.heal)act.push({t:'cl',n:TKH.n,d:TKH.d,m:TKH.m,who:T});
- DUO.forEach(([a,b,n])=>{if(T.includes(a)&&T.includes(b))act.push({t:'duo',n,d:`${HEROES[a].n} + ${HEROES[b].n} · ATK +10% · HP +10%`,m:{atkP:.1,hpP:.1},who:[a,b]})});
+ DUO.forEach(([a,b,n,sk])=>{if(T.includes(a)&&T.includes(b))act.push({t:'duo',n,d:`${HEROES[a].n} + ${HEROES[b].n} · ATK +10% · HP +10% · สกิลคู่ ${sk.n}`,m:{atkP:.1,hpP:.1},who:[a,b]})});
  synC={k:key,v:{act,ec,cc}};return synC.v}
 function synMods(id){const m={},A=synAll().act,T=S.team;A.forEach(x=>{if(!x.who.includes(id))return;if(x.one&&x.who.find(k=>T.includes(k))!==id)return;for(const k in x.m)m[k]=(m[k]||0)+x.m[k]});return m}
 function synHtml(){const{act,ec,cc}=synAll(),T=S.team,chip=k=>`<img src="${heroSpr(k,S.heroes[k].evo).url}" alt="">`;
  const srt=a=>a.sort((x,y)=>y.includes(' on')-x.includes(' on')).join(''),row=(on,ttl,d,ic2,col,who)=>`<div class="syr${on?' on':''}" style="--sc:${col}"><span class="syi">${ic2}</span><div><b>${ttl}</b><small>${d}</small></div><span class="syw">${(who||[]).map(chip).join('')}</span></div>`;
  const els=Object.keys(EL).map(el=>{const n=ec[el]||0,t=ELSYN.filter(x=>n>=x[0]).pop();return row(!!t,`ธาตุ${EL[el].n} ${n}/4`,ELSYN.map(x=>`${x[0]}: ${modLines(x[1]).join(' ')}`).join(' | '),'◆',EL[el].c,T.filter(k=>HEROES[k].el===el))});
  const cls=CLSYN.map(([c,need,n,d])=>row((cc[c]||0)>=need,`${n} · ${ROLE[c]} ${cc[c]||0}/${need}`,d,'✦','#ffd34d',T.filter(k=>HEROES[k].role===c))).join('')+row(cc.tank&&cc.heal,TKH.n,TKH.d,'✚','#6fe08a');
- const duo=DUO.map(([a,b,n])=>row(T.includes(a)&&T.includes(b),n,`${HEROES[a].n} + ${HEROES[b].n} · ATK +10% · HP +10%`,'♥','#ff6ad8',[a,b].filter(k=>S.heroes[k])));
+ const duo=DUO.map(([a,b,n,sk])=>row(T.includes(a)&&T.includes(b),n,`${HEROES[a].n} + ${HEROES[b].n} · ATK/HP +10% · สกิลคู่ <b style="display:inline;color:${sk.c}">${sk.n}</b> (ตามหลังอัลติ ทุก 18 วิ)`,'♥','#ff6ad8',[a,b].filter(k=>S.heroes[k])));
  return`<div class="abp syp"><button class="rx" data-close="1">X</button><h3>Synergy</h3><p>ทำงานอยู่ <b style="color:var(--gd)">${act.length}</b> อย่าง · ทีมแถวหน้า ${T.filter(k=>rowOf(k)==='f').length} · แถวหลัง ${T.filter(k=>rowOf(k)==='b').length} · แถวหน้าโดนตีก่อน แถวหลังโดนเมื่อแถวหน้าล้มหมด (แอสซาซินพุ่งตีแถวหลังได้เลย)</p>
  <div class="abl scrl"><h4>ธาตุ</h4>${srt(els)}<h4>บทบาท</h4>${cls}<h4>คู่หู</h4>${srt(duo)}</div></div>`}
 const MD=(u,k)=>(u.mods&&u.mods[k])||0;
 function hit(src,tg,mult,o={}){if(!tg||tg.dead)return;const c=ctr(tg);if(Math.random()<MD(tg,'dodge')){addText(c.x,c.y-tg.sc*6,'MISS','#bfe8ff',9);return}
- let d=src.atk*mult*rnd(.9,1.1);if(o.skill)d*=1+MD(src,'skillDmg');if(tg.hp<tg.maxHp*.3)d*=1+MD(src,'execute');const weak=BEATS[src.el]===tg.el;if(weak)d*=1.5;const crit=Math.random()<src.crit;if(crit)d*=1+(src.critD||.6);d*=1-Math.min(.6,MD(tg,'guard'));d=Math.max(1,Math.round(d));if(tg.shield>0){const a=Math.min(tg.shield,d);tg.shield-=a;d-=a}
+ let d=src.atk*mult*rnd(.9,1.1);if(o.skill)d*=1+MD(src,'skillDmg');if(tg.hp<tg.maxHp*.3)d*=1+MD(src,'execute');const weak=BEATS[src.el]===tg.el;if(weak)d*=1.5;const crit=Math.random()<src.crit;if(crit)d*=1+(src.critD||.6);d*=1-Math.min(.6,MD(tg,'guard'));d=Math.max(1,Math.round(d));if(tg.shield>0){const fm=tg.iceSh&&src.el==='fire'?2:1,a=Math.min(tg.shield,d*fm);tg.shield-=a;d=Math.max(0,Math.round(d-a/fm))}
  tg.hp-=d;tg.flash=.12;tg.energy=Math.min(100,tg.energy+(tg.side===0?6:4));if(B.mode==='raid'&&tg.type==='raid')B.raidDmg+=d;
  const ls=MD(src,'lifesteal');if(ls&&!src.dead&&d>0)src.hp=Math.min(src.maxHp,src.hp+d*ls);
  SFX.play('hit',crit);addText(c.x,c.y-tg.sc*6,fmt(d),tg.side===0?'#ff6a6a':crit?'#ffe14d':weak?'#ffb04a':'#ffffff',crit?16:weak?14:11);if(weak&&tg.side===1)addText(c.x,c.y-tg.sc*6-16,'WEAK!','#ffb04a',8);
@@ -1320,7 +1366,7 @@ function castSkill(u,sk,s2){sk=sk||u.sk;if(!s2){u.energy=0;u.wantCast=false}cons
  B.fx.push(FX[sk.fx](u,tg,sk,ap));
  if(sk.dmg&&foes.length){B.fx.push(FX.pillar(u,foes,sk,(t,fr)=>hit(u,t,sk.dmg*fr,so)))}
  const c=ctr(u);addText(c.x,c.y-u.sc*14,sk.n,sk.c,s2?8:9,false);u.lunge=.25;
- if(!s2&&u.side===0&&u.evo===2&&sk.fx!=='eclipse'){B.banner={t:0,d:1.2,txt:sk.n,sub:u.name,c:sk.c};B.dim=Math.max(B.dim,.9)}}
+ if(!s2&&u.side===0&&B.mode!=='arena')duoTry(u);if(!s2&&u.side===0&&u.evo===2&&sk.fx!=='eclipse'){B.banner={t:0,d:1.2,txt:sk.n,sub:u.name,c:sk.c};B.dim=Math.max(B.dim,.9)}}
 function basic(u){const foes=u.side?B.heroes:B.enemies,t=pickT(u,foes);if(!t)return;u.lunge=u.ranged?0:.25;const col=EL[u.el].c;
  if(u.ranged){const s=ctr(u),e=ctr(t);B.fx.push(mkfx(.24,[[.2,()=>hit(u,t,1,{basic:1})]],(g,f)=>{const q=Math.min(1,f.t/.2);orbDraw(g,s.x+(e.x-s.x)*q,s.y+(e.y-s.y)*q,4,col)}))}
  else B.fx.push(mkfx(.3,[[.12,()=>hit(u,t,1,{basic:1})]],(g,f)=>{if(f.t<.1)return;const c=ctr(t),p=(f.t-.1)/.2;LIT(g);g.globalAlpha=Math.max(0,1-p);g.strokeStyle=u.side?'#ffffff':col;g.lineWidth=5*(1-p)+1;g.beginPath();const a=u.side?2:-1.2;g.arc(c.x,c.y,22,a,a+1.8);g.stroke();RST(g)}));
@@ -1330,7 +1376,7 @@ function unitTick(u,dt){if(u.dead){u.alpha=Math.max(0,u.alpha-dt*1.8);return}if(
  u.lunge=Math.max(0,u.lunge-dt);u.flash=Math.max(0,u.flash-dt);
  for(const k of['burn','bleed']){const b=u[k];if(!b)continue;b.t-=dt;b.acc+=dt;if(b.acc>=.5){b.acc=0;const d=Math.max(1,Math.round(b.dps*.5));u.hp-=d;if(B.mode==='raid'&&u.type==='raid')B.raidDmg+=d;const c=ctr(u);addText(c.x,c.y-u.sc*4,fmt(d),k==='burn'?'#ff8a3d':'#ff3b5c',9);if(u.hp<=0){kill(u);return}}if(b.t<=0)u[k]=null}
  if(u.evo>0){u.auraT-=dt;if(u.auraT<=0){u.auraT=u.evo===2?.05:.12;B.parts.push({x:u.x+rnd(-18,18),y:u.y-rnd(0,50),vx:0,vy:-rnd(30,70),l:.8,m:.8,c:EL[u.el].c,s:u.evo===2?3:2,g:0})}}
- if(u.stun>0){u.stun-=dt;return}
+ if(u.mech&&u.side===1)bossTick(u,dt);if(u.dead)return;if(u.stun>0){u.stun-=dt;return}
  u.cd-=dt*u.spd;
  if(u.sk&&u.energy>=100&&(u.side===1||S.autoSk||u.wantCast)){castSkill(u);u.cd=Math.max(u.cd,.6);return}
  if(u.s2){u.s2cd-=dt;if(u.s2cd<=0&&front(u.side?B.heroes:B.enemies)){u.s2cd=u.s2.cd;castSkill(u,u.s2,true);u.cd=Math.max(u.cd,.4);return}}
@@ -1357,7 +1403,7 @@ function stageClear(){const idx=S.cur,s=idx%5,L=Math.pow(1.22,idx);B.state='win'
  const drops=s===4?2:Math.random()<.65?1:0;for(let i=0;i<drops;i++){const it=dropItem(idx,s===4);msg.push(`<span class="c${it.r}">${it.name}</span>`)}
  if(s===4&&first){S.tix=Math.min(5,S.tix+1);msg.push('+1 ตั๋วเรด')}
  S.st.stages++;if(Math.random()<.5)S.ev.pass.xp+=1;{const el=WSTONE[Math.floor(idx/5)]||'nature',n=s===4?3:Math.random()<.4?1:0;if(n){S.stones[el]+=n;msg.push(`+${n} ${STN[el]}`)}if(s===4){S.mats.cube+=1;msg.push('+1 Stat Cube')}}
- if(idx+1>S.best&&idx+1<NST){S.best=idx+1;msg.push('ปลดล็อกด่านใหม่!')}
+ if(idx+1>S.best&&idx+1<NST){S.best=idx+1;msg.push('ปลดล็อกด่านใหม่!')}if(idx===NST-1&&first)setTimeout(()=>storyPlay('end'),2000);
  B.banner={t:0,d:2,txt:'STAGE CLEAR',sub:msg.slice(0,2).join('  '),c:'#2fe0c0'};toast(msg.join('<br>'),'#2fe0c0');
  for(const u of B.heroes)if(!u.dead)spark(u.x,u.y-40,'#ffd34d',10,150,.8,3);hud();save()}
 function dropItem(idx,boss){const w=boss?[40,35,19,6]:[62,27,9,2];let r=0,x=Math.random()*100;for(let i=0;i<4;i++){if(x<w[i]){r=i;break}x-=w[i]}const sl=['w','a','c'][Math.floor(Math.random()*3)];const v=Math.round((6+idx*2.6)*RMUL[r]*rnd(.9,1.1));const st=sl==='w'?(Math.random()<.5?'atk':'mag'):undefined;const it={uid:S.uid++,sl,r,v,st,name:st==='mag'?GEARM[r]:GEAR[sl][r],o:null};S.items.push(it);return it}
@@ -1451,7 +1497,7 @@ function pHeroes(){const own=Object.keys(S.heroes).filter(k=>HEROES[k]).sort((a,
  const sks=[['s1',h.sk[o.evo],'สกิล 1 · อัลติ'],['s2',h.s2,`สกิล 2 · ${h.s2.cd} วิ`],['ps',h.ps,'พาสซีฟ']].map(([k,x,l])=>`<button class="chip" data-tip="${k}" style="--c:${x.c||EL[h.el].c}"><small>${l}</small><b>${x.n}</b></button>`).join('');
  const gear=['w','a','c'].map(sl=>{const it=S.items.find(x=>x.o===id&&x.sl===sl);return`<button class="chip" data-tip="g${sl}" style="--c:${it?['#9a96b8','#6fe08a','#5fb0ff','#c98bff','#ffb02e'][it.r]||'#fff':'#3a3550'}"><small>${SLOTN[sl]}${it&&wFit(it,id)<1?' · <em>ไม่เข้าสาย</em>':''}</small><b class="${it?'c'+it.r:''}">${it?itStat(it):'ว่าง · แตะใส่'}</b></button>`}).join('');
  const extra=`<div class="nmB">${h.n}</div><div class="sub"><span class="t${h.r}">${RAR[h.r]}</span><i class="bar"></i>${trLine(id)}</div><div class="frm">${h.f[o.evo].t} · <span style="color:${EL[h.el].c}">ธาตุ${EL[h.el].n}</span> · ${ROLE[h.role]} · ${ROWN[rowOf(id)]}</div><div class="pwr">POWER ${fmt(power(id))}</div><button class="vbtn" data-view="1">VIEW</button>`;
- return`<div class="chd"><span class="ribbon">COLLECTION</span><button class="synb" data-tip="syn">⚡ Synergy <em>${synAll().act.length}</em></button><span class="tstrip">ทีม ${strip}</span></div>
+ return`<div class="chd"><span class="ribbon">COLLECTION</span><button class="synb" data-tip="syn">⚡ Synergy <em>${synAll().act.length}</em></button><button class="synb" data-tip="form">⚔ จัดแถว</button><span class="tstrip">ทีม ${strip}</span></div>
  <div class="col"><div class="cl"><div class="cgrid scrl">${list.map(k=>ccard(k,'data-h')).join('')||'<p class="note">ไม่มีฮีโร่ระดับนี้</p>'}</div>
   <div class="cft">${['all',...Object.keys(ORD)].map(r=>`<button data-cf="${r}" class="${cfil===r?'on':''}" style="${r!=='all'?'--rc:'+RCOL[r]:''}">${r==='all'?'ทั้งหมด':RAR[r]}</button>`).join('')}<button class="btn p sm" data-idx="1" style="margin-left:auto">INDEX</button><span class="cnt" style="margin-left:0">${ic('hero',14)} ${own.length}/${HIDS.length}</span></div></div>
  <div class="cr">${stageHtml(id,210,extra).replace('class="stage','class="side stage')}
@@ -1660,7 +1706,7 @@ function doRoll(){if(rolling||cur!=='trait'||S.mats.tok<1){autoR=false;if(cur===
  const fin=()=>{rolling=false;if(cur!=='trait')return;ttab=ttab==='hist'?'hist':ttab;rp();const c=$('#tcard');if(c)c.classList.add('land');if(ORD[r]>=3&&!(autoR&&S.set.skipAnim)){if(!S.set.skipAnim&&!fin.cd){fin.cd=1;rolling=true;traitCine(k,id).then(()=>{fin()});return}toast(`${HEROES[id].n} ได้ลักษณะ <b class="t${r}">${RAR[r]} · ${TRAITS[k].n}</b>!`,RCOL[r]);const f=document.createElement('div');f.className='gflash on';f.style.background=RCOL[r];$('#pbody').append(f);setTimeout(()=>f.remove(),700)}
   if(autoR){const anyL=Object.values(S.tlock).some(Boolean),hit=anyL?S.tlock[k]:ORD[r]>=3;if(hit||S.mats.tok<1||sel!==id){autoR=false;if(!hit&&S.mats.tok<1)toast('โทเคนหมด หยุดสุ่มอัตโนมัติ','#ff5a6a');else if(hit)toast(`ได้เป้าหมายแล้ว! หยุด AUTO`,RCOL[r]);rp()}else setTimeout(doRoll,ORD[r]>=3?700:260)}};
  if(!n||!card)return fin();card.classList.add('spin');const tk=setInterval(()=>{if(cur!=='trait'){clearInterval(tk);rolling=false;autoR=false;return}const q=keys[Math.floor(Math.random()*keys.length)],x=TRAITS[q];card.style.setProperty('--rc',x.r==='Z'?'#fff':RCOL[x.r]);card.style.setProperty('--rg',RGB[x.r]);card.querySelector('.tib').innerHTML=tIcon(q);card.querySelector('b').textContent=x.n;card.querySelector('b').className='t'+x.r;card.querySelector('small').textContent=RAR[x.r];if(++i>=n){clearInterval(tk);fin()}},55)}
-function tipHtml(id){if(tip==='syn')return`<div class="tipw">${synHtml()}</div>`;if(tip==='star')return`<div class="tipw">${starHtml(id)}</div>`;if(tip==='sks'||tip==='pss')return`<div class="tipw">${abilHtml(id,tip)}</div>`;const c=tip==='s1'||tip==='s2'?skillInfo(id,tip):tip==='ps'?passiveInfo(id):tip==='tr'?traitInfo(id):tip==='lv'?lvInfo(id):tip==='evo'?evoInfo(id):tip==='swap'?swapInfo(id):gearInfo(id,tip[1]);return`<div class="tipw"><div class="tipb plate">${c}<div class="acts" style="margin-top:12px;justify-content:flex-end"><button class="btn sm" data-close="1">ปิด</button></div></div></div>`}
+function tipHtml(id){if(tip==='form')return`<div class="tipw">${formHtml()}</div>`;if(tip==='syn')return`<div class="tipw">${synHtml()}</div>`;if(tip==='star')return`<div class="tipw">${starHtml(id)}</div>`;if(tip==='sks'||tip==='pss')return`<div class="tipw">${abilHtml(id,tip)}</div>`;const c=tip==='s1'||tip==='s2'?skillInfo(id,tip):tip==='ps'?passiveInfo(id):tip==='tr'?traitInfo(id):tip==='lv'?lvInfo(id):tip==='evo'?evoInfo(id):tip==='swap'?swapInfo(id):gearInfo(id,tip[1]);return`<div class="tipw"><div class="tipb plate">${c}<div class="acts" style="margin-top:12px;justify-content:flex-end"><button class="btn sm" data-close="1">ปิด</button></div></div></div>`}
 function skillInfo(id,k){const h=HEROES[id],o=S.heroes[id],st=stats(id),sk=k==='s1'?h.sk[o.evo]:h.s2,isH=sk.fx==='heal',sd=isH?1:1+st.md.skillDmg,amt=st.pw*sk.m*sd,eg=24*(1+st.md.energy),iv=1.5/st.spd,secs=Math.ceil(100/eg)*iv;
  const tgt={one:'ศัตรูตัวหน้าสุด 1 ตัว',all:'ศัตรูทุกตัว',ally1:'เพื่อนที่เลือดน้อยที่สุด',allies:'เพื่อนทั้งทีม'}[sk.tg],hits={multi:'ฟันรัว 7 ครั้ง (รวมเป็นค่านี้)',lightning:'ฟ้าผ่า 2 ครั้ง (รวมเป็นค่านี้)',beam:'ลำแสง 3 จังหวะ (รวมเป็นค่านี้)'}[sk.fx],L=[];
  L.push(k==='s1'?`<b>ใช้เมื่อ:</b> พลังเต็ม 100 · ตีปกติได้ +${Math.round(eg)} (ทุก ${iv.toFixed(1)} วิ) โดนตีได้ +6 → ใช้ได้ประมาณทุก <b>${secs.toFixed(1)} วิ</b>${S.autoSk?'':' · โหมด MANUAL ต้องแตะการ์ดเอง'}`:`<b>ใช้เมื่อ:</b> อัตโนมัติทุก <b>${sk.cd} วิ</b> ไม่ใช้พลัง ใช้ได้แม้พลังยังไม่เต็ม`);
@@ -1692,6 +1738,9 @@ akane:['"เลือดอสูรในตัวข้า กำลังเ�
 aria:['"สวรรค์ จงเปิดประตูแห่งแสง"','"ขอพรนี้ คุ้มครองทุกคน"','"ความเมตตาของเทพ ไม่เคยทอดทิ้งใคร"'],
 ryuu:['"มังกรในตัวข้า ตื่นแล้ว!"','"ลูกเตะนี้ สายฟ้ายังต้องหลบ"','"วิญญาณมังกร ไม่มีวันยอมแพ้"'],
 nyx:['"ราตรีนิรันดร์... จงกลืนกินทุกสิ่ง"','"คำสาปของฉัน ไม่มีวันหาย"','"ในความมืด ฉันคือราชินี"'],
+tetsu:['"ค้อนนี้หลอมจากภูเขาไฟ ไม่มีวันแตก!"','"หลบหลังข้าไว้!"','"ตีเหล็กต้องตีตอนร้อน"'],
+luna:['"แสงจันทร์... ขอปกป้องทุกคน"','"คืนนี้จะไม่มีใครล้ม"','"ความหนาวเย็น ก็อ่อนโยนได้นะ"'],
+shion:['"เสียงฟ้าร้อง มาหลังข้าเสมอ"','"กะพริบตาเดียว ก็จบแล้ว"','"เป้าหมายของข้า ไม่เคยรอดถึงพรุ่งนี้"'],
 zero:['"ทุกอย่างกลับสู่ศูนย์"','"ก้าวเดียว ระยะทางก็ไม่มีความหมาย"','"ฉันไม่ได้แข็งแกร่ง โลกต่างหากที่อ่อนแอ"']};
 const AQ={fighter:['"ช้าไปก็ไม่ทันข้าหรอก"','"เข้ามาเลย!"'],ranged:['"เป้าหมายล็อกแล้ว"','"ไม่มีที่ให้หนี"'],assassin:['"เงียบที่สุด คือคมที่สุด"','"ข้างหลังเจ้าไง"'],dps:['"ช้าไปก็ไม่ทันข้าหรอก"','"ศัตรูตรงหน้า ต้องล้มก่อน"'],tank:['"ข้างหลังข้า ไม่มีใครเจ็บ"','"มาเลย ข้ารับเอง"'],heal:['"ตราบใดที่ข้ายังอยู่ ไม่มีใครล้ม"','"แสงนี้จะรักษาทุกบาดแผล"'],mage:['"เวทมนตร์ไม่เคยโกหก"','"พลังนี้ เกินกว่าที่เจ้าจะรับไหว"']};
 function abilHtml(id,t){const h=HEROES[id],o=S.heroes[id],r=AQ[h.role]||AQ.dps,q=HQ[id]||[r[0],r[1],r[1]];let cards=[],ttl,cnt;
@@ -1733,7 +1782,7 @@ function pStarter(){const pool=HIDS.filter(k=>HEROES[k].r==='R');return`<h2>เ�
  <div class="acts" style="align-items:center;justify-content:flex-end;margin-top:10px"><span class="px" style="font-size:11px;color:var(--gd)">${pick.length}/4</span><button class="btn g" data-go="1" ${pick.length===4?'':'disabled'}>เริ่มผจญภัย!</button></div>`}
 let pick=[],resetArm=false;
 const OPTS=[['sfx','เสียงเอฟเฟกต์','เสียงตี สกิล สุ่ม และปุ่มกด'],['music','เพลงประกอบ','เพลงชิปทูนระหว่างเล่น'],['rotate','หมุนเกมเป็นแนวนอนอัตโนมัติ','ถ้าจอเป็นแนวตั้ง เกมจะหมุน 90° ให้เต็มจอ แค่ตะแคงมือถือเล่นได้เลย'],['skipAnim','ข้ามอนิเมชั่นตอนสุ่ม','เปิดไว้จะเห็นผลสุ่มทันที ไม่มีประตูมิติและการ์ดพลิก'],['shake','จอสั่นตอนใช้สกิล','ปิดได้ถ้าเวียนหัวหรืออยากให้จอนิ่ง'],['dmgNum','แสดงตัวเลขดาเมจ','ตัวเลขดาเมจ ฮีล และ WEAK! ที่ลอยขึ้นมา']];
-function pSettings(){return`<h2>ตั้งค่า</h2><div class="scrl" style="flex:1"><div class="opt svx"><div><b>สำรองเซฟ</b><small>คัดลอกโค้ดไปเก็บไว้ หรือวางโค้ดเพื่อโหลดเซฟ</small></div><span><button class="synb" data-svx="out">ส่งออก</button><button class="synb" data-svx="in">นำเข้า</button></span></div><textarea id="svt" spellcheck="false" placeholder="โค้ดเซฟจะแสดงที่นี่ / วางโค้ดแล้วกดนำเข้า"></textarea>${OPTS.map(([k,t,d])=>`<div class="opt"><div><b>${t}</b><small>${d}</small></div><button class="tg${S.set[k]?' on':''}" data-set="${k}" role="switch" aria-checked="${!!S.set[k]}" aria-label="${t}"></button></div>`).join('')}
+function pSettings(){return`<h2>ตั้งค่า</h2><div class="scrl" style="flex:1"><div class="opt svx"><div><b>สำรองเซฟ</b><small>คัดลอกโค้ดไปเก็บไว้ หรือวางโค้ดเพื่อโหลดเซฟ</small></div><span><button class="synb" data-svx="out">ส่งออก</button><button class="synb" data-svx="in">นำเข้า</button></span></div><textarea id="svt" spellcheck="false" placeholder="โค้ดเซฟจะแสดงที่นี่ / วางโค้ดแล้วกดนำเข้า"></textarea><div class="opt svx"><div><b>เนื้อเรื่อง</b><small>ดูฉากเนื้อเรื่องที่ปลดล็อกแล้วย้อนหลัง</small></div><span>${Object.keys(STORY).map((k,i)=>{const ok=k==='end'?S.best>=NST-1&&S.cleared[NST-1]:S.best>=i*5;return`<button class="synb" data-sty="${k}" ${ok?'':'disabled'}>${k==='end'?'ตอนจบ':'บท '+(i+1)}</button>`}).join('')}</span></div>${OPTS.map(([k,t,d])=>`<div class="opt"><div><b>${t}</b><small>${d}</small></div><button class="tg${S.set[k]?' on':''}" data-set="${k}" role="switch" aria-checked="${!!S.set[k]}" aria-label="${t}"></button></div>`).join('')}
  <div class="opt"><div><b>วิธีเล่น</b><small>ดูแนะนำปุ่มต่างๆ อีกครั้ง</small></div><button class="btn t" data-tutr="1">ดูวิธีเล่น</button></div>
  <div class="opt"><div><b>เริ่มเกมใหม่</b><small>ลบเซฟทั้งหมด แล้วกลับไปเลือกฮีโร่เริ่มต้น 4 ตัว (การตั้งค่ายังอยู่)</small></div><button class="btn r" data-reset="1">${resetArm?'แตะอีกครั้งเพื่อยืนยัน':'เริ่มใหม่'}</button></div></div>`}
 let bagTab='all';
@@ -1854,6 +1903,10 @@ $('#pbody').onclick=e=>{if(e.target.classList.contains('tipw')){tip=null;pend=nu
  else if(d.asell){S.asell[d.asell]=!S.asell[d.asell];save();rp()}
  else if(d.skipa){S.set.skipAnim=!S.set.skipAnim;save();rp()}
  else if(d.luck){const c=d.luck==='1'?250:600;if(S.gems<c||S.luck.n>0)return;S.gems-=c;S.luck={n:10,m:d.luck==='1'?.5:1};toast(`เปิดใช้ Luck +${S.luck.m*100}% สำหรับ 10 สุ่มถัดไป`,'#3fd86a');hud();save();rp()}
+ else if(d.fmt){const k=d.fmt,nr=rowOf(k)==='f'?'b':'f';if(nr===defRow(k))delete S.form[k];else S.form[k]=nr;applyForm();save();rp()}
+ else if(d.fmu||d.fmd){const i=+(d.fmu||d.fmd),j=d.fmu?i-1:i+1;if(j<0||j>=S.team.length)return;[S.team[i],S.team[j]]=[S.team[j],S.team[i]];applyForm();save();rp()}
+ else if(d.fmr){S.form={};applyForm();save();rp()}
+ else if(d.sty){storyPlay(d.sty,true)}
  else if(d.svx){const t=$('#svt');if(d.svx==='out'){hardSave();t.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));t.select();try{navigator.clipboard.writeText(t.value).catch(()=>{})}catch(e){}toast('คัดลอกโค้ดเซฟแล้ว','#6fe08a')}else{try{const o=JSON.parse(decodeURIComponent(escape(atob(t.value.trim()))));if(!o||!o.heroes||!o.team)throw 0;if(!confirm('แทนที่เซฟปัจจุบันด้วยโค้ดนี้?'))return;localStorage.setItem(KEY,JSON.stringify(o));removeEventListener('pagehide',hardSave);location.reload()}catch(e){toast('โค้ดเซฟไม่ถูกต้อง','#ff5a5a')}}}
  else if(d.gx){const dn=dayNum();if(S.gx.d!==dn)S.gx={d:dn,n:{}};const[c,g,mx]=d.gx==='a'?[gxCost(1),50,2]:[gxCost(5),200,1];if(S.gold<c||(S.gx.n[d.gx]||0)>=mx)return;S.gold-=c;S.gems+=g;S.gx.n[d.gx]=(S.gx.n[d.gx]||0)+1;toast(`+${g} เพชร`,'#5fd0ff');hud();save();rp()}
  else if(d.stab){shopTab=d.stab;rp()}
@@ -1957,7 +2010,7 @@ function pShop(){shopSync();const L=shopList(shopTab),left=SHOPN-(Date.now()%SHO
   <div class="shside">${gp.map(([k,g,v,t])=>`<div class="shgp">${t?`<em>${t}</em>`:''}<span>${ic('gold',34)}</span><b>+${fmt(v)} Gold</b><button data-gold="${k}" ${S.gems<g?'disabled':''}>${ic('gem',12)} ${g}</button></div>`).join('')}</div></div></div>`}
 
 /* ---------- gacha cinematic (MYTHIC+) ---------- */
-const CQ={aria:'"แสงนี้... จะนำทางทุกคนเอง"',ryuu:'"พายุ ตอบรับคำเรียกของข้าแล้ว"',nyx:'"ความมืด... ไม่เคยหลับใหล"',zero:'"ฉันคือจุดเริ่มต้น — และจุดจบ"'};
+const CQ={shion:'"ฟ้าผ่าครั้งเดียว... ไม่ต้องมีครั้งที่สอง"',aria:'"แสงนี้... จะนำทางทุกคนเอง"',ryuu:'"พายุ ตอบรับคำเรียกของข้าแล้ว"',nyx:'"ความมืด... ไม่เคยหลับใหล"',zero:'"ฉันคือจุดเริ่มต้น — และจุดจบ"'};
 function cfx(cv,mode,col){const g=cv.getContext('2d'),P=[];let bolt=0,run=true,t0=performance.now();const W2=cv.width,H2=cv.height,R=Math.random;
  const spawn=()=>{const p={x:R()*W2,y:H2+10,vx:0,vy:0,s:2+R()*4,a:1,l:0,c:col,r:R()*6};
   if(mode==='fire'){p.vy=-(60+R()*120);p.c=R()<.5?'#ffd34d':col}else if(mode==='ice'){p.y=-10;p.x=R()*W2*1.3;p.vx=-90;p.vy=160+R()*80;p.c=R()<.4?'#ffffff':col}
@@ -1985,6 +2038,24 @@ function spotlight(r){return new Promise(done=>{const h=HEROES[r.id],k=h.r,ec=EL
  const fin=()=>{if(performance.now()-t1<minT&&!G.skip)return;clearTimeout(t);stop();sp.remove();done()};const t=setTimeout(fin,dur);sp.onclick=fin;G.res=()=>{clearTimeout(t);stop();sp.remove();done()}})}
 async function preFx(el,best){const d=document.createElement('div');d.className='pre'+(best===5?' pz':' ps');d.innerHTML=best===5?'<div class="pcrack"></div><div class="ptx">!?</div>':'<div class="ptx">!!</div>';el.append(d);await gwait(best===5?1300:800);d.remove()}
 
+
+
+/* ================= STORY ================= */
+const STORY={
+ w0:{t:'บทที่ 1 · ป่ากระซิบ',l:[['n','ป่า Whisperwood เคยร้องเพลงได้... จนกระทั่งพลังมืดเริ่มกัดกินรากของมัน'],['h','ได้ยินไหม? เสียงร้องจากส่วนลึกของป่า... มีใครกำลังเจ็บปวดอยู่'],['h2','ภูตป่าหายไปหมดเลย ต้องมีอะไรบางอย่างอยู่ข้างในแน่'],['b','ใครกล้าเหยียบป่าของข้า! Thornback Ogre จะบดพวกเจ้าให้เป็นปุ๋ย!'],['n','การเดินทางของเหล่า Spirit Hero เริ่มต้นขึ้นแล้ว']]},
+ w1:{t:'บทที่ 2 · ทะเลทรายไร้เงา',l:[['n','พ้นป่ามา คือทะเลทรายที่ไม่มีเงา... เพราะเงาทุกเงาถูกขโมยไปหมดแล้ว'],['h','ยักษ์ในป่าพูดถึง "ราชาผู้ไร้เงา" ก่อนจะล้ม... ต้องเป็นที่นี่แน่'],['b','เงาของพวกเจ้า... งดงามเหลือเกิน อีกไม่นานมันจะเป็นของข้า'],['h2','ระวังนะ มันไม่ได้มาคนเดียวแน่ๆ'],['n','Hollow King Vaskar เรียกทหารเงาได้ไม่จำกัด ต้องจัดการสมุนให้ไว']]},
+ w2:{t:'บทที่ 3 · ยอดเขาน้ำแข็ง',l:[['n','ยอดเขา Frostspire หิมะไม่เคยหยุดตก ตั้งแต่ราชินีขึ้นครองบัลลังก์'],['h','Vaskar บอกว่าราชินีน้ำแข็งเป็นคนเปิดประตูเหว... ทำไมกัน?'],['b','ข้าแช่แข็งโลกนี้ไว้ เพื่อปกป้องมันจากสิ่งที่อยู่ใต้เหว... พวกเจ้าไม่มีวันเข้าใจ'],['h2','ถ้าอะไรจะขึ้นมาจากเหวจริง พวกเราจะสู้กับมันเอง!'],['n','เกราะน้ำแข็งของราชินีแข็งแกร่งมาก... แต่ไฟอาจละลายมันได้']]},
+ end:{t:'ตอนจบบทแรก · เสียงจากเหว',l:[['b','...แข็งแกร่งกว่าที่คิด บางที พวกเจ้าอาจเป็นคนที่ข้ารอคอย'],['b','จงฟังให้ดี น้ำแข็งของข้าละลายแล้ว ผนึกเหวกำลังจะพัง'],['n','ลึกลงไปใต้แผ่นดิน... Gorvath ผู้เป็นไททันแห่งเหว ลืมตาขึ้นเป็นครั้งแรกในรอบพันปี'],['h','ไม่ว่าอะไรจะขึ้นมา พวกเราพร้อมแล้ว!'],['n','จบบทแรก · ฝึกทีมต่อ ท้าเรดบอส Gorvath ปีนหอคอย และสู้ในอารีน่า']]}};
+let storyOn=false;
+function storyPlay(key,force){const st=STORY[key];if(!st||(!force&&S.story[key])||storyOn||!S.team.length)return false;S.story[key]=1;save();storyOn=true;
+ const w=key==='end'?2:+key[1],Wd=WORLDS[w],bimg=anySpr(key==='end'?'b2':'b'+w,Wd.boss).url,h1=S.team[0],h2=S.team[1]||S.team[0],P={h:[HEROES[h1].n,heroSpr(h1,S.heroes[h1].evo).url,0],h2:[HEROES[h2].n,heroSpr(h2,S.heroes[h2].evo).url,0],b:[Wd.boss.n,bimg,1],n:['',null,0]};
+ const d=document.createElement('div');d.id='story';d.innerHTML=`<div class="stbg" style="background-image:url(${bgOf(Wd.bg).toDataURL()})"></div><div class="stttl">${st.t}</div><img class="stp l" alt=""><img class="stp r" alt=""><div class="stbox"><b class="stn"></b><p class="stt"></p><small>แตะเพื่อไปต่อ ▶</small></div><button class="stsk">ข้าม ⏭</button>`;$('#game').append(d);
+ let i=-1,txt='',ch=0,tm=null;const pl=d.querySelector('.stp.l'),pr=d.querySelector('.stp.r'),nm=d.querySelector('.stn'),tt=d.querySelector('.stt'),bx=d.querySelector('.stbox');
+ const end=()=>{clearInterval(tm);d.classList.add('out');setTimeout(()=>d.remove(),300);storyOn=false};
+ const next=()=>{if(ch<txt.length){ch=txt.length;tt.textContent=txt;return}i++;if(i>=st.l.length)return end();const[sp,t]=st.l[i],q=P[sp];txt=t;ch=0;nm.textContent=q[0];nm.style.display=q[0]?'':'none';bx.className='stbox'+(sp==='n'?' nar':sp==='b'?' bos':'');
+  const im=q[2]?pr:pl,ot=q[2]?pl:pr;if(q[1]){im.src=q[1];im.classList.add('on');im.classList.remove('dim')}else{pl.classList.add('dim');pr.classList.add('dim')}if(q[1])ot.classList.add('dim');
+  clearInterval(tm);tm=setInterval(()=>{ch+=2;tt.textContent=txt.slice(0,ch);if(ch>=txt.length)clearInterval(tm)},30);SFX.play('flip')};
+ d.onclick=e=>{if(e.target.closest('.stsk'))return end();next()};next();return true}
 
 /* ================= TRAIT CINEMATIC ================= */
 function traitCine(k,id){return new Promise(done=>{const t=TRAITS[k],r=t.r,col=r==='Z'?'#ffffff':RCOL[r],tier='t'+r,img=id&&S.heroes[id]?heroSpr(id,S.heroes[id].evo).url:'';
@@ -2110,7 +2181,7 @@ function pArena(){arSync();const A=S.arena,rk=arRank(A.pts),nx=ARK.find(k=>k[1]>
  <div class="aro">${A.opp.map((o,i)=>{const p=foePow(o.team),df=['ง่าย','ปกติ','ยาก'][i],dc=['#6fe08a','#ffd34d','#ff5a6a'][i],r2=arRank(o.pts);return`<div class="arc" style="--dc:${dc}"><div class="arh"><b>${o.n}</b><span style="color:${r2[2]}">${r2[0]} · ${fmt(o.pts)}</span><em>${df}</em></div><div class="art">${o.team.map(u=>`<div><img src="${heroSpr(u.id,u.evo).url}" alt=""><small>Lv${u.lv}</small></div>`).join('')}</div><div class="arf"><span>POWER <b>${fmt(p)}</b></span><span class="note">ชนะได้ +${[18,25,34][i]} แต้ม · ${ic('gem',11)} ${[10,15,25][i]}</span><button class="btn r sm" data-arf="${i}" ${A.tix>0?'':'disabled'}>ท้าสู้!</button></div></div>`}).join('')}
   <button class="btn sm" data-arref="1" ${A.ref>0||S.gems>=20?'':'disabled'}>⟳ เปลี่ยนคู่ต่อสู้ ${A.ref>0?'(ฟรี)':ic('gem',11)+' 20'}</button></div></div>`}
 function startArena(i){arSync();const A=S.arena,o=A.opp[i];if(!o||A.tix<1)return;A.tix--;B=newB('arena');B.arT=60;B.arI=i;const P=[[560,412],[640,378],[660,440],[735,402]];
- const ot=o.team.slice().sort((a,b)=>(rowOf(a.id)==='f'?0:1)-(rowOf(b.id)==='f'?0:1));B.enemies=ot.map((u,j)=>{const h=HEROES[u.id],st=foeStats(u.id,u.lv,u.evo),sp=heroSpr(u.id,u.evo);return{side:1,name:h.n,el:h.el,maxHp:st.hp,hp:st.hp,atk:st.pw,spd:st.spd,crit:.1,critD:.6,x:P[j][0],y:P[j][1],sc:3,spr:sp.s,wh:sp.w,energy:0,cd:rnd(.4,1.2),lunge:0,flash:0,dead:false,alpha:1,burn:null,bleed:null,stun:0,shield:0,enter:.7,ph:Math.random()*6,boss:false,arena:true,row:rowOf(u.id),cls:h.role,type:'mob',sk:h.sk[u.evo],ranged:!!RANGED[h.wp],auraT:0,gold:0}});
+ const ot=o.team.slice().sort((a,b)=>(defRow(a.id)==='f'?0:1)-(defRow(b.id)==='f'?0:1));B.enemies=ot.map((u,j)=>{const h=HEROES[u.id],st=foeStats(u.id,u.lv,u.evo),sp=heroSpr(u.id,u.evo);return{side:1,name:h.n,el:h.el,maxHp:st.hp,hp:st.hp,atk:st.pw,spd:st.spd,crit:.1,critD:.6,x:P[j][0],y:P[j][1],sc:3,spr:sp.s,wh:sp.w,energy:0,cd:rnd(.4,1.2),lunge:0,flash:0,dead:false,alpha:1,burn:null,bleed:null,stun:0,shield:0,enter:.7,ph:Math.random()*6,boss:false,arena:true,row:defRow(u.id),cls:h.role,type:'mob',sk:h.sk[u.evo],ranged:!!RANGED[h.wp],auraT:0,gold:0}});
  B.banner={t:0,d:1.8,txt:'ARENA',sub:'VS '+o.n,c:'#ff8a3d'};buildCards();hud();save();closeM()}
 function arenaEnd(win){if(B.state!=='fight')return;B.state='done';const A=S.arena,i=B.arI,pts=win?[18,25,34][i]:-10,gems=win?[10,15,25][i]:5,gold=Math.round((win?300:80)*Math.pow(1.22,S.best*.6));A.pts=Math.max(0,A.pts+pts);if(win)A.w++;else A.l++;S.gems+=gems;S.gold+=gold;A.opp=null;S.ev.pass.xp+=win?10:5;
  B.banner={t:0,d:2.5,txt:win?'VICTORY!':'DEFEAT',sub:`${pts>0?'+':''}${pts} แต้ม · ${arRank(A.pts)[0]}`,c:win?'#ffd34d':'#ff5a6a'};SFX.play(win?'win':'lose');toast(`อารีน่า${win?'ชนะ!':'แพ้...'}<br>${pts>0?'+':''}${pts} แต้ม<br>+${gems} เพชร · +${fmt(gold)} ทอง`,win?'#ffd34d':'#ff5a6a');hud();save();setTimeout(()=>{startStage(S.cur)},2600)}
@@ -2118,12 +2189,12 @@ function arenaEnd(win){if(B.state!=='fight')return;B.state='done';const A=S.aren
 let msell=false,sellR={0:1};
 function msellHtml(){const L=S.items.filter(x=>!x.o&&sellR[x.r]),g=L.reduce((a,x)=>a+sellV(x),0);return`<div class="tipw"><div class="tipb plate msw"><h3>ขายอุปกรณ์หลายชิ้น</h3><p class="note">เลือกระดับที่จะขาย · ของที่ใส่อยู่จะไม่ถูกขาย</p><div class="msr">${RNAME.map((n,i)=>`<button class="${sellR[i]?'on':''}" data-msr="${i}" style="--rc:${GRC[i]}">${n} (${S.items.filter(x=>!x.o&&x.r===i).length})</button>`).join('')}</div><div class="mss">ขาย <b>${L.length}</b> ชิ้น ได้ ${ic('gold',13)} <b>${fmt(g)}</b></div><div class="acts" style="justify-content:flex-end"><button class="btn sm" data-msx="1">ยกเลิก</button><button class="btn r" data-msdo="1" ${L.length?'':'disabled'}>ขายเลย</button></div></div></div>`}
 
-if(location.hash==='#dev')window.DEV={playGacha,closeG,traitCine,TRAITS};
+if(location.hash==='#dev')window.DEV={playGacha,closeG,traitCine,TRAITS,get B(){return B},startStage,storyPlay,HEROES,get S(){return S}};
 /* ---------- loop ---------- */
-function fit(){const de=document.documentElement,vw=de.clientWidth||innerWidth,vh=de.clientHeight||innerHeight,rot=S.set.rotate&&vh>vw*1.05,s=rot?Math.min(vh/W,vw/H):Math.min(vw/W,vh/H);window.GROT=rot;window.GSC=s;$('#game').style.transform=`translate(-50%,-50%)${rot?' rotate(90deg)':''} scale(${s})`;$('#rot').style.display=!rot&&vh>vw&&vw<700?'block':'none';K=clamp(Math.ceil(s*(devicePixelRatio||1)),1,3);cv.width=W*K;cv.height=H*K}
+function fit(){const de=document.documentElement,vw=de.clientWidth||innerWidth,vh=de.clientHeight||innerHeight,rot=S.set.rotate&&vh>vw*1.05,s=rot?Math.min((vh-56)/W,(vw-8)/H):Math.min(vw/W,vh/H);window.GROT=rot;window.GSC=s;$('#game').style.transform=`translate(-50%,-50%)${rot?' rotate(90deg)':''} scale(${s})`;$('#rot').style.display=!rot&&vh>vw&&vw<700?'block':'none';K=clamp(Math.ceil(s*(devicePixelRatio||1)),1,3);cv.width=W*K;cv.height=H*K}
 addEventListener('resize',fit);fit();
 let last=performance.now(),tick=0;
-function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;update(rdt*S.speed,rdt);render();updCards();tick+=rdt;if(tick>1){tick=0;evTick();if(S.tix<3&&Date.now()-S.tixT>=15*60*1000){S.tix++;S.tixT=Date.now();save();hud()}if(cur==='raid')rp()}requestAnimationFrame(frame)}
+function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;update(storyOn?0:rdt*S.speed,rdt);render();updCards();tick+=rdt;if(tick>1){tick=0;evTick();if(S.tix<3&&Date.now()-S.tixT>=15*60*1000){S.tix++;S.tixT=Date.now();save();hud()}if(cur==='raid')rp()}requestAnimationFrame(frame)}
 S.team=S.team.filter(k=>S.heroes[k]&&HEROES[k]);if(S.team.length){startStage(S.cur);setTimeout(()=>{offCheck();if(!S.tut&&!offRw)tutStart()},500)}else{hud();buildCards();openM('starter')}
 document.fonts&&document.fonts.ready.then(()=>{});
 requestAnimationFrame(frame);
