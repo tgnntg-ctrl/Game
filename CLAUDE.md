@@ -14,7 +14,7 @@ KAITO: original premium anime pixel idle RPG. Single-file game `index.html`, Tha
 ## Current phase (V10/V11, 2026-12)
 Feature work is STOPPED. Visual rebuild, battle screen first. The approved target is **Visual Master V02** (`docs/reference/visual_master_v02.png`) from the PIXEL SPIRIT CLASH Main Battle UI pack.
 Battle screen is rebuilt from that pack: `docs/BATTLE_UI_V10.md` (what/where/gaps), assets `art/ui/battle/` (import + repair: `tools/import_ui_pack.py`, QC `docs/UI_PACK_QC.md`), test `tests/tbattle_v10.js`.
-`mockups/battle_master.html` (my v1 draft) and `docs/GEMINI_REQUESTS_V10.md` are superseded by the delivered pack. Do not rebuild other windows until the user approves the battle screen.
+`mockups/battle_master.html` (my v1 draft) and `docs/GEMINI_REQUESTS_V10.md` are superseded by the delivered pack. Summon (Screen 002) is rebuilt in the new modern navy/cyan/orange/purple style (Global UI Design System V2.0, kit `KU`). Other windows wait for their approved masters/asset packs.
 
 ## Hard rules
 - Talk to the user in Thai. Original IP only — no franchise characters.
@@ -48,5 +48,6 @@ Tests: `tests/README.md` (Playwright, headless Chromium preinstalled; do not run
 - Motion (V9, `docs/MOTION_SYSTEM.md`): `MSTYLES`, `motOf`, `motionDash`, `motionImpact`, `dashTick`, `cineOk`; profiles in `pack.motion`.
 - Windows: `openM(p)` → `rp()` maps page key → `pXxx()` renderer.
 - Summon: `summon()` (result + save first) → `playGacha` presentation. Shiny: `shyRate`, `shyTex`.
+- Summon (V2 UI kit, `docs/SUMMON_UI_V2.md`): `KU` components, `pSummonK`, banners `BAN`, history `S.sumH`; assets `art/ui/s2/` (`tools/import_summon_v3.py`); test `tests/tsummon_v2.js`; legacy window via `?oldsum`.
 - V10 battle HUD: CSS block `V10 Main Battle HUD`, `#game.v10`; canvas `v10Bg`, `v10Bars`, `uiBurst`, `bossHud`; asset loader `UIP(key)` (keys from `art/ui/battle/uipack.js`); formation `HPOS/EPOS/EPOSB`; scale `USCALE`.
 - Victory: `showVictory`. Preview tool: `openPreview` / `CPV`. Settings: `pSettings` (`fxq`, `rmo`, `cutin`, `skipAnim`).

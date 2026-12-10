@@ -20,6 +20,7 @@ cd tests && OUT=/tmp node tdet.js
 | tpv.js | Character Preview Tool does not change the save | `save keys changed ... []` |
 | tds.js | each installed character × 3 forms: basic / skill / ult produce different mechanics; preview does not change the save | one line per character; only `lastSeen` may differ |
 | tenemy.js | V8 hero-vs-hero enemies (generator, budget, caps, ult gap, boss phases, cine lock, batch) + V9 motion styles on both sides; screenshots `en_*.png` | `ERR []`, `invalid []`, `minGap ≥ gap`, `saveObjUnchanged true` |
+| tsummon_v2.js | Screen 002 Summon (UI kit V2): 72 assets, tabs, pity 0-100%, x1/x10/x50 costs + history, auto/skip/sell, rates/history, gacha, layout overlap + landscape phones; screenshots `s2_*.png` | `ERR []`, no overlap, all costs match |
 | tbattle_v10.js | V10 battle screen from the UI pack: layout vs 2x2 field, UI images load, every control + window, card/boss bars follow live values, banner, FPS sample; screenshots `b10_*.png` | `ERR []`, `broken []`, all `pages` true |
 
 Tests use the `#dev` hash, which exposes `window.DEV` (getters for S, B, HEROES and helpers). Never ship features that depend on `DEV`.

@@ -11,6 +11,7 @@ Status keys: DONE · IN PROGRESS · TODO · WAITING ART · BLOCKED. Update this 
 | Main Battle Visual Master v1 (`mockups/battle_master.html`) | SUPERSEDED by delivered Visual Master V02 |
 | UI pack import + repair (`tools/import_ui_pack.py`, `docs/UI_PACK_QC.md`) | DONE |
 | battle screen rebuilt to Visual Master V02 (`docs/BATTLE_UI_V10.md`) | DONE — WAITING APPROVAL |
+| Summon window (Screen 002) in new UI kit V2 (`docs/SUMMON_UI_V2.md`) | DONE — WAITING APPROVAL (master image missing) |
 | Gemini requests BG-LD + UI kit (`docs/GEMINI_REQUESTS_V10.md`) | WAITING ART |
 | other windows | BLOCKED until battle approved |
 

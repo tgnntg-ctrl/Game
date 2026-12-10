@@ -1381,6 +1381,221 @@ em{color:var(--co);font-style:normal}.okf{color:#6fe08a;font-style:normal}
 .v10 #dock .dot.on{display:block}
 .v10 #toast{top:44px;right:8px;width:220px}
 .v10 #toast>div{background:url(art/ui/battle/hud/info_plate.png) center/100% 100%!important;border:0!important;box-shadow:none!important;padding:8px 16px!important;font:600 10px "Kanit"!important;color:var(--ink)!important}
+/* ===== UI KIT v2 (Screen 002 pack V03): shared modern components. 9-slice via border-image; layers are separate nodes ===== */
+:root{--k-navy:#142238;--k-navy2:#1c2e4a;--k-well:#0e1829;--k-ink:#0a101c;--k-cy:#22b8f0;--k-or:#f58a2c;--k-pu:#a845e8;--k-mint:#38e8a8;--k-tx:#e8f2ff;--k-dim:#8fa6c8}
+.k-ui,.k-ui *{box-sizing:border-box}
+.k-ui{font-family:"Kanit",sans-serif;color:var(--k-tx);-webkit-font-smoothing:antialiased}
+:where(.k-ui button){font-family:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.k-ui img{image-rendering:auto}
+.k-px{image-rendering:pixelated}
+.k-bg{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:15px 15px 15px 15px;border-image:url(art/ui/s2/07a_02_main_panel_background.png) 38 38 38 38 fill/15px 15px 15px 15px stretch;background-color:transparent;}
+.k-frame{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:18px 18px 18px 18px;border-image:url(art/ui/s2/07a_01_main_modal_outer_frame.png) 44 44 44 44 fill/18px 18px 18px 18px stretch;pointer-events:none;}
+.k-plate{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:0px 39px 0px 39px;border-image:url(art/ui/s2/07a_03_title_plate.png) 0 68 0 68 fill/0px 39px 0px 39px stretch;}
+.k-sqb{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:14px 14px 14px 14px;border-image:url(art/ui/s2/07a_04_square_button_base.png) 28 28 28 28 fill/14px 14px 14px 14px stretch;}
+.k-bnf{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:16px 16px 16px 16px;border-image:url(art/ui/s2/07a_05_banner_frame.png) 46 46 46 46 fill/16px 16px 16px 16px stretch;pointer-events:none;}
+.k-side{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:14px 13px 14px 13px;border-image:url(art/ui/s2/07a_06_vertical_sidebar_panel.png) 36 32 36 32 fill/14px 13px 14px 13px stretch;}
+.k-info{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 14px 13px 14px;border-image:url(art/ui/s2/07a_07_horizontal_info_panel.png) 32 36 32 36 fill/13px 14px 13px 14px stretch;}
+.k-curb{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:8px 11px 8px 31px;border-image:url(art/ui/s2/07a_08_currency_container.png) 20 26 20 74 fill/8px 11px 8px 31px stretch;}
+.k-chip{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:7px 8px 7px 8px;border-image:url(art/ui/s2/07d_11_small_info_container.png) 24 28 24 28 fill/7px 8px 7px 8px stretch;}
+.k-btn.kb-x1 .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 14px 13px 14px;border-image:url(art/ui/s2/07c_01_btn_summon_x1_cyan.png) 30 34 30 34 fill/13px 14px 13px 14px stretch;position:absolute;inset:0;}
+.k-btn.kb-x10 .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 14px 13px 14px;border-image:url(art/ui/s2/07c_02_btn_summon_x10_orange.png) 30 34 30 34 fill/13px 14px 13px 14px stretch;position:absolute;inset:0;}
+.k-btn.kb-x50 .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 14px 13px 14px;border-image:url(art/ui/s2/07c_03_btn_summon_x50_purple.png) 30 34 30 34 fill/13px 14px 13px 14px stretch;position:absolute;inset:0;}
+.k-btn.kb-navy .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 14px 13px 14px;border-image:url(art/ui/s2/07c_04_btn_secondary_navy.png) 30 34 30 34 fill/13px 14px 13px 14px stretch;position:absolute;inset:0;}
+.k-btn.kb-gray .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 14px 13px 14px;border-image:url(art/ui/s2/07c_05_btn_disabled_gray.png) 30 34 30 34 fill/13px 14px 13px 14px stretch;position:absolute;inset:0;}
+.k-btn.kb-cy .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:10px 13px 10px 13px;border-image:url(art/ui/s2/07a_11_cyan_button_base.png) 24 32 24 32 fill/10px 13px 10px 13px stretch;position:absolute;inset:0;}
+.k-btn.kb-pu .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:10px 13px 10px 13px;border-image:url(art/ui/s2/07a_12_purple_button_base.png) 24 32 24 32 fill/10px 13px 10px 13px stretch;position:absolute;inset:0;}
+.k-btn.kb-x1 .kl-glow{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:18px 19px 18px 19px;border-image:url(art/ui/s2/07c_06_fx_btn_glow_cyan.png) 42 46 42 46 fill/18px 19px 18px 19px stretch;position:absolute;inset:-10px -9px;pointer-events:none;}
+.k-btn.kb-x10 .kl-glow{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:18px 19px 18px 19px;border-image:url(art/ui/s2/07c_07_fx_btn_glow_orange.png) 42 46 42 46 fill/18px 19px 18px 19px stretch;position:absolute;inset:-10px -9px;pointer-events:none;}
+.k-btn.kb-x50 .kl-glow{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:18px 19px 18px 19px;border-image:url(art/ui/s2/07c_08_fx_btn_glow_purple.png) 42 46 42 46 fill/18px 19px 18px 19px stretch;position:absolute;inset:-10px -9px;pointer-events:none;}
+.k-btn .kl-hov{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 14px 13px 14px;border-image:url(art/ui/s2/07c_09_fx_btn_hover_overlay.png) 32 36 32 36 fill/13px 14px 13px 14px stretch;position:absolute;inset:-3px -2px;pointer-events:none;opacity:0;mix-blend-mode:screen;}
+.k-tab.kt-cy .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 16px 13px 16px;border-image:url(art/ui/s2/07b_01_tab_global_cyan.png) 30 38 30 38 fill/13px 16px 13px 16px stretch;position:absolute;inset:0;}
+.k-tab.kt-or .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 16px 13px 16px;border-image:url(art/ui/s2/07b_02_tab_selection_orange.png) 30 38 30 38 fill/13px 16px 13px 16px stretch;position:absolute;inset:0;}
+.k-tab.kt-pu .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 16px 13px 16px;border-image:url(art/ui/s2/07b_03_tab_limited_purple.png) 30 38 30 38 fill/13px 16px 13px 16px stretch;position:absolute;inset:0;}
+.k-tab.kt-zr .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 16px 13px 16px;border-image:url(art/ui/s2/07b_04_tab_zero_gate_cosmic.png) 30 38 30 38 fill/13px 16px 13px 16px stretch;position:absolute;inset:0;}
+.k-tab.kt-off .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 16px 13px 16px;border-image:url(art/ui/s2/07b_07_tab_inactive_base.png) 30 38 30 38 fill/13px 16px 13px 16px stretch;position:absolute;inset:0;}
+.k-tab.kt-dis .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:13px 16px 13px 16px;border-image:url(art/ui/s2/07b_08_tab_disabled_base.png) 30 38 30 38 fill/13px 16px 13px 16px stretch;position:absolute;inset:0;}
+.k-tab .kl-sel{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:18px 22px 18px 22px;border-image:url(art/ui/s2/07b_05_tab_selected_glow_border.png) 46 54 46 54 fill/18px 22px 18px 22px stretch;position:absolute;inset:-7px -5px;pointer-events:none;opacity:0;}
+.k-tab .kl-hov{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:18px 22px 18px 22px;border-image:url(art/ui/s2/07b_06_tab_hover_highlight_overlay.png) 46 54 46 54 fill/18px 22px 18px 22px stretch;position:absolute;inset:-7px -5px;pointer-events:none;opacity:0;mix-blend-mode:screen;}
+.k-badge.kg-pu{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:9px 11px 9px 11px;border-image:url(art/ui/s2/07b_09_badge_rate_up_base.png) 22 28 22 28 fill/9px 11px 9px 11px stretch;}
+.k-badge.kg-or{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:9px 11px 9px 11px;border-image:url(art/ui/s2/07b_10_badge_limited_base.png) 22 28 22 28 fill/9px 11px 9px 11px stretch;}
+.k-badge.kg-rd{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:9px 11px 9px 11px;border-image:url(art/ui/s2/07b_11_badge_event_base.png) 22 28 22 28 fill/9px 11px 9px 11px stretch;}
+.k-badge.kg-cy{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:9px 11px 9px 11px;border-image:url(art/ui/s2/07b_12_badge_new_base.png) 22 28 22 28 fill/9px 11px 9px 11px stretch;}
+.k-badge.kg-gd{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:8px 10px 8px 10px;border-image:url(art/ui/s2/07c_18_badge_guaranteed_reward.png) 20 24 20 24 fill/8px 10px 8px 10px stretch;}
+.k-fc{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:8px 8px 8px 8px;border-image:url(art/ui/s2/07d_06_boost_card_inactive.png) 30 30 30 30 fill/8px 8px 8px 8px stretch;}
+.k-card{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:8px 8px 8px 8px;border-image:url(art/ui/s2/07d_06_boost_card_inactive.png) 30 30 30 30 fill/8px 8px 8px 8px stretch;}
+.k-card.on .kl-act{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:16px 16px 16px 16px;border-image:url(art/ui/s2/07d_07_boost_card_active_mint.png) 40 40 40 40 fill/16px 16px 16px 16px stretch;position:absolute;inset:-9px -8px;pointer-events:none;}
+.k-bar .kl-frame{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:7px 9px 7px 9px;border-image:url(art/ui/s2/07d_01_pity_bar_frame.png) 22 26 22 26/7px 9px 7px 9px stretch;position:absolute;inset:0;pointer-events:none;z-index:2;}
+.k-bar .kl-done{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:14px 16px 14px 16px;border-image:url(art/ui/s2/07d_16_fx_golden_completion_glow.png) 40 46 40 46 fill/14px 16px 14px 16px stretch;position:absolute;inset:-8px -9px;pointer-events:none;z-index:3;opacity:0;}
+.k-dd .kl-base{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:9px 20px 9px 10px;border-image:url(art/ui/s2/07c_16_dropdown_container.png) 22 48 22 24 fill/9px 20px 9px 10px stretch;position:absolute;inset:0;}
+.k-tip{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:7px 8px 7px 8px;border-image:url(art/ui/s2/07d_11_small_info_container.png) 24 28 24 28 fill/7px 8px 7px 8px stretch;}
+.k-ddl{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:7px 8px 7px 8px;border-image:url(art/ui/s2/07d_11_small_info_container.png) 24 28 24 28 fill/7px 8px 7px 8px stretch;position:absolute;pointer-events:auto;}
+.k-hr{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:0px 26px 0px 26px;border-image:url(art/ui/s2/07a_09_horizontal_divider.png) 0 86 0 86 fill/0px 26px 0px 26px stretch;}
+
+/* header / layout */
+.k-modal{position:relative;width:900px;height:492px;max-width:calc(100% - 8px);max-height:calc(100% - 4px);filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.k-modal>.k-bg{position:absolute;inset:0}.k-modal>.k-frame{position:absolute;inset:0;z-index:6}
+.k-title{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:7;height:52px;min-width:318px;display:flex;align-items:center;justify-content:center}
+.k-title b{font:800 italic 22px/1 "Kanit",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 2px 0 #0a101c,0 0 10px #22b8f0aa;padding:0 4px 4px}
+.k-curs{position:absolute;left:24px;top:14px;display:flex;gap:8px;z-index:7}
+.k-cur{height:30px;min-width:124px;display:flex;align-items:center;gap:6px}
+.k-cur .kki{width:22px;margin-left:-26px;margin-right:2px;display:flex;align-items:center;justify-content:center;flex:none}
+.k-cur b{font:700 15px/1 "Kanit",sans-serif;letter-spacing:.02em;margin-left:auto;margin-right:2px;color:#fff;text-shadow:0 1px 0 #0a101c}
+.k-tools{position:absolute;right:22px;top:11px;display:flex;gap:6px;z-index:7}
+.k-sq{position:relative;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transition:transform .08s,filter .12s}
+.k-sq>.k-sqb{position:absolute;inset:0}.k-sq img{position:relative;width:20px;height:20px;object-fit:contain;pointer-events:none}
+.k-sq:hover{filter:brightness(1.25) saturate(1.1)}.k-sq:active{transform:translateY(2px) scale(.96);filter:brightness(.9)}
+.k-body{position:absolute;left:24px;right:24px;top:46px;bottom:18px;display:grid;grid-template-columns:1fr 236px;gap:12px;z-index:2}
+.k-col{display:flex;flex-direction:column;gap:7px;min-height:0;min-width:0}
+/* tabs */
+.k-tabs{display:flex;gap:7px;height:46px;flex:none;padding:0 4px}
+.k-tab{position:relative;flex:1;width:100%;min-width:0;height:46px;transition:transform .12s,filter .15s;filter:brightness(.66) saturate(.8)}
+.k-tab .kl-base{z-index:0}.k-tab .kl-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;line-height:1}
+.k-tab .kl-in b{font:800 14px/1 "Kanit",sans-serif;letter-spacing:.05em;text-shadow:0 1px 0 #0a101c,0 0 6px #000a;text-transform:uppercase}
+.k-tab .kl-in small{font:500 11px/1 "Kanit",sans-serif;margin-top:3px;color:#dbe9ff;opacity:.85;text-shadow:0 1px 0 #0a101c}
+.k-tab:hover{filter:brightness(.95) saturate(1);transform:translateY(-1px)}.k-tab:hover .kl-hov{opacity:.7}
+.k-tab:active{transform:translateY(1px) scale(.985)}
+.k-tab.on{filter:none;z-index:3}.k-tab.on .kl-sel{opacity:1;animation:kpulse 2.2s ease-in-out infinite}
+.k-tab .kl-ind{position:absolute;left:50%;bottom:-11px;width:30px;transform:translateX(-50%);opacity:0;pointer-events:none;z-index:3}
+.k-tab.on .kl-ind{opacity:1}
+.k-tab .k-badge{position:absolute;right:-5px;top:-11px;z-index:5;height:19px;padding:0 7px;display:flex;align-items:center;font:800 11px/1 "Kanit",sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 1px 0 #0006;pointer-events:none}
+.k-tab .kdot{position:absolute;left:-3px;top:-4px;width:11px;z-index:4;pointer-events:none}
+.k-tab[disabled]{cursor:default}
+@keyframes kpulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+/* banner */
+.k-banner{position:relative;flex:1;min-height:0;overflow:hidden;margin:0}
+.k-banner [data-layer]{position:absolute;pointer-events:none}
+.k-banner .bn-bg{inset:8px;background:radial-gradient(ellipse at 72% 45%,var(--bc) 0,var(--bc2) 62%,#07101f 100%)}
+.k-banner .bn-rays{inset:8px;opacity:.28;background:repeating-conic-gradient(from 0deg at 72% 48%,#fff 0 4deg,transparent 4deg 16deg);-webkit-mask:radial-gradient(circle at 72% 48%,#000,transparent 72%);mask:radial-gradient(circle at 72% 48%,#000,transparent 72%);animation:krays 40s linear infinite}
+@keyframes krays{to{filter:hue-rotate(30deg)}}
+.k-banner .bn-circle{left:42%;right:-6%;bottom:6px;height:44%;background:url(art/ui/battle/bg/ground_circle.png) center/contain no-repeat;opacity:.55;mix-blend-mode:screen}
+.k-banner .bn-art{right:3%;top:5%;bottom:5%;width:44%;display:flex;align-items:flex-end;justify-content:center}
+.k-banner .bn-art img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px #000a);animation:kfloat 3.4s ease-in-out infinite}
+.k-banner .bn-art.sil img{filter:brightness(0) drop-shadow(0 0 12px #8bf)}
+@keyframes kfloat{50%{transform:translateY(-5px)}}
+.k-banner .bn-vfx{inset:8px;overflow:hidden}
+.k-banner .bn-vfx img{position:absolute;opacity:0;animation:ktw 3s ease-in-out infinite}
+@keyframes ktw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+.k-banner .bn-text{left:28px;top:22px;bottom:70px;width:52%;display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.k-banner .bn-text h3{margin:0;font:800 italic 25px/1.05 "Kanit",sans-serif;text-shadow:0 2px 0 #0a101c,0 0 14px #000a}
+.k-banner .bn-text p{margin:0;font:500 13px/1.25 "Kanit",sans-serif;color:#dbe9ff;text-shadow:0 1px 0 #0a101c}
+.k-banner .bn-rar{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.k-banner .bn-feat{left:22px;right:48%;bottom:12px;display:flex;gap:6px;pointer-events:auto}
+.k-banner .bn-timer{right:20px;top:16px;display:flex;align-items:center;gap:6px;height:30px;padding-left:10px}
+.k-banner .bn-timer img{width:14px;height:21px;object-fit:contain}
+.k-banner .bn-timer span{font:500 11px/1 "Kanit",sans-serif;color:var(--k-dim)}
+.k-banner .bn-timer b{font:700 14px/1 "Kanit",sans-serif;color:#fff;min-width:48px}
+.k-banner .bn-timer.k-chip{pointer-events:none}
+.k-banner .bn-ready{right:20px;bottom:14px;font:700 12px/1.2 "Kanit",sans-serif;color:#fff;text-align:right;text-shadow:0 1px 0 #000}
+.k-banner .k-bnf{position:absolute;inset:0;z-index:5}
+.k-banner .bn-name{margin-top:2px}
+.k-tag{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 8px;font:800 11px/1 "Kanit",sans-serif;letter-spacing:.05em;color:var(--rc,#fff);background:#0a101ccc;border:1px solid var(--rc,#fff);border-radius:3px;text-shadow:0 0 6px var(--rc,#fff)}
+.k-fc{position:relative;width:70px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+.k-fc img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+.k-fc b{font:600 10.5px/1.1 "Kanit",sans-serif;max-width:56px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 0 #000}
+.k-fc small{font:800 11px/1 "Kanit",sans-serif;color:var(--rc);text-shadow:0 0 5px var(--rc)}
+.k-pick{display:flex;gap:4px;margin-top:2px;pointer-events:auto}
+.k-pick button{position:relative;width:38px;height:38px;border:2px solid #0a101c;background:#0e1829;opacity:.8;transition:transform .1s}
+.k-pick button.on{opacity:1;border-color:var(--rc);box-shadow:0 0 8px var(--rc);transform:translateY(-2px)}
+.k-pick button img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+/* pity */
+.k-pity{display:flex;gap:10px;flex:none;height:40px}
+.k-pr{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.k-pr .kl{display:flex;align-items:baseline;justify-content:space-between;font:700 12px/1 "Kanit",sans-serif;padding:0 3px;height:15px}
+.k-pr .kl b{color:var(--rc);letter-spacing:.05em;text-shadow:0 0 6px var(--rc)}.k-pr .kl span{color:#fff}.k-pr .kl span em{font-style:normal;color:var(--k-dim);font-weight:500}
+.k-bar{position:relative;height:24px;width:100%;--p:0%}
+.k-bar .kl-fillw{position:absolute;left:9px;right:9px;top:6px;bottom:6px;overflow:hidden;z-index:1;background:#050a14}
+.k-bar .kl-fill{position:absolute;inset:0;background:var(--fi) 0 0/100% 100% no-repeat;clip-path:inset(0 calc(100% - var(--p)) 0 0);transition:clip-path .7s cubic-bezier(.2,.7,.2,1)}
+.k-bar .kl-shw{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 calc(100% - var(--p)) 0 0);transition:clip-path .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}.k-bar .kl-shine{position:absolute;top:0;bottom:0;width:36px;left:0;background:linear-gradient(100deg,transparent,#fff7,transparent);animation:kbar 3.2s ease-in-out infinite}
+@keyframes kbar{0%{transform:translateX(-40px)}60%,100%{transform:translateX(360px)}}
+.k-bar .kl-mk{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;z-index:3;left:calc(9px + (100% - 18px) * var(--pn,0));pointer-events:none;opacity:0;transition:opacity .3s}
+.k-bar.full .kl-done{opacity:1;animation:kpulse 1.4s infinite}.k-bar.full .kl-mk{opacity:1}
+.k-bar.full .kl-sp{opacity:1}
+.k-bar .kl-sp{position:absolute;right:-8px;top:-12px;width:26px;opacity:0;;z-index:4;pointer-events:none}.k-bar.full .kl-sp{animation:ktw 1.6s infinite}
+/* boosts */
+.k-side{position:relative;display:flex;flex-direction:column;min-height:0;padding:0}
+.k-side>.khd{display:flex;align-items:center;gap:6px;font:800 13px/1 "Kanit",sans-serif;letter-spacing:.07em;color:#fff;text-transform:uppercase;margin:0 0 4px;text-shadow:0 1px 0 #0a101c;flex:none}
+.k-side .k-hr{height:14px;flex:none;margin:0 -4px 3px}
+.k-boosts{display:flex;flex-direction:column;gap:6px;overflow:auto;scrollbar-width:none;min-height:0;flex:1;padding:6px 3px 4px}
+.k-card{position:relative;display:flex;align-items:center;gap:7px;text-align:left;width:100%;min-height:54px;flex:none;padding:0;transition:transform .1s,filter .12s}
+.k-card>.kl-in{position:relative;z-index:2;display:flex;align-items:center;gap:7px;width:100%}
+.k-card .kic{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:none}.k-card .kic img{max-width:100%;max-height:100%;object-fit:contain}
+.k-card .ktx{flex:1;min-width:0;line-height:1.1}.k-card .ktx b{display:block;font:700 13px/1.1 "Kanit",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-card .ktx small{display:block;font:500 11px/1.15 "Kanit",sans-serif;color:var(--k-dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-card .kpr{font:700 12px/1 "Kanit",sans-serif;display:flex;align-items:center;gap:3px;color:#fff;white-space:nowrap;flex:none}
+.k-card .knb{position:absolute;right:-3px;top:-7px;z-index:4;font:800 11px/1 "Kanit",sans-serif;color:#0a101c;background:#ffcf4d;padding:2px 5px 2px;border-radius:2px;pointer-events:none}
+.k-card:hover:not([disabled]){filter:brightness(1.18);transform:translateY(-1px)}.k-card:active:not([disabled]){transform:translateY(1px)}
+.k-card[disabled]{filter:grayscale(.7) brightness(.7);cursor:default}.k-card.on[disabled]{filter:none}
+.k-card.on .kl-act{animation:kpulse 2s infinite}
+/* action bar */
+.k-act{display:flex;gap:10px;height:72px;flex:none;align-items:stretch}
+.k-opts{width:196px;flex:none;display:flex;flex-direction:column;justify-content:space-between;padding:1px 0}
+.k-opt{display:flex;align-items:center;gap:6px;height:22px;font:600 12.5px/1 "Kanit",sans-serif;text-align:left;color:#dbe9ff;position:relative}
+.k-opt img.koi{width:18px;height:18px;object-fit:contain;flex:none}
+.k-opt span.kt{flex:1;white-space:nowrap}
+.k-cb,.k-tg{flex:none;display:block;position:relative}
+.k-cb{width:22px;height:22px}.k-tg{width:40px;height:22px}
+.k-cb img,.k-tg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .12s}
+.k-cb img.b,.k-tg img.b{opacity:0}.k-cb.on img.b,.k-tg.on img.b{opacity:1}.k-cb.on img.a,.k-tg.on img.a{opacity:0}
+.k-opt:hover .k-cb,.k-opt:hover .k-tg{filter:brightness(1.25)}.k-opt:active .k-cb,.k-opt:active .k-tg{transform:scale(.92)}
+.k-dd{position:relative;height:24px;flex:1;min-width:0;display:flex;align-items:center}
+.k-dd .kl-base{z-index:0}.k-dd .ktt{position:relative;z-index:1;padding-left:11px;font:600 11.5px/1 "Kanit",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:left}
+.k-dd .kar{position:absolute;z-index:1;right:9px;top:8px;width:12px;transition:transform .15s}.k-dd.open .kar{transform:rotate(180deg)}
+.k-dd:hover{filter:brightness(1.2)}
+.k-ddl{left:0;bottom:28px;width:176px;z-index:20}
+.k-ddl button{display:flex;align-items:center;gap:7px;width:100%;height:27px;padding:0 6px;font:600 12px/1 "Kanit",sans-serif;text-align:left;border-radius:3px}
+.k-ddl button:hover{background:#ffffff1c}.k-ddl button .knm{flex:1}
+.k-btns{flex:1;display:flex;gap:8px;min-width:0}
+.k-btn{position:relative;flex:1;width:100%;min-width:0;height:72px;display:block;transition:transform .08s,filter .12s;filter:drop-shadow(0 3px 0 #0006)}
+.k-btn .kl-base{z-index:1}.k-btn .kl-glow{z-index:0;opacity:.55;animation:kpulse 2.4s ease-in-out infinite}
+.k-btn .kl-clip{position:absolute;inset:3px 4px;overflow:hidden;z-index:2;pointer-events:none}
+.k-btn .kl-shine{position:absolute;top:-10%;bottom:-10%;width:46px;left:0;opacity:.9;background:url(art/ui/s2/07c_10_fx_diagonal_shine.png) center/100% 100% no-repeat;mix-blend-mode:screen;animation:kshine 3.5s ease-in-out infinite;transform:translateX(-80px)}
+@keyframes kshine{0%{transform:translateX(-80px)}45%,100%{transform:translateX(220px)}}
+.k-btn .kl-hov{z-index:3}
+.k-btn .kl-in{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1;pointer-events:none}
+.k-btn .kl-in b{white-space:nowrap;font:800 italic 19px/1 "Kanit",sans-serif;text-shadow:0 2px 0 #0a101c,0 0 8px #0008;letter-spacing:.02em;color:#fff}
+.k-btn .kl-in small{font:600 11px/1 "Kanit",sans-serif;color:#eaf6ff;text-shadow:0 1px 0 #0a101c;letter-spacing:.05em}
+.k-btn .kl-in .kpc{display:flex;align-items:center;gap:4px;font:700 13px/1 "Kanit",sans-serif;color:#fff;text-shadow:0 1px 0 #0a101c;margin-top:1px}
+.k-btn .kl-in .kdc{position:absolute;right:6px;top:-3px;font:800 11px/1 "Kanit",sans-serif;background:#ff4a5a;color:#fff;padding:2px 4px 2px;border-radius:2px}
+.k-btn:hover:not([disabled]) .kl-hov{opacity:.55}.k-btn:hover:not([disabled]){filter:brightness(1.1) drop-shadow(0 3px 0 #0006)}.k-btn:hover:not([disabled]) .kl-glow{opacity:.95}
+.k-btn:active:not([disabled]){transform:translateY(3px) scale(.985);filter:brightness(.92) drop-shadow(0 0 0 #0006)}
+.k-btn[disabled]{cursor:default}.k-btn[disabled] .kl-glow,.k-btn[disabled] .kl-shine{display:none}.k-btn[disabled] .kl-in b,.k-btn[disabled] .kl-in .kpc{color:#c3c8d2}
+.k-btn.kb-navy .kl-in b{font-size:15px}.k-btn.kb-navy .kl-glow{display:none}
+/* pop (history / rates) */
+.k-pop{position:absolute;inset:0;z-index:30;background:#050a14c4;display:flex;align-items:center;justify-content:center;animation:kin .14s ease-out}
+@keyframes kin{from{opacity:0}to{opacity:1}}
+.k-pop .k-modal{width:640px;height:392px;filter:none}
+.k-pop .k-body{grid-template-columns:1fr;top:40px;bottom:14px}
+.k-pop .k-tools{top:9px}
+.k-rtabs{display:flex;gap:4px;flex-wrap:wrap;flex:none}
+.k-rtabs button{position:relative;height:26px;padding:0 10px;font:700 12px/1 "Kanit",sans-serif;color:var(--k-dim);border-bottom:2px solid transparent;display:flex;align-items:center;gap:5px}
+.k-rtabs button i{font:800 10px/1 "Kanit",sans-serif;font-style:normal;color:#0a101c;background:var(--rc,#9ab);padding:2px 4px;border-radius:2px}
+.k-rtabs button.on{color:#fff;border-color:var(--k-cy);background:linear-gradient(#22b8f022,transparent)}
+.k-rtabs button:hover{color:#fff}
+.k-list{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#2c4468 transparent;padding:6px}
+.k-row{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px;border-bottom:1px solid #ffffff12;font:600 13px/1 "Kanit",sans-serif}
+.k-row b{flex:1;color:var(--rc,#fff);text-shadow:0 0 6px var(--rc,#0000)}.k-row small{color:var(--k-dim);font:500 12px/1 "Kanit",sans-serif}.k-row span{font:700 14px/1 "Kanit",sans-serif;min-width:80px;text-align:right}
+.k-hrow{padding:6px 4px;border-bottom:1px solid #ffffff14}.k-hrow .h{display:flex;justify-content:space-between;font:600 12px/1 "Kanit",sans-serif;color:var(--k-dim);margin-bottom:5px}
+.k-hrow .h b{color:#fff}.k-hrow .rs{display:flex;gap:4px;flex-wrap:wrap}
+.k-hrow .rs i{position:relative;width:34px;height:34px;border:2px solid var(--rc);background:#0e1829;display:block}.k-hrow .rs i img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.k-hrow .rs i em{position:absolute;right:-2px;top:-5px;font:800 8px/1 "Kanit",sans-serif;font-style:normal;background:#ffcf4d;color:#000;padding:1px 2px}
+.k-recent{flex:none;margin:2px 4px 2px;padding-top:4px;border-top:1px solid #ffffff1a}.k-recent .khd{display:flex;align-items:center;gap:5px;font:700 12px/1 'Kanit',sans-serif;color:var(--k-dim)}.k-recent .rs{display:flex;gap:4px;flex-wrap:wrap}.k-recent .rs i{position:relative;width:30px;height:30px;border:2px solid var(--rc);background:#0e1829;display:block}.k-recent .rs i img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.k-recent .rs i em{position:absolute;right:-2px;top:-6px;font:800 8px/1 'Kanit';font-style:normal;background:#ffcf4d;color:#000;padding:1px 2px}.k-recent .mo{align-self:center;font:700 11px 'Kanit';color:var(--k-dim)}
+.k-ru{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;padding:4px}
+.k-ru .k-fc{width:88px;height:100px}.k-ru .k-fc img{width:54px;height:54px}
+.k-empty{padding:30px;text-align:center;color:var(--k-dim);font:500 14px/1.4 "Kanit",sans-serif}
+/* tooltip + note */
+.k-tip{position:fixed;z-index:9999;pointer-events:none;max-width:230px;padding:2px 2px;font:500 12px/1.35 "Kanit",sans-serif;color:#fff;display:none}
+.k-tip>span{display:block;padding:0 2px}
+.k-note{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:40;pointer-events:none;min-width:200px;text-align:center;font:700 13px/1.2 "Kanit",sans-serif;color:#fff;animation:knote 2.2s ease-out forwards}
+@keyframes knote{0%{opacity:0;transform:translate(-50%,-8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.k-note.warn{color:#ffb4bd}
+#modal.ks .pan,#modal.ks .pan.wide{width:auto;height:auto;padding:0;background:none;border:0;box-shadow:none;display:block;overflow:visible}
+#modal.ks .pan::before{display:none}
+#modal.ks #mx{display:none}
+#modal.ks #pbody{overflow:visible;display:block}
+#modal.ks{background:rgba(5,9,20,.7)}
+.k-ico{width:100%;height:100%;object-fit:contain}
+@media (max-height:430px),(max-width:900px){.k-tab .kl-in b{font-size:15px}.k-tab .kl-in small{font-size:12px}.k-banner .bn-text p{font-size:14px}.k-banner .bn-text h3{font-size:27px}.k-banner .bn-timer span{font-size:12px}.k-banner .bn-timer b{font-size:15px}.k-pr .kl{font-size:13px}.k-card .ktx b{font-size:14px}.k-card .ktx small{font-size:12px}.k-card .kpr{font-size:13px}.k-opt{font-size:13.5px}.k-dd .ktt{font-size:12.5px}.k-btn .kl-in b{font-size:18px}.k-btn .kl-in small{font-size:12px}.k-btn .kl-in .kpc{font-size:14px}.k-tag{font-size:12px;height:21px}.k-fc b{font-size:11.5px}.k-cur b{font-size:16px}.k-row{font-size:14px}.k-rtabs button{font-size:13px}.k-side>.khd{font-size:14px}.k-tab .k-badge{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.k-ui *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1547,7 +1762,7 @@ function build(d,pose){pose=pose||0;
 const EL={fire:{c:'#ff6a3d',n:'ไฟ'},ice:{c:'#5fd0ff',n:'น้ำแข็ง'},nature:{c:'#6fdc4f',n:'พฤกษา'},storm:{c:'#ffe14d',n:'สายฟ้า'},light:{c:'#fff3b0',n:'แสง'},dark:{c:'#b36bff',n:'มืด'}};
 const BEATS={fire:'nature',nature:'storm',storm:'ice',ice:'fire',light:'dark',dark:'light'};
 const RB={R:{hp:300,atk:28},E:{hp:350,atk:34},L:{hp:410,atk:42},M:{hp:480,atk:52},S:{hp:560,atk:63},Z:{hp:650,atk:76}};
-const RAR={R:'RARE',E:'EPIC',L:'LEGEND',M:'MYTHIC',S:'SECRET',Z:'ZERO'},RARTH={R:'แรร์',E:'หายาก',L:'รีเจน',M:'มิสติก',S:'ซีเคร็ต',Z:'ซีโร่'};
+const RAR={R:'RARE',E:'EPIC',L:'LEGEND',M:'MYSTIC',S:'SECRET',Z:'ZERO'},RARTH={R:'แรร์',E:'หายาก',L:'รีเจน',M:'มิสติก',S:'ซีเคร็ต',Z:'ซีโร่'};
 const RATES=[['Z',.05],['S',.45],['M',2.5],['L',9],['E',28],['R',60]],DUPC={R:2,E:4,L:8,M:15,S:30,Z:60};
 const RM={dps:{hp:.85,atk:1.15,spd:1.1},fighter:{hp:1.1,atk:1.05,spd:1},ranged:{hp:.78,atk:1.15,spd:1.12},assassin:{hp:.82,atk:1.2,spd:1.15},tank:{hp:1.45,atk:.75,spd:.9},heal:{hp:.95,atk:.75,spd:1},mage:{hp:.78,atk:1.25,spd:.95}};
 const ROLE={dps:'สายดาเมจ',fighter:'ไฟเตอร์',ranged:'สายระยะ',assassin:'แอสซาซิน',tank:'แทงก์',heal:'ฮีลเลอร์',mage:'เมจ'};
@@ -1684,7 +1899,7 @@ let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}c
 /* roster migration: heroes that are no longer installed are parked in S.retired (kept, never deleted) so old saves load without crashing */
 try{const gone=Object.keys(S.heroes||{}).filter(k=>!HEROES[k]);if(gone.length){S.retired=S.retired||{};for(const k of gone){S.retired[k]=S.heroes[k];delete S.heroes[k]}}S.team=(S.team||[]).filter(k=>HEROES[k]);if(S.form)for(const k in S.form)if(!HEROES[k])delete S.form[k]}catch(e){console.warn('roster migration',e)}
 for(const k in S.heroes||{})if(!HEROES[k])delete S.heroes[k];S.team=(S.team||[]).filter(k=>HEROES[k]);S.set=Object.assign({skipAnim:false,shake:true,dmgNum:true,rotate:true,sfx:true,music:true,cutin:true},S.set||{});S.ach=Object.assign({cl:{}},S.ach||{});
-S.mats=Object.assign({cry:0,core:0,tok:5},S.mats||{});S.form=S.form||{};S.story=S.story||{};S.hbest=S.hbest||0;S.hcl=S.hcl||{};S.hm=!!S.hm;S.pity=Object.assign({hm:0,hs:0,tm:0,ts:0},S.pity||{});S.tlock=S.tlock||{};S.food=S.food||{berry:20,kebab:6};S.st=Object.assign({kills:0,stages:0,floors:0,sums:0,raids:0,rolls:0,pots:0},S.st||{});S.stones=Object.assign({fire:3,ice:3,nature:3,storm:3,light:3,dark:3},S.stones||{});if(S.mats.cube==null)S.mats.cube=10;S.q=Object.assign({day:-1,base:{},claimed:{},done:{},inf:{}},S.q||{});S.ev=Object.assign({start:dayNum(),opened:{},pday:-1,pt:0},S.ev||{});S.ev.pass=Object.assign({xp:0,cl:{},elite:false},S.ev.pass||{});S.pfil=Object.assign({atk:99,spd:99,hp:99},S.pfil||{});if(S.mats.scroll){S.food.berry=(S.food.berry||0)+S.mats.scroll*3;delete S.mats.scroll}S.tower=Object.assign({best:0},S.tower||{});S.luck=Object.assign({n:0,m:0},S.luck||{});S.asell=S.asell||{};S.gx=S.gx||{d:-1,n:{}};S.bsel=S.bsel||'aria';S.items.forEach(it=>{if(it.sl==='w'&&!it.st)it.st='atk'});
+S.mats=Object.assign({cry:0,core:0,tok:5},S.mats||{});S.form=S.form||{};S.story=S.story||{};S.hbest=S.hbest||0;S.hcl=S.hcl||{};S.hm=!!S.hm;S.pity=Object.assign({hm:0,hs:0,tm:0,ts:0},S.pity||{});S.sumH=S.sumH||[];S.tlock=S.tlock||{};S.food=S.food||{berry:20,kebab:6};S.st=Object.assign({kills:0,stages:0,floors:0,sums:0,raids:0,rolls:0,pots:0},S.st||{});S.stones=Object.assign({fire:3,ice:3,nature:3,storm:3,light:3,dark:3},S.stones||{});if(S.mats.cube==null)S.mats.cube=10;S.q=Object.assign({day:-1,base:{},claimed:{},done:{},inf:{}},S.q||{});S.ev=Object.assign({start:dayNum(),opened:{},pday:-1,pt:0},S.ev||{});S.ev.pass=Object.assign({xp:0,cl:{},elite:false},S.ev.pass||{});S.pfil=Object.assign({atk:99,spd:99,hp:99},S.pfil||{});if(S.mats.scroll){S.food.berry=(S.food.berry||0)+S.mats.scroll*3;delete S.mats.scroll}S.tower=Object.assign({best:0},S.tower||{});S.luck=Object.assign({n:0,m:0},S.luck||{});S.asell=S.asell||{};S.gx=S.gx||{d:-1,n:{}};S.bsel=S.bsel||'aria';S.items.forEach(it=>{if(it.sl==='w'&&!it.st)it.st='atk'});
 let dirty=false;const save=()=>{dirty=true};
 setInterval(()=>{if(!dirty)return;dirty=false;S.lastSeen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},2000);setInterval(()=>{dirty=true},20000);
 const hardSave=()=>{S.lastSeen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};addEventListener('pagehide',hardSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)hardSave();else if(S.team.length&&$('#modal').hidden&&!G)offCheck()});
@@ -1830,7 +2045,7 @@ const HSHEET={};
 }
 chroma: null = ไฟล์โปร่งใสอยู่แล้ว | {color:'#rrggbb',tol:24} = ลบสีทึบ | {auto:true,tol:10} = ลบพื้นหลังที่ต่อจากขอบภาพ
 */
-const RARN={R:'RARE',E:'EPIC',L:'LEGEND',M:'MYTHIC',S:'SECRET',Z:'ZERO'};
+const RARN={R:'RARE',E:'EPIC',L:'LEGEND',M:'MYSTIC',S:'SECRET',Z:'ZERO'};
 const ROSTER_PLAN=['R','R','R','R','R','R','E','E','E','E','E','E','L','L','L','L','M','M','S','Z'];
 const CHAR_REGISTRY={};
 function registerChar(e){CHAR_REGISTRY[e.id]=e;e._st='queued';loadCharAssets(e);return e}
@@ -1949,7 +2164,7 @@ function openKrigViewer(id,ev){closeAnimViewer();const form=['base','evo','max']
 function closeAnimViewer(){cancelAnimationFrame(viewRaf);const d=$('#avw');if(d)d.remove();viewAnim=null}
 function pAssets(){const filled=[...(KC('kaito')?[{id:'kaito',name:'Kaito',rarity:'R',_profileUrl:KRIG.portrait(0),_st:'ready',code:1}]:[]),...Object.values(CHAR_REGISTRY)],used={},slots=ROSTER_PLAN.map((r,i)=>{const e=filled.find(x=>x.rarity===r&&!used[x.id]);if(e)used[e.id]=1;return{r,i,e}});
  const st=e=>{if(e.code)return['CODE RIG','10 ANIMS','CUT-IN'].map(k=>`<i class="ok">${k}</i>`).join('');const A=e.forms?{profile:{src:e.forms[0].profile},sheet:{src:1},cutin:{src:e.forms[0].cutin}}:e.assets||{};return['profile','sheet','cutin'].map(k=>`<i class="${A[k]&&A[k].src?'ok':''}">${k==='profile'?'PROFILE':k==='sheet'?'SHEET':'CUT-IN'}</i>`).join('')};
- return`<h2 class="hubt">ASSET INTAKE · 20 ตัว</h2><p class="note" style="text-align:center;margin:-4px 0 8px">ช่องที่ว่างรอรับไฟล์ภาพจริง · RARE ${ROSTER_PLAN.filter(x=>x==='R').length} · EPIC ${ROSTER_PLAN.filter(x=>x==='E').length} · LEGEND 4 · MYTHIC 2 · SECRET 1 · ZERO 1</p><div class="asg scrl">${slots.map(({r,i,e})=>`<div class="asl t${r}" style="--rc:${RCOL[r]}"><span class="an">#${String(i+1).padStart(2,'0')}</span><span class="ar t${r}">${RARN[r]}</span>${e?`<div class="ai">${e._profileUrl?`<img src="${e._profileUrl}" alt="">`:''}</div><b>${e.name}</b><div class="ak">${st(e)}</div><small>${e.code?'วาดด้วยโค้ด · พร้อมใช้งาน':e._st==='ready'?'พร้อมใช้งาน':e._st}</small>`:`<div class="ai e">?</div><b>ว่าง</b><small>รอภาพ</small>`}</div>`).join('')}</div>`}
+ return`<h2 class="hubt">ASSET INTAKE · 20 ตัว</h2><p class="note" style="text-align:center;margin:-4px 0 8px">ช่องที่ว่างรอรับไฟล์ภาพจริง · RARE ${ROSTER_PLAN.filter(x=>x==='R').length} · EPIC ${ROSTER_PLAN.filter(x=>x==='E').length} · LEGEND 4 · MYSTIC 2 · SECRET 1 · ZERO 1</p><div class="asg scrl">${slots.map(({r,i,e})=>`<div class="asl t${r}" style="--rc:${RCOL[r]}"><span class="an">#${String(i+1).padStart(2,'0')}</span><span class="ar t${r}">${RARN[r]}</span>${e?`<div class="ai">${e._profileUrl?`<img src="${e._profileUrl}" alt="">`:''}</div><b>${e.name}</b><div class="ak">${st(e)}</div><small>${e.code?'วาดด้วยโค้ด · พร้อมใช้งาน':e._st==='ready'?'พร้อมใช้งาน':e._st}</small>`:`<div class="ai e">?</div><b>ว่าง</b><small>รอภาพ</small>`}</div>`).join('')}</div>`}
 
 /* ---------- ลงทะเบียนตัวละครที่ได้รับไฟล์แล้ว ---------- */
 /* KAITO is drawn in code (KRIG) — no image registration */
@@ -3113,7 +3328,7 @@ function toast(m,col){const d=document.createElement('div');d.className='plate';
 
 /* ---------- panels ---------- */
 let cur=null,sel=null,gearPick=null,sumRes=[],bagSel=null;
-function openM(p,arg){cur=p;tip=null;pend=null;if(['heroes','trait','enchant','evolve','potential'].includes(p)){sel=arg||sel||S.team[0];gearPick=null;lastSel=null;armRR=false}if(p==='summon'){sumRes=[];rateOpen=false;autoRoll=false}$('#modal').hidden=false;rp()}
+function openM(p,arg){cur=p;tip=null;pend=null;if(['heroes','trait','enchant','evolve','potential'].includes(p)){sel=arg||sel||S.team[0];gearPick=null;lastSel=null;armRR=false}if(p==='summon'){sumRes=[];rateOpen=false;autoRoll=false;hisOpen=false;asOpen=false}$('#modal').hidden=false;rp()}
 function closeM(){if(cur==='starter'||cur==='offline')return;autoR=false;pAuto=false;pfOpen=false;pIdx=false;$('#modal').hidden=true;cur=null;tip=null;pend=null;resetArm=false;if(B&&B.mode==='stage'&&teamChanged){teamChanged=false;startStage(S.cur)}}
 let teamChanged=false;
 $('#mx').onclick=closeM;$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#view')){closeView();return}if(G)gskip();else if(tip){tip=null;pend=null;rp()}else if(cur)closeM()});
@@ -3183,7 +3398,7 @@ function pRewards(){const{can,next}=dlyState(),tabs=[['daily','📅 DAILY'],['qu
  if(rwTab==='codes')return head+`<div class="rwc"><p>ใส่โค้ดเพื่อรับของรางวัล (ใช้ได้โค้ดละครั้ง)</p><div class="ivsr"><input id="rwcode" placeholder="ENTER CODE" aria-label="โค้ด" maxlength="16"><button class="btn g" data-rwcode="1">REDEEM</button></div><small>ลองโค้ด: ROOK · DOJO · SPIRIT</small></div>`;
  return head+`<div class="rwd"><p class="rwh">LOGIN STREAK: DAY ${next} OF 5 — ขาดวันเดียวเริ่มใหม่</p><div class="rwds">${DLY.map(([t,v,n],i)=>{const dn=i+1,done=dn<next||(!can&&dn===next),on=can&&dn===next;return`<div class="rwdc${on?' on':''}${done?' done':''}"><b>DAY ${dn}</b><i>${rwIcon(t,40)}</i><span>${fmt(v)} ${n}</span>${done?'<em>✔</em>':''}</div>`}).join('')}</div>
  <button class="btn g big" data-rwclaim="1" ${can?'':'disabled'}>${can?'CLAIM DAY '+next+'!':'รับแล้ววันนี้ · กลับมาพรุ่งนี้'}</button></div>`}
-function rp(){const b=$('#pbody');$('#mx').hidden=cur==='starter'||cur==='offline';$('.pan').classList.toggle('wide',['heroes','fdet','stages','pets','rewards','index','trait','bag','enchant','evolve','potential','craft','events','quests','summon','shop','ach','arena','play','more','assets'].includes(cur));b.innerHTML=({assets:pAssets,play:pPlay,more:pMore,enchant:pEnchant,evolve:pEvolve,potential:pPotential,craft:pCraft,events:pEvents,quests:pQuests,trait:pTrait,stages:pStages,heroes:pHeroes,bag:pBag,summon:pSummon,raid:pRaid,starter:pStarter,fdet:pFdet,pets:pPets,rewards:pRewards,settings:pSettings,index:pIndex,tower:pTower,shop:pShop,offline:pOffline,ach:pAch,arena:pArena})[cur]();if(cur==='events')passBind()}
+function rp(){const b=$('#pbody');$('#modal').classList.toggle('ks',cur==='summon'&&KSUM);$('#mx').hidden=cur==='starter'||cur==='offline';$('.pan').classList.toggle('wide',['heroes','fdet','stages','pets','rewards','index','trait','bag','enchant','evolve','potential','craft','events','quests','summon','shop','ach','arena','play','more','assets'].includes(cur));b.innerHTML=({assets:pAssets,play:pPlay,more:pMore,enchant:pEnchant,evolve:pEvolve,potential:pPotential,craft:pCraft,events:pEvents,quests:pQuests,trait:pTrait,stages:pStages,heroes:pHeroes,bag:pBag,summon:pSummon,raid:pRaid,starter:pStarter,fdet:pFdet,pets:pPets,rewards:pRewards,settings:pSettings,index:pIndex,tower:pTower,shop:pShop,offline:pOffline,ach:pAch,arena:pArena})[cur]();if(cur==='events')passBind();if(window.kTick)kTick()}
 function skDesc(sk){const t={one:'ศัตรู 1 ตัว',all:'ศัตรูทั้งหมด',ally1:'เพื่อนที่เลือดน้อยสุด',allies:'เพื่อนทั้งทีม'}[sk.tg];let s=`${t} · ${sk.fx==='heal'?'ฮีล':'ดาเมจ'} ${Math.round(sk.m*100)}% ATK`;if(sk.burn)s+=' · ติดไฟ';if(sk.stun)s+=` · สตัน ${sk.stun}s`;if(sk.shield)s+=' · โล่';if(sk.dmg)s+=` · เสาแสงใส่ศัตรู ${Math.round(sk.dmg*100)}%`;return s}
 let tip=null,pend=null;
 const GRD=['C','B','A','S','SS','SSS'],GCOL=['#9a96b8','#6fe08a','#5fb0ff','#ffd34d','#ff8a3d','#ff5ad8'];
@@ -3453,8 +3668,8 @@ function tcardHtml(k,id){const t=k&&TRAITS[k];if(!t)return`<div class="tcard" id
 function pTrait(){const own=Object.keys(S.heroes).filter(k=>HEROES[k]);if(!S.heroes[sel])sel=S.team[0]||own[0];enterFx=sel!==lastSel;lastSel=sel;const id=sel,h=HEROES[id],o=S.heroes[id],t=o.tr&&TRAITS[o.tr];
  let box='';
  if(ttab==='index')box=`<div class="note" style="margin:0 0 6px">สุ่ม 1 ครั้งได้ 1 ลักษณะ ใส่ช่อง ACTIVE แทนอันเดิมทันที · แตะลักษณะเพื่อดูว่าทำอะไร</div>${Object.keys(TRAITS).sort((a,b)=>ORD[TRAITS[a].r]-ORD[TRAITS[b].r]).map(k=>{const x=TRAITS[k];return`<div class="trow" style="--rc:${x.r==='Z'?'#fff':RCOL[x.r]};--rg:${RGB[x.r]}">${tIcon(k)}<div><b class="t${x.r}">${x.n}</b><small>${RAR[x.r]} · ${modLines(x.m).join(' · ')}</small></div><span class="pc t${x.r}">${pct(tChance(k))}</span></div>`}).join('')}`;
- else if(ttab==='filter'){const P=S.pity;box=`<div class="pity" style="--rc:${RCOL.M}">การันตี <span class="tM">MYTHIC</span> <span style="float:right">${P.tm} / 80</span><div class="pb"><i style="width:${P.tm/80*100}%"></i></div></div><div class="pity" style="--rc:${RCOL.S}">การันตี <span class="tS">SECRET</span> <span style="float:right">${P.ts} / 300</span><div class="pb"><i style="width:${P.ts/300*100}%"></i></div></div><div class="pity" style="--rc:#fff">การันตี <span class="tZ">ZERO</span> <span style="float:right;color:var(--co)">ไม่มีการันตี</span></div>
-  <div class="note" style="margin:4px 0 6px">ล็อก = เป้าหมายของ AUTO · สุ่มอัตโนมัติจะหยุดเมื่อได้ลักษณะที่ล็อกไว้ (ไม่ล็อกอะไรเลย = หยุดที่ MYTHIC ขึ้นไป) · ลักษณะที่ล็อกไว้จะกันการกดสุ่มทับเผลอๆ ด้วย</div>
+ else if(ttab==='filter'){const P=S.pity;box=`<div class="pity" style="--rc:${RCOL.M}">การันตี <span class="tM">MYSTIC</span> <span style="float:right">${P.tm} / 80</span><div class="pb"><i style="width:${P.tm/80*100}%"></i></div></div><div class="pity" style="--rc:${RCOL.S}">การันตี <span class="tS">SECRET</span> <span style="float:right">${P.ts} / 300</span><div class="pb"><i style="width:${P.ts/300*100}%"></i></div></div><div class="pity" style="--rc:#fff">การันตี <span class="tZ">ZERO</span> <span style="float:right;color:var(--co)">ไม่มีการันตี</span></div>
+  <div class="note" style="margin:4px 0 6px">ล็อก = เป้าหมายของ AUTO · สุ่มอัตโนมัติจะหยุดเมื่อได้ลักษณะที่ล็อกไว้ (ไม่ล็อกอะไรเลย = หยุดที่ MYSTIC ขึ้นไป) · ลักษณะที่ล็อกไว้จะกันการกดสุ่มทับเผลอๆ ด้วย</div>
   ${Object.keys(TRAITS).filter(k=>ORD[TRAITS[k].r]>=1).sort((a,b)=>ORD[TRAITS[b].r]-ORD[TRAITS[a].r]).map(k=>{const x=TRAITS[k];return`<div class="trow" style="--rc:${x.r==='Z'?'#fff':RCOL[x.r]};--rg:${RGB[x.r]}">${tIcon(k)}<div><b class="t${x.r}">${x.n}</b><small>${RAR[x.r]} · ${pct(tChance(k))}</small></div><button class="lk${S.tlock[k]?' on':''}" data-lk="${k}">${S.tlock[k]?'ล็อกแล้ว':'ล็อก'}</button></div>`}).join('')}`}
  else if(ttab==='hist')box=`<h4>ประวัติการสุ่ม (รอบนี้) <span>${thist.length} ครั้ง</span></h4><div class="hlist">${thist.map(x=>`<div><span style="color:var(--mu)">${HEROES[x.id].n}</span> → <b class="t${TRAITS[x.k].r}">${RAR[TRAITS[x.k].r]} · ${TRAITS[x.k].n}</b></div>`).join('')||'<span class="note">ยังไม่ได้สุ่ม</span>'}</div>`;
  else box=t?`<h4>รายละเอียดลักษณะ <span class="t${t.r}">โอกาส ${pct(tChance(o.tr))}</span></h4><div class="tdl">${modLines(t.m).map(x=>`<div>${hiNum(x)}</div>`).join('')}</div><div class="tq">"${TQ[o.tr]||''}"</div><div class="tbg">${tIcon(o.tr)}</div>`
@@ -3538,10 +3753,10 @@ function gearInfo(id,sl){const cu=S.items.find(x=>x.o===id&&x.sl===sl),list=S.it
  ${cu?`<div class="it cur"><b class="c${cu.r}">${cu.name}</b><small>ใส่อยู่ · ${itStat(cu)}${fitTxt(cu,id)}</small><button class="btn r sm" data-un="${sl}">ถอด</button></div>`:''}
  <div class="items scrl" style="max-height:270px">${list.map(it=>`<button class="it" data-eq="${it.uid}"><b class="c${it.r}">${it.name}</b><small>${RNAME[it.r]} · ${itStat(it)}${fitTxt(it,id)}${it.o?' · ใส่อยู่กับ '+HEROES[it.o].n:''}</small><small class="rec">แนะนำ: ${recFor(it).join(', ')||'-'}</small></button>`).join('')||'<p class="note">ยังไม่มีไอเทมช่องนี้ ไปฟาร์มด่านก่อน</p>'}</div>`}
 function traitInfo(id){const o=S.heroes[id],tr=o.tr&&TRAITS[o.tr],tc=t=>`<div class="trc r${t.r}"><b class="t${t.r}">${RAR[t.r]} · ${t.n}</b><span>${modLines(t.m).join('<br>')}</span></div>`;
- return`<h3>ลักษณะพิเศษ · ${HEROES[id].n}</h3><p class="note">บัพติดตัวฮีโร่ 1 ช่อง · ใช้โทเคนลักษณะ 1 อันต่อการสุ่ม (ได้จากหอคอย INFINITY และบอสด่าน) · ระดับเหมือนตัวละคร · การันตี MYTHIC ทุก 80 ครั้ง, SECRET ทุก 300 ครั้ง · ZERO ไม่มีการันตี</p>
+ return`<h3>ลักษณะพิเศษ · ${HEROES[id].n}</h3><p class="note">บัพติดตัวฮีโร่ 1 ช่อง · ใช้โทเคนลักษณะ 1 อันต่อการสุ่ม (ได้จากหอคอย INFINITY และบอสด่าน) · ระดับเหมือนตัวละคร · การันตี MYSTIC ทุก 80 ครั้ง, SECRET ทุก 300 ครั้ง · ZERO ไม่มีการันตี</p>
  ${pend?`<div class="cmp">${tr?tc(tr):'<div class="trc"><span>ไม่มี</span></div>'}<span class="arw">&gt;</span>${tc(TRAITS[pend])}</div><div class="acts"><button class="btn g" data-tk="1">ใช้อันใหม่</button><button class="btn r" data-td="1">เก็บอันเดิม</button></div>`
  :`<div class="cmp">${tr?tc(tr):'<div class="trc"><span>ยังไม่มีลักษณะพิเศษ</span></div>'}</div><div class="acts"><button class="btn p" data-roll="1" ${S.mats.tok<1?'disabled':''}>สุ่มลักษณะ · ใช้ 1 โทเคน (มี ${S.mats.tok})</button></div>`}
- <p class="note">อีก ${80-S.pity.tm} ครั้งการันตี MYTHIC · อีก ${300-S.pity.ts} ครั้งการันตี SECRET</p>
+ <p class="note">อีก ${80-S.pity.tm} ครั้งการันตี MYSTIC · อีก ${300-S.pity.ts} ครั้งการันตี SECRET</p>
  <div class="tlist">${Object.keys(ORD).map(r=>`<div><b class="t${r}">${RAR[r]} ${RATES.find(x=>x[0]===r)[1]}%</b> · ${Object.values(TRAITS).filter(t=>t.r===r).map(t=>t.n).join(', ')}</div>`).join('')}</div>`}
 function gachaTier(kind,tbl){const P=S.pity,m=kind==='h'?'hm':'tm',sk=kind==='h'?'hs':'ts',CM=kind==='h'?150:80,CS=kind==='h'?600:300;P[m]++;P[sk]++;let x=Math.random()*100,r='R';for(const[k,w]of(tbl||RATES)){if(x<w){r=k;break}x-=w}
  if(P[sk]>=CS&&ORD[r]<4)r='S';else if(P[m]>=CM&&ORD[r]<3)r='M';if(ORD[r]>=3)P[m]=0;if(ORD[r]>=4)P[sk]=0;return r}
@@ -3627,7 +3842,7 @@ let fHold=null;const fStop=()=>{if(fHold){clearTimeout(fHold.t);clearInterval(fH
 $('#pbody').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-fd]');if(!b||b.disabled||e.button===2)return;e.preventDefault();const k=b.dataset.fd;fStop();if(fAdd(k,1))rp();fHold={t:setTimeout(()=>{fHold.i=setInterval(()=>{if(fAdd(k,1))rp();else fStop()},70)},350)}});
 addEventListener('pointerup',fStop);addEventListener('pointercancel',fStop);
 $('#pbody').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-fd]');if(!b)return;e.preventDefault();if(fAdd(b.dataset.fd,-1))rp()});
-$('#pbody').onclick=e=>{if(e.target.classList.contains('tipw')){tip=null;pend=null;pfOpen=false;pIdx=false;rateOpen=false;msell=false;rp();return}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+$('#pbody').onclick=e=>{if(e.target.classList.contains('tipw')||e.target.classList.contains('k-pop')){hisOpen=false;tip=null;pend=null;pfOpen=false;pIdx=false;rateOpen=false;msell=false;rp();return}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.h){sel=d.h;tip=null;pend=null;rp()}
  else if(d.cf){cfil=d.cf;rp()}
  else if(d.goto){autoR=false;pAuto=false;cur=d.goto;tip=null;ttab='detail';armRR=false;lastSel=null;pfOpen=false;pIdx=false;rp()}
@@ -3692,7 +3907,7 @@ $('#pbody').onclick=e=>{if(e.target.classList.contains('tipw')){tip=null;pend=nu
  else if(d.tsel){sel=d.tsel;tip=null;armRR=false;rp()}
  else if(d.lk){S.tlock[d.lk]=!S.tlock[d.lk];save();rp()}
  else if(d.rr){const o=S.heroes[sel];if(rolling||S.mats.tok<1)return;if(o.tr&&S.tlock[o.tr])return toast('ลักษณะนี้ล็อกไว้ ปลดล็อกที่ Filter ก่อนถึงจะสุ่มทับได้','#e8a41f');if(o.tr&&ORD[TRAITS[o.tr].r]>=3&&!armRR){armRR=true;rp();return}doRoll()}
- else if(d.auto){if(autoR){autoR=false;rp();return}const o=S.heroes[sel];if(o.tr&&S.tlock[o.tr])return toast('ได้ลักษณะเป้าหมายอยู่แล้ว','#e8a41f');if(o.tr&&ORD[TRAITS[o.tr].r]>=3&&!Object.values(S.tlock).some(Boolean))return toast('มีลักษณะ MYTHIC+ อยู่แล้ว · ล็อกเป้าหมายที่ Filter ก่อนใช้ AUTO','#e8a41f');autoR=true;doRoll()}
+ else if(d.auto){if(autoR){autoR=false;rp();return}const o=S.heroes[sel];if(o.tr&&S.tlock[o.tr])return toast('ได้ลักษณะเป้าหมายอยู่แล้ว','#e8a41f');if(o.tr&&ORD[TRAITS[o.tr].r]>=3&&!Object.values(S.tlock).some(Boolean))return toast('มีลักษณะ MYSTIC+ อยู่แล้ว · ล็อกเป้าหมายที่ Filter ก่อนใช้ AUTO','#e8a41f');autoR=true;doRoll()}
  else if(d.fm){if(fAdd(d.fm,-1))rp()}
  else if(d.fc){fpend={};rp()}
  else if(d.fx){fMax();rp()}
@@ -3718,11 +3933,14 @@ $('#pbody').onclick=e=>{if(e.target.classList.contains('tipw')){tip=null;pend=nu
  else if(d.bfeed){openM('heroes');tip='lv';fpend={};fHov=bagSel&&bagSel.slice(2);rp()}
  else if(d.sell){const it=S.items.find(x=>x.uid==d.sell);if(it){const o=it.o;S.gold+=sellV(it);S.items=S.items.filter(x=>x!==it);bagSel=null;if(o)refreshHero(o);hud();save();rp()}}
  else if(d.sellc){let g=0;S.items=S.items.filter(x=>{if(x.r===0&&!x.o){g+=sellV(x);return false}return true});S.gold+=g;toast(`ขายของธรรมดาได้ ${fmt(g)} ทอง`,'#ffd34d');hud();save();rp()}
- else if(d.sum){autoRoll=false;summon(+d.sum)}
- else if(d.ban){bnr=d.ban;rp()}
+ else if(d.sum){autoRoll=false;asOpen=false;summon(+d.sum)}
+ else if(d.ban){bnr=d.ban;kvis[bnr]=1;asOpen=false;rp()}
+ else if(d.kclose){hisOpen=false;rateOpen=false;closeM()}
+ else if(d.hist){hisOpen=true;rateOpen=false;rp()}
+ else if(d.asd){asOpen=!asOpen;rp()}
  else if(d.bsel){S.bsel=d.bsel;save();rp()}
  else if(d.rates){rateOpen=true;rtab='ov';rp()}
- else if(d.rclose){rateOpen=false;rp()}
+ else if(d.rclose){rateOpen=false;hisOpen=false;rp()}
  else if(d.rtab){rtab=d.rtab;rp()}
  else if(d.autor){autoRoll=!autoRoll;rp();if(autoRoll)autoStep()}
  else if(d.asell){S.asell[d.asell]=!S.asell[d.asell];save();rp()}
@@ -3772,13 +3990,16 @@ async function playGacha(res,n){if(G)G.el.remove();const best=res.reduce((a,r)=>
 function refreshHero(id,evolved){if(!B)return;const i=S.team.indexOf(id),u=B.heroes[i];if(!u||u.id!==id)return;const st=stats(id),o=S.heroes[id],sp=heroSpr(id,o.evo);const r=u.hp/u.maxHp;Object.assign(u,{maxHp:st.hp,hp:Math.round(st.hp*r),atk:Math.round(st.pw*(1+(B.teamAtk||0))),critD:st.critD,mods:st.md,s2:HEROES[id].s2,spd:st.spd,crit:st.crit,spr:sp.s,wh:sp.w,evo:o.evo,sk:HEROES[id].sk[o.evo],name:formName(id,o.evo)});if(evolved){spark(u.x,u.y-40,EL[u.el].c,40,260,1,4);spark(u.x,u.y-40,'#ffffff',20,200,.8,3);B.banner={t:0,d:1.8,txt:'EVOLUTION!',sub:u.name,c:EL[u.el].c};B.flash=.2}buildCards()}
 
 /* ---------- summon banners ---------- */
-const BAN={glob:{n:'Global Banner',tab:'Global',ts:'ตัวเด่นเปลี่ยนทุกชั่วโมง!',sub:'Secret unit obtainable!',c:'#3a7ae0',c2:'#122a6a'},pick:{n:'Selection Banner',tab:'Selection',ts:'เลือกตัวเด่นเอง!',sub:'Choose your featured unit!',c:'#e05a3a',c2:'#5a1a22'},zero:{n:'Zero Gate',tab:'Event',ts:'ตัวลึกลับ x2!',sub:'??? rate x2 · Event only',c:'#9aa0c0',c2:'#141420',tag:'EVENT'}};
+const BAN={glob:{n:'Global Banner',tab:'Global',tabs:'BANNER',ts:'ตัวเด่นเปลี่ยนทุกชั่วโมง!',sub:'Secret unit obtainable!',c:'#2a8ae0',c2:'#0e2a5e',kc:'cy',badge:'RATE UP',bc:'pu',cd:'h',cdl:'Banner Change'},
+pick:{n:'Selection Banner',tab:'Selection',tabs:'BANNER',ts:'เลือกตัวเด่นเอง!',sub:'Choose your featured unit!',c:'#e8722a',c2:'#4a1a1e',kc:'or',badge:'NEW',bc:'cy',cd:'',cdl:'Selection'},
+ltd:{n:'Limited Banner',tab:'Limited',tabs:'BANNER',ts:'ตัวเด่นจำกัดเวลา — รีเซ็ตทุกสัปดาห์',sub:'Limited time featured units',c:'#a845e8',c2:'#2a0f5a',kc:'pu',badge:'LIMITED',bc:'or',cd:'w',cdl:'Ends in'},
+zero:{n:'ZERO Gate',tab:'ZERO Gate',tabs:'EVENT',ts:'ตัวลึกลับ x2!',sub:'??? rate x2 · Event only',c:'#7a86c8',c2:'#101226',kc:'zr',badge:'EVENT',bc:'rd',cd:'d',cdl:'Event ends in',tag:'EVENT'}};
 let bnr='glob',rateOpen=false,rtab='ov',autoRoll=false,shopTab='food';
 const SELLG={R:120,E:300,L:800},hourN=()=>Math.floor(Date.now()/36e5);
 const hideZ=id=>!!HEROES[id]&&ORD[HEROES[id].r]>=4&&!S.heroes[id];
 function shadeSpr(id,evo){const k='sh_'+id+evo;if(!SPR[k]){const s0=heroSpr(id,evo).s,c=document.createElement('canvas');c.width=s0.width;c.height=s0.height;const x=c.getContext('2d');x.drawImage(s0,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#05040a';x.fillRect(0,0,c.width,c.height);SPR[k]={url:c.toDataURL()}}return SPR[k]}
 const sprZ=(id,evo)=>hideZ(id)?shadeSpr(id,evo):heroSpr(id,evo);
-function feat(b){if(!HEROES.aria)return HIDS.slice(0,1);const h=hourN(),L=['kuro','akane'],M=['aria','ryuu'];if(b==='glob')return[['yuki','sora','gin'][h%3],L[h%2],M[h%2],'nyx'];if(b==='pick')return[S.bsel||'aria'];return['aria','ryuu','nyx']}
+function feat(b){if(!HEROES.aria)return HIDS.slice(0,1);const h=hourN(),L=['kuro','akane'],M=['aria','ryuu'];if(b==='glob')return[['yuki','sora','gin'][h%3],L[h%2],M[h%2],'nyx'];if(b==='pick')return[S.bsel||'aria'];if(b==='ltd')return['akane','aria','ryuu'];return['aria','ryuu','nyx']}
 function heroRates(){const lm=S.luck.n>0?1+S.luck.m:1,w={Z:.02*lm*(bnr==='zero'?2:1),S:.15*lm,M:1*lm,L:6,E:25};w.R=+(100-w.Z-w.S-w.M-w.L-w.E).toFixed(3);return w}
 const sumCost=n=>n===50?4500:n===10?900:100;
 function summon(n,auto){const cost=sumCost(n);if(S.gems<cost){autoRoll=false;return false}S.gems-=cost;S.st.sums+=n;sumRes=[];const F=feat(bnr);
@@ -3788,10 +4009,103 @@ function summon(n,auto){const cost=sumCost(n);if(S.gems<cost){autoRoll=false;ret
   if(S.heroes[id]&&shy&&!S.heroes[id].shiny){S.heroes[id].shiny=1;sumRes.push({id,shy:1});continue}
   if(!S.heroes[id]){S.heroes[id]={lv:1,evo:0,shiny:shy};sumRes.push({id,nw:1,shy});if(S.team.length<4){S.team.push(id);teamChanged=true}}
   else if((S.heroes[id].sh=(S.heroes[id].sh||0)+1)&&S.asell[r]){S.gold+=SELLG[r];sumRes.push({id,g:SELLG[r]})}else{const c=DUPC[r];S.mats.cry+=c;sumRes.push({id,c})}}
- hud();save();const hi=sumRes.some(x=>ORD[HEROES[x.id].r]>=3||x.shy);if(auto&&hi)autoRoll=false;rp();if(!(auto&&!hi)&&!S.set.skipAnim)playGacha(sumRes.slice(),n);return true}
+ (S.sumH=S.sumH||[]).unshift({t:Date.now(),b:bnr,n,r:sumRes.map(x=>[x.id,HEROES[x.id].r,x.nw?1:0,x.shy?1:0])});S.sumH.length=Math.min(S.sumH.length,40);hud();save();const hi=sumRes.some(x=>ORD[HEROES[x.id].r]>=3||x.shy);if(auto&&hi)autoRoll=false;rp();if(!(auto&&!hi)&&!S.set.skipAnim)playGacha(sumRes.slice(),n);return true}
 function autoStep(){if(!autoRoll||cur!=='summon'||G)return;if(!summon(10,true)){autoRoll=false;rp();toast('เพชรไม่พอ หยุด Auto Roll','#ff5a6a');return}if(autoRoll)setTimeout(autoStep,850)}
 function pityBar(lb,col,v,mx){return`<div class="bp"><div><span style="color:${col}">${lb}</span><b>${v} / ${mx}</b></div><i><u style="width:${Math.min(100,v/mx*100)}%;background:${col}"></u></i></div>`}
-function pSummon(){const B=BAN[bnr],F=feat(bnr),mm=60-new Date().getMinutes(),ss=59-new Date().getSeconds();
+/* ---------- UI Kit (KU): shared modern components (Screen 002 pack V03, art/ui/s2). Screens must compose these, never re-skin. ---------- */
+const KU={u:n=>`art/ui/s2/${n}.png`,
+ img:(n,c='',a='')=>`<img class="${c}" src="art/ui/s2/${n}.png" alt="" draggable="false" ${a}>`,
+ /* modal shell: 9-slice panel + outer frame + title plate; tools = html of header buttons */
+ modal(inner,{title='',cur='',tools='',cls='',style=''}={}){return`<div class="k-ui k-modal ${cls}" style="${style}"><div class="k-bg"></div>${title?`<div class="k-title k-plate"><b>${title}</b></div>`:''}${cur?`<div class="k-curs">${cur}</div>`:''}${tools?`<div class="k-tools">${tools}</div>`:''}<div class="k-body">${inner}</div><div class="k-frame"></div></div>`},
+ cur(ico,val,id=''){return`<div class="k-cur k-curb"><span class="kki">${ico}</span><b ${id?`data-cur="${id}"`:''}>${fmt(val)}</b></div>`},
+ sq(icon,attr='',cls='',tip=''){return`<button class="k-sq ${cls}" ${attr} ${tip?`data-ktip="${tip}"`:''}><span class="k-sqb"></span>${KU.img(icon)}</button>`},
+ tab({c,t,s,on,dis,badge,bc,dot,attr}){return`<button class="k-tab kt-${dis?'dis':c}${on?' on':''}" ${dis?'disabled':''} ${attr||''}><span class="kl-base"></span><span class="kl-in"><b>${t}</b><small>${s||''}</small></span><i class="kl-hov"></i><i class="kl-sel"></i>${KU.img('07b_14_fx_active_selection_indicator','kl-ind')}${badge?`<span class="k-badge kg-${bc||'pu'}">${badge}</span>`:''}${dot?KU.img('07b_13_fx_notification_dot','kdot'):''}</button>`},
+ btn({c='navy',t,s='',pc='',dis,attr='',dc='',cls=''}){const k=dis?'gray':c;return`<button class="k-btn kb-${k} ${cls}" ${dis?'disabled':''} ${attr}><i class="kl-glow"></i><span class="kl-base"></span><span class="kl-clip"><i class="kl-shine"></i></span><i class="kl-hov"></i><span class="kl-in">${dc?`<em class="kdc">${dc}</em>`:''}<b>${t}</b>${s?`<small>${s}</small>`:''}${pc?`<span class="kpc">${pc}</span>`:''}</span></button>`},
+ cb(on,dis){return`<span class="k-cb${on?' on':''}">${KU.img(dis?'07c_13_checkbox_disabled':'07c_11_checkbox_unchecked','a')}${KU.img('07c_12_checkbox_checked_cyan','b')}</span>`},
+ tg(on){return`<span class="k-tg${on?' on':''}">${KU.img('07c_14_toggle_off','a')}${KU.img('07c_15_toggle_on_mint','b')}</span>`},
+ opt(ico,label,ctl,attr,tip){return`<button class="k-opt" ${attr} ${tip?`data-ktip="${tip}"`:''}>${ico?KU.img(ico,'koi'):''}<span class="kt">${label}</span>${ctl}</button>`},
+ dd(label,open,attr,items){return`<div style="position:relative;display:flex;flex:1;min-width:0"><button class="k-dd${open?' open':''}" ${attr}><span class="kl-base"></span><span class="ktt">${label}</span>${KU.img('07c_17_dropdown_arrow','kar')}</button>${open?`<div class="k-ddl">${items}</div>`:''}</div>`},
+ /* pity/progress bar. p 0..1; kind = legend|mystic|secret|zero */
+ bar(p,kind,{id='',tip=''}={}){p=Math.max(0,Math.min(1,p));const f={legend:'07d_02_pity_fill_legend_gold',mystic:'07d_03_pity_fill_mystic_crimson',secret:'07d_04_pity_fill_secret_purple',zero:'07d_05_pity_fill_zero_iridescent'}[kind];
+  return`<div class="k-bar${p>=1?' full':''}" ${id?`data-bar="${id}"`:''} ${tip?`data-ktip="${tip}"`:''} style="--p:${(p*100).toFixed(2)}%;--pn:${p.toFixed(4)};--fi:url(${KU.u(f)})"><div class="kl-fillw"><i class="kl-fill"></i><span class="kl-shw"><i class="kl-shine"></i></span></div><span class="kl-frame"></span><i class="kl-done"></i>${KU.img('07d_18_milestone_diamond_marker','kl-mk')}${KU.img('07d_19_fx_golden_completion_sparkle','kl-sp')}</div>`},
+ badge(c,t){return`<span class="k-badge kg-${c}" style="display:inline-flex;height:18px;padding:0 7px;align-items:center;font:800 10px/1 'Kanit';color:#fff">${t}</span>`},
+ /* boost / list card (inactive | active mint) */
+ card({ico,t,s,pr='',on,dis,attr='',nb=''}){return`<button class="k-card${on?' on':''}" ${dis?'disabled':''} ${attr}>${on?'<i class="kl-act"></i>':''}<span class="kl-in"><span class="kic">${ico}</span><span class="ktx"><b>${t}</b><small>${s||''}</small></span>${pr?`<span class="kpr">${pr}</span>`:''}</span>${nb?`<em class="knb">${nb}</em>`:''}</button>`},
+ /* character mini card */
+ fc(id,{sil,lab=''}={}){const h=HEROES[id];return`<div class="k-fc" style="--rc:${RCOL[h.r]}"><img src="${(sil?sprZ(id,0):heroSpr(id,0)).url}" alt=""><b>${sil?'???':h.n}</b><small>${RAR[h.r]}</small></div>`},
+ chip(inner,cls='',style=''){return`<div class="k-chip ${cls}" style="${style}">${inner}</div>`},
+ note(msg,warn){const m=document.querySelector('.k-modal');if(!m)return;const d=document.createElement('div');d.className='k-note k-tip'+(warn?' warn':'');d.style.display='block';d.innerHTML=`<span>${msg}</span>`;m.appendChild(d);setTimeout(()=>d.remove(),2300)}};
+/* tooltip (one floating node, text from data-ktip) + countdown ticker (data-cd = h|d|w) */
+(function(){const t=document.createElement('div');t.className='k-ui k-tip';document.body.appendChild(t);const g=()=>document.querySelector('#game');
+ const show=(e)=>{const el=e.target.closest&&e.target.closest('[data-ktip]');if(!el){t.style.display='none';return}t.innerHTML='<span>'+el.dataset.ktip+'</span>';t.style.display='block';const r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(4,Math.min(innerWidth-w-4,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(4,r.top-h-6)+'px'};
+ document.addEventListener('pointerover',show);document.addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('[data-ktip]'))t.style.display='none'});
+ const secTo={h:()=>3600-(Date.now()/1000%3600),d:()=>secToMid(),w:()=>{const d=new Date(),m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()+((8-m.getDay())%7||7));return (m-d)/1000}};
+ const fmtT=s=>{s=Math.max(0,Math.floor(s));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return d?`${d}d ${p(h)}:${p(m)}`:`${p(h)}:${p(m)}:${p(x)}`};
+ window.kTick=()=>document.querySelectorAll('[data-cd]').forEach(e=>{e.textContent=fmtT(secTo[e.dataset.cd]())});window.kSecTo=secTo;window.kFmtT=fmtT;setInterval(window.kTick,1000)})();
+
+/* ---------- Summon (Screen 002) — composed only from K components; game logic untouched ---------- */
+const KSUM=!/oldsum/.test(location.search+location.hash);let asOpen=false,hisOpen=false,kvis={glob:1};
+const RARK=RAR;
+function kPity(){const P=S.pity,r=[['MYSTIC','M','mystic',P.hm,150],['SECRET','S','secret',P.hs,600]];
+ return`<div class="k-pity">${r.map(([n,k,kind,v,mx])=>`<div class="k-pr" style="--rc:${RCOL[k]}"><div class="kl"><b>${n} PITY</b><span>${v}<em> / ${mx}</em></span></div>${KU.bar(v/mx,kind,{id:kind,tip:`การันตี ${n} ทุก ${mx} ครั้ง · อีก ${mx-v} ครั้ง`})}</div>`).join('')}</div>`}
+function kBanner(){const B=BAN[bnr],F=feat(bnr),sec=F.find(k=>HEROES[k].r==='S')||F.find(k=>ORD[HEROES[k].r]>=ORD.M)||F[0],hs=hideZ(sec),
+ fc=F.filter(k=>ORD[HEROES[k].r]<4||bnr==='zero').slice(0,5),spk=[[8,26,'07b_16_fx_cyan_sparkle',22,0],[30,70,'07d_19_fx_golden_completion_sparkle',26,.8],[52,18,'07b_16_fx_cyan_sparkle',18,1.5],[66,62,'07d_20_fx_cosmic_completion_particles',34,.4],[84,30,'07b_16_fx_cyan_sparkle',20,1.1],[90,74,'07d_19_fx_golden_completion_sparkle',22,2],[18,52,'07d_20_fx_cosmic_completion_particles',30,1.9]];
+ const art=hs?sprZ(sec,0).url:summonArt(sec),cd=B.cd;
+ const pick=bnr==='pick'?`<div class="k-pick">${['kuro','akane','aria','ryuu','nyx'].filter(k=>HEROES[k]).map(k=>`<button data-bsel="${k}" class="${S.bsel===k?'on':''}" style="--rc:${RCOL[HEROES[k].r]}" data-ktip="${hideZ(k)?'???':HEROES[k].n}"><img src="${sprZ(k,0).url}" alt=""></button>`).join('')}</div>`:'';
+ return`<div class="k-banner" style="--bc:${B.c};--bc2:${B.c2}" data-banner="${bnr}">
+ <div data-layer="bg" class="bn-bg"></div><div data-layer="rays" class="bn-rays"></div><div data-layer="circle" class="bn-circle"></div>
+ <div data-layer="art" class="bn-art${hs?' sil':''}"><img class="${hs?'':'k-px'}" src="${art}" alt=""></div>
+ <div data-layer="vfx" class="bn-vfx">${spk.map(([x,y,f,w,d])=>`<img src="${KU.u(f)}" alt="" style="left:${x}%;top:${y}%;width:${w}px;animation-delay:${d}s">`).join('')}</div>
+ <div data-layer="text" class="bn-text"><h3 style="color:${B.tc||'#fff'}">${B.n}</h3><p>${B.ts}</p><p style="color:#9fdcff">${B.sub}</p><div class="bn-rar">${[...new Set(F.map(k=>HEROES[k].r))].sort((a,b)=>ORD[b]-ORD[a]).map(r=>`<span class="k-tag" style="--rc:${RCOL[r]}">${RARK[r]}</span>`).join('')}${bnr==='zero'?`<span class="k-tag" style="--rc:${RCOL.Z}">ZERO x2</span>`:''}</div>${pick}</div>
+ <div data-layer="feat" class="bn-feat">${fc.map(k=>KU.fc(k,{sil:hideZ(k)})).join('')}</div>
+ <div data-layer="timer" class="bn-timer k-chip">${KU.img('07d_10_icon_countdown_timer')}<span>${B.cdl}</span><b ${cd?`data-cd="${cd}"`:''}>${cd?'--:--':'ไม่จำกัด'}</b></div>
+ ${S.luck.n>0?`<div data-layer="luck" class="bn-ready" style="color:#7dffc2">LUCK +${Math.round(S.luck.m*100)}% · ${S.luck.n}</div>`:''}
+ <div class="k-bnf"></div></div>`}
+function kBoosts(){const gx=S.gx.d===dayNum()?S.gx.n:{},ga=gx.a||0,gb=gx.b||0,lk=S.luck.n>0,g=n=>`${ic('gem',13)}${n}`,go=n=>`${ic('gold',13)}${fmt(n)}`;
+ const cards=[
+  KU.card({ico:ic('gem',28),t:'50 Gems',s:'แลกวันละ 2 ครั้ง',pr:go(gxCost(1)),dis:S.gold<gxCost(1)||ga>=2,attr:'data-gx="a"',nb:`${2-ga}/2`}),
+  KU.card({ico:ic('gem',28),t:'200 Gems',s:'แลกวันละ 1 ครั้ง · +60%',pr:go(gxCost(5)),dis:S.gold<gxCost(5)||gb>=1,attr:'data-gx="b"',nb:`${1-gb}/1`}),
+  KU.card({ico:KU.img('07d_08_icon_lucky_boost_clover'),t:'Super Lucky',s:'+50% Luck · 10 สุ่ม',pr:g(250),dis:S.gems<250||lk,attr:'data-luck="1"',on:lk&&S.luck.m===.5}),
+  KU.card({ico:KU.img('07d_09_icon_shiny_boost_sparkle'),t:'Ultra Lucky',s:'+100% Luck · 10 สุ่ม',pr:g(600),dis:S.gems<600||lk,attr:'data-luck="2"',on:lk&&S.luck.m===1}),
+  KU.card({ico:ic('gold',28),t:'Gold Shop',s:'อาหาร XP · วัตถุดิบ',pr:'›',attr:'data-goto="shop"'})].join('');
+ return`<div class="k-side"><div class="khd">${KU.img('07d_15_icon_rate_up_arrows','',"style='width:15px;height:19px;object-fit:contain'")} Gems &amp; Boosts</div><div class="k-hr"></div><div class="k-boosts">${cards}</div>${kRecent()}</div>`}
+function kRecent(){const h=(S.sumH||[])[0];return`<div class="k-recent"><div class="khd" style="font-size:12px;margin-bottom:5px">${KU.img('07a_13_icon_history','',"style='width:18px;height:14px;object-fit:contain'")} ล่าสุด${h?` · ×${h.n}`:''}</div>${h?`<div class="rs">${h.r.slice(0,6).map(([id,r,nw])=>HEROES[id]?`<i style="--rc:${RCOL[r]}" data-ktip="${HEROES[id].n} · ${RARK[r]}"><img src="${heroSpr(id,0).url}" alt="">${nw?'<em>NEW</em>':''}</i>`:'').join('')}${h.r.length>6?`<b class="mo">+${h.r.length-6}</b>`:''}</div>`:'<div class="k-empty" style="padding:4px;font-size:12px">ยังไม่มีการสุ่ม</div>'}</div>`}
+function kActions(){const as=S.asell,asn=['R','E','L'].filter(k=>as[k]).map(k=>['Rare','Epic','Legend'][ORD[k]]),dd=KU.dd(asn.length?asn.join(', '):'ปิด',asOpen,'data-asd="1"',['R','E','L'].map(k=>`<button data-asell="${k}" style="color:${RCOL[k]}">${KU.cb(!!as[k])}<span class="knm">${['Rare','Epic','Legend'][ORD[k]]}</span></button>`).join(''));
+ const dsc=n=>{const v=Math.round((1-sumCost(n)/(n*sumCost(1)))*100);return v>0?`-${v}%`:''},c1=S.gems>=sumCost(1),c10=S.gems>=sumCost(10),c50=S.gems>=sumCost(50),pc=n=>`${ic('gem',14)} ${fmt(sumCost(n))}`;
+ return`<div class="k-act"><div class="k-opts">
+  ${KU.opt('07c_19_icon_auto_summon_repeat','Auto Summon ×10',KU.tg(autoRoll),'data-autor="1"','สุ่ม ×10 ต่อเนื่อง หยุดเมื่อได้ LEGEND+ หรือเพชรหมด')}
+  <div class="k-opt" style="gap:6px"><span class="kt" style="flex:none">Auto Sell</span>${dd}</div>
+  ${KU.opt('07c_20_icon_skip_animation','Skip Animation',KU.cb(!!S.set.skipAnim),'data-skipa="1"','ข้ามอนิเมชันเปิดกล่อง')}</div>
+  <div class="k-btns">${KU.btn({c:'x1',t:'SUMMON ×1',pc:pc(1),dis:!c1,attr:'data-sum="1"'})}${KU.btn({c:'x10',t:'SUMMON ×10',pc:pc(10),dis:!c10,attr:'data-sum="10"',dc:dsc(10)})}${KU.btn({c:'x50',t:'SUMMON ×50',pc:pc(50),dis:!c50,attr:'data-sum="50"',dc:dsc(50)})}</div></div>`}
+function pSummonK(){const tabs=Object.keys(BAN).map(k=>{const b=BAN[k];return KU.tab({c:b.kc,t:b.tab,s:b.tabs,on:k===bnr,badge:b.badge,bc:b.bc,dot:!kvis[k],attr:`data-ban="${k}"`})}).join('');
+ return KU.modal(`<div class="k-col"><div class="k-tabs">${tabs}</div>${kBanner()}${kPity()}${kActions()}</div>${kBoosts()}`,
+  {title:'SUMMON FIGHTERS',cur:KU.cur(ic('gem',20),S.gems,'gems')+KU.cur(ic('gold',20),S.gold,'gold'),tools:KU.sq('07a_13_icon_history','data-hist="1"','','ประวัติการสุ่ม')+KU.sq('07a_15_icon_rates_chart','data-rates="1"','','อัตราการออก')+KU.sq('07a_16_icon_close_x','data-kclose="1"','','ปิด')})+(rateOpen?kRates():'')+(hisOpen?kHist():'')}
+function kPop(title,inner){return`<div class="k-pop k-ui"><div class="k-modal">${'<div class="k-bg"></div>'}<div class="k-title k-plate" style="min-width:260px"><b style="font-size:18px">${title}</b></div><div class="k-tools">${KU.sq('07a_16_icon_close_x','data-rclose="1"','','ปิด')}</div><div class="k-body"><div class="k-col" style="gap:6px">${inner}</div></div><div class="k-frame"></div></div></div>`}
+function kRates(){const W=heroRates(),F=feat(bnr),tabs=[['ov','Overview',''],['ft','Featured',F.length],...['Z','S','M','L','E','R'].map(k=>[k,RARK[k],HIDS.filter(x=>HEROES[x].r===k).length])];
+ const one=k=>k==='Z'?`1 in ${fmt(Math.round(100/W.Z))}`:(+W[k].toFixed(2))+'%';let body;
+ if(rtab==='ov')body=`<div class="k-list">${['Z','S','M','L','E','R'].map(k=>`<div class="k-row" style="--rc:${RCOL[k]}"><b>${RARK[k]}</b><small>${HIDS.filter(x=>HEROES[x].r===k).length} units</small><span>${one(k)}</span></div>`).join('')}<div class="k-empty" style="padding:8px;font-size:12px">รวมบัพ Luck แล้ว${bnr==='zero'?' · แบนเนอร์นี้ ZERO x2':''} · ตัวเด่นมีโอกาส 50% เมื่อออกระดับเดียวกัน · การันตี MYSTIC ทุก 150 · SECRET ทุก 600</div></div>`;
+ else{const ls=rtab==='ft'?F:HIDS.filter(x=>HEROES[x].r===rtab);body=`<div class="k-list"><div class="k-ru">${ls.map(k=>KU.fc(k,{sil:hideZ(k)})).join('')}</div></div>`}
+ return kPop(BAN[bnr].n+' · Rates',`<div class="k-rtabs">${tabs.map(([k,n,c])=>`<button data-rtab="${k}" class="${rtab===k?'on':''}" style="--rc:${RCOL[k]||'#9ab'}">${n}${c!==''?`<i>${c}</i>`:''}</button>`).join('')}</div>${body}`)}
+function kHist(){const H=S.sumH||[];const fm=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`};
+ const body=H.length?`<div class="k-list">${H.map(e=>`<div class="k-hrow"><div class="h"><span>${fm(e.t)} · ${BAN[e.b]?BAN[e.b].tab:e.b}</span><b>×${e.n}</b></div><div class="rs">${e.r.map(([id,r,nw,sh])=>HEROES[id]?`<i style="--rc:${RCOL[r]}" data-ktip="${HEROES[id].n} · ${RARK[r]}"><img src="${heroSpr(id,0).url}" alt="">${nw?'<em>NEW</em>':sh?'<em>✦</em>':''}</i>`:'').join('')}</div></div>`).join('')}</div>`:`<div class="k-empty">ยังไม่มีประวัติการสุ่ม</div>`;
+ return kPop('SUMMON HISTORY',body)}
+
+/* dev: shared-component sheet for 9-slice / progress / state QC (window.kitDemo(), also #kit) */
+window.kitDemo=function(){let d=document.getElementById('kitdemo');if(d)d.remove();d=document.createElement('div');d.id='kitdemo';d.className='k-ui';d.style.cssText='position:absolute;inset:0;z-index:50;background:#0b1220;overflow:auto;padding:10px;font-size:12px';
+ const sz=(w,h,inner,cls)=>`<div class="${cls}" style="width:${w}px;height:${h}px;flex:none;position:relative">${inner||''}</div>`,L=t=>`<div style="color:#8fa6c8;font:600 11px Kanit;margin:8px 0 3px">${t}</div>`,R=(...a)=>`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start">${a.join('')}</div>`;
+ const bars=['legend','mystic','secret','zero'].map(k=>R(...[0,.25,.5,.75,1].map(p=>`<div style="width:170px"><div style="font:600 10px Kanit;color:#8fa6c8">${k} ${p*100}%</div>${KU.bar(p,k)}</div>`))).join('');
+ const bt=w=>['x1','x10','x50','navy'].map(c=>`<div style="width:${w}px">${KU.btn({c,t:c.toUpperCase(),pc:'100'})}</div>`).join('')+`<div style="width:${w}px">${KU.btn({t:'DISABLED',dis:1})}</div>`;
+ d.innerHTML=L('9-slice panels / frames at several sizes')+R(sz(120,70,'','k-info'),sz(220,110,'','k-info'),sz(420,110,'','k-info'),sz(150,190,'','k-side'),sz(260,150,'<div class="k-bg" style="position:absolute;inset:0"></div><div class="k-frame" style="position:absolute;inset:0"></div>',''),sz(420,90,'<div class="k-bg" style="position:absolute;inset:0"></div><div class="k-frame" style="position:absolute;inset:0"></div>',''),sz(150,110,'<div class="k-banner" style="position:absolute;inset:0;--bc:#2a8ae0;--bc2:#0e2a5e"><div class="bn-bg" data-layer="bg"></div><div class="k-bnf"></div></div>',''),sz(360,150,'<div class="k-banner" style="position:absolute;inset:0;--bc:#a845e8;--bc2:#2a0f5a"><div class="bn-bg" data-layer="bg"></div><div class="k-bnf"></div></div>',''))
+ +L('buttons @ 3 widths (base / glow / shine / hover / pressed / disabled)')+R(bt(96))+R(bt(150))+R(bt(260))
+ +L('tabs')+R(...['cy','or','pu','zr'].map((c,i)=>`<div style="width:${[110,150,200,150][i]}px">${KU.tab({c,t:c.toUpperCase(),s:'BANNER',on:i===1,badge:'NEW',bc:'cy',dot:i===2})}</div>`),`<div style="width:150px">${KU.tab({c:'cy',t:'LOCKED',s:'BANNER',dis:1})}</div>`)
+ +L('progress bars 0/25/50/75/100% — legend, mystic, secret, zero')+bars
+ +L('controls')+R(KU.cb(0),KU.cb(1),KU.cb(0,1),KU.tg(0),KU.tg(1),`<div style="width:170px">${KU.dd('Rare, Epic',0,'')}</div>`,`<div style="width:170px;height:120px">${KU.dd('Rare, Epic',1,'','<button><span class="knm">Rare</span></button><button><span class="knm">Epic</span></button>')}</div>`,KU.badge('pu','RATE UP'),KU.badge('or','LIMITED'),KU.badge('rd','EVENT'),KU.badge('cy','NEW'),KU.badge('gd','GUARANTEED'),KU.cur(ic('gem',20),123456,'x'),KU.sq('07a_16_icon_close_x'),KU.sq('07a_13_icon_history'))
+ +L('cards / chips / tooltip / notification')+R(`<div style="width:210px">${KU.card({ico:KU.img('07d_08_icon_lucky_boost_clover'),t:'Super Lucky',s:'+50% Luck',pr:'250'})}</div>`,`<div style="width:210px">${KU.card({ico:KU.img('07d_08_icon_lucky_boost_clover'),t:'Active boost',s:'mint glow',pr:'ON',on:1})}</div>`,`<div style="width:210px">${KU.card({ico:'',t:'Disabled',s:'x',dis:1})}</div>`,KU.chip('<span style="padding:3px 8px;display:block">small info chip</span>'),`<div class="k-tip" style="display:block;position:static">tooltip text</div>`,`<div class="k-note k-tip" style="display:block;position:static;transform:none;animation:none">notification</div>`);
+ document.getElementById('game').appendChild(d)};
+if(/#kit/.test(location.hash))setTimeout(()=>window.kitDemo(),600);
+
+const pSummon=()=>KSUM?pSummonK():pSummonLegacy();
+function pSummonLegacy(){const B=BAN[bnr],F=feat(bnr),mm=60-new Date().getMinutes(),ss=59-new Date().getSeconds();
  const tabs=Object.keys(BAN).map(k=>{const b=BAN[k],fk=feat(k).filter(x=>!hideZ(x))[0]||HIDS[0];return`<button class="btab${k===bnr?' on':''}" data-ban="${k}" style="--bc:${b.c};--bc2:${b.c2}"><img src="${heroSpr(fk,1).url}" alt="">${b.tag?`<em>${b.tag}</em>`:''}<b>${b.tab}</b><small>${b.ts}</small></button>`}).join('');
  const sec=F.find(k=>HEROES[k].r==='S')||(HEROES.nyx?'nyx':F[0]),fc=F.filter(k=>ORD[HEROES[k].r]<4).map((k,i)=>{const h=HEROES[k];return`<div class="bf" style="--d:${(-i*.4).toFixed(1)}s;--ec:${EL[h.el].c}"><div class="bfs"><img src="${heroSpr(k,0).url}" alt=""></div><b>${h.n}</b><small class="t${h.r}">${RAR[h.r]}</small></div>`}).join('');
  let top='';if(bnr==='glob')top=`<div class="btmr"><span>Banner Change</span><b>${mm-1}m ${ss}s</b><i><u style="width:${(60-mm)/60*100}%"></u></i></div>`;
@@ -3810,7 +4124,7 @@ function pSummon(){const B=BAN[bnr],F=feat(bnr),mm=60-new Date().getMinutes(),ss
  <div class="bnr${bnr==='zero'?' bz':''}" style="--bc:${B.c};--bc2:${B.c2}"><div class="brays"></div><div class="bflr"></div><div class="bsh${S.heroes[sec]?' own':''}"><div class="aur"></div><img src="${sprZ(sec,0).url}" alt=""><div class="bq"><b>${S.heroes[sec]?HEROES[sec].n:'???'}</b><small class="tS">SECRET</small></div></div><div class="bsh2"></div><div class="bspk"><i style="left:8%;top:40%;animation-delay:0s"></i><i style="left:22%;top:70%;animation-delay:0.7s"></i><i style="left:35%;top:30%;animation-delay:1.4s"></i><i style="left:48%;top:62%;animation-delay:0.3s"></i><i style="left:56%;top:22%;animation-delay:1.1s"></i><i style="left:64%;top:78%;animation-delay:1.8s"></i><i style="left:72%;top:35%;animation-delay:0.5s"></i><i style="left:83%;top:58%;animation-delay:1.5s"></i><i style="left:91%;top:24%;animation-delay:0.9s"></i><i style="left:15%;top:18%;animation-delay:2.1s"></i><i style="left:42%;top:85%;animation-delay:1.2s"></i><i style="left:77%;top:12%;animation-delay:0.2s"></i></div><div class="bshn"></div><div class="bcrn"></div>
   <div class="bttl"><span class="bgm">${ic('gem',34)}</span><b>${B.n}</b><i>${B.sub}</i></div>${top}${lk}
   <div class="bfeat">${fc}</div>
-  <div class="bpity">${pityBar('MYTHIC',RCOL.M,S.pity.hm,150)}${pityBar('SECRET',RCOL.S,S.pity.hs,600)}<div class="bgms">${ic('gem',18)} ${fmt(S.gems)}</div></div>
+  <div class="bpity">${pityBar('MYSTIC',RCOL.M,S.pity.hm,150)}${pityBar('SECRET',RCOL.S,S.pity.hs,600)}<div class="bgms">${ic('gem',18)} ${fmt(S.gems)}</div></div>
   ${sumRes.length&&autoRoll?`<div class="blast">${sumRes.map(r=>`<img class="r${HEROES[r.id].r}" src="${heroSpr(r.id,0).url}" alt="">`).join('')}</div>`:''}</div>
  <div class="bbar"><button class="sbtn s1" data-sum="1" ${S.gems<100?'disabled':''}><i class="shn"></i><span class="sic">${ic('star',30)}</span><span class="stx"><b>สุ่ม 1 ครั้ง</b><small>${ic('gem',13)} 100</small></span></button><button class="sbtn s10" data-sum="10" ${S.gems<900?'disabled':''}><i class="shn"></i><em>-10%</em><span class="sic st">${ic('star',22)}${ic('star',30)}${ic('star',22)}</span><span class="stx"><b>สุ่ม 10 ครั้ง</b><small>${ic('gem',13)} 900</small></span></button><button class="sbtn ar${autoRoll?' on':''}" data-autor="1"><span class="rng"></span><b>${autoRoll?'STOP':'AUTO'}</b></button>
   <div class="asl"><small>Auto Sell ตัวซ้ำ → ทอง</small><div>${['R','E','L'].map(k=>`<button class="t${k}${S.asell[k]?' on':''}" data-asell="${k}" style="--rc:${RCOL[k]}">${['Rare','Epic','Legend'][ORD[k]]}</button>`).join('')}</div></div>
@@ -3819,7 +4133,7 @@ function pSummon(){const B=BAN[bnr],F=feat(bnr),mm=60-new Date().getMinutes(),ss
 function potSvg(c){return pxsvg(['...ww...','...cc...','..wccw..','.wcccc..','wcccccdw','wcwcccdw','wccccddw','.wddddw.'].map(r=>r),{w:'#ffffff',c,d:sh(c,.6)}).replace('<svg','<svg style="width:40px;height:40px"')}
 function ratesHtml(){const W=heroRates(),F=feat(bnr),tabs=[['ov','Overview',''],['ft','Featured',F.length],...['Z','S','M','L','E','R'].map(k=>[k,RAR[k],HIDS.filter(x=>HEROES[x].r===k).length])];
  const one=k=>k==='Z'?`1 in ${fmt(Math.round(100/W.Z))}`:(+W[k].toFixed(2))+'%';let body='';
- if(rtab==='ov')body=['Z','S','M','L','E','R'].map(k=>`<div class="rrw"><b class="t${k}">${RAR[k]} Unit</b><small>${HIDS.filter(x=>HEROES[x].r===k).length} units</small><span>${one(k)}</span></div>`).join('')+`<p class="note" style="text-align:center;margin:6px 0 0">รวมบัพ Luck แล้ว${bnr==='zero'?' · แบนเนอร์นี้ ZERO x2':''} · ตัวเด่นมีโอกาส 50% เมื่อออกระดับเดียวกัน · การันตี MYTHIC ทุก 150 · SECRET ทุก 600</p>`;
+ if(rtab==='ov')body=['Z','S','M','L','E','R'].map(k=>`<div class="rrw"><b class="t${k}">${RAR[k]} Unit</b><small>${HIDS.filter(x=>HEROES[x].r===k).length} units</small><span>${one(k)}</span></div>`).join('')+`<p class="note" style="text-align:center;margin:6px 0 0">รวมบัพ Luck แล้ว${bnr==='zero'?' · แบนเนอร์นี้ ZERO x2':''} · ตัวเด่นมีโอกาส 50% เมื่อออกระดับเดียวกัน · การันตี MYSTIC ทุก 150 · SECRET ทุก 600</p>`;
  else{const ls=rtab==='ft'?F:HIDS.filter(x=>HEROES[x].r===rtab);body=`<div class="rug">${ls.map(k=>{const h=HEROES[k],hz=hideZ(k);return`<div class="ru" style="--rc:${RCOL[h.r]}"><img src="${sprZ(k,0).url}" alt=""><b>${hz?'???':h.n}</b><small class="t${h.r}">${RAR[h.r]}${F.includes(k)?' · ตัวเด่น':''}</small></div>`}).join('')}</div>`}
  return`<div class="tipw"><div class="rtp"><button class="rx" data-rclose="1">X</button><h3>${BAN[bnr].n} Rates</h3><p>ตัวเด่น (Featured) มีโอกาสออกสูงกว่าตัวอื่นในระดับเดียวกัน!</p><div class="rtb"><div class="rtl">${tabs.map(([k,n,c])=>`<button class="${rtab===k?'on':''}" data-rtab="${k}">${n}${c!==''?`<i class="t${k}">${c}</i>`:''}</button>`).join('')}</div><div class="rtr scrl">${body}</div></div></div></div>`}
 
@@ -3842,7 +4156,7 @@ function pShop(){shopSync();const L=shopList(shopTab),left=SHOPN-(Date.now()%SHO
   <div class="shgrid">${cards}</div>
   <div class="shside">${gp.map(([k,g,v,t])=>`<div class="shgp">${t?`<em>${t}</em>`:''}<span>${ic('gold',34)}</span><b>+${fmt(v)} Gold</b><button data-gold="${k}" ${S.gems<g?'disabled':''}>${ic('gem',12)} ${g}</button></div>`).join('')}</div></div></div>`}
 
-/* ---------- gacha cinematic (MYTHIC+) ---------- */
+/* ---------- gacha cinematic (MYSTIC+) ---------- */
 const CQ={raiden:'"พายุสายฟ้า... ตอบรับดาบของข้าแล้ว"',sayo:'"ดวงตะวันดำ... ขึ้นมาเพื่อเจ้าแล้ว"',rei:'"ยินดีต้อนรับสู่อาณาเขตไร้ที่สิ้นสุด"',vesper:'"ยามพลบค่ำ... คือเวลาของข้า"',shion:'"ฟ้าผ่าครั้งเดียว... ไม่ต้องมีครั้งที่สอง"',aria:'"แสงนี้... จะนำทางทุกคนเอง"',ryuu:'"พายุ ตอบรับคำเรียกของข้าแล้ว"',nyx:'"ความมืด... ไม่เคยหลับใหล"',zero:'"ฉันคือจุดเริ่มต้น — และจุดจบ"'};
 function cfx(cv,mode,col){const g=cv.getContext('2d'),P=[];let bolt=0,run=true,t0=performance.now();const W2=cv.width,H2=cv.height,R=Math.random;
  const spawn=()=>{const p={x:R()*W2,y:H2+10,vx:0,vy:0,s:2+R()*4,a:1,l:0,c:col,r:R()*6};
