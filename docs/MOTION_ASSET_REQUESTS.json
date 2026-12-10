@@ -1,0 +1,5 @@
+{
+ "generated_by": "tools/build_packs.py",
+ "rule": "docs/spec/09: request only poses the engine cannot synthesise",
+ "requests": []
+}

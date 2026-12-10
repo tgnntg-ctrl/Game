@@ -1,0 +1,495 @@
+{
+ "$schema": "../../docs/CHARACTER_ASSET_SPEC.md",
+ "id": "brikk",
+ "num": 1,
+ "name": "Brikk",
+ "rarity": "R",
+ "element": "ice",
+ "element_source": "Earth / Crystal",
+ "role": "tank",
+ "position": "front",
+ "weapon": "club",
+ "dmgType": "phy",
+ "tagline": "Crystal Tank / ช่างป้อมผลึก (Crystal Bastion Engineer)",
+ "basic": {
+  "name": "Crystal Hammer Smash",
+  "desc": "Single front enemy"
+ },
+ "skill": {
+  "name": "Crystal Bastion",
+  "desc": "Enemy front row AoE + Team Crystal Barrier deployment"
+ },
+ "special": {
+  "n": "Crystal Fortress",
+  "fx": "pillar",
+  "tg": "one",
+  "m": 1.2,
+  "cd": 7
+ },
+ "passive": {
+  "n": "Bastion Temper",
+  "m": {
+   "guard": 0.08,
+   "hpP": 0.08
+  }
+ },
+ "palette": {
+  "primary": "#526478",
+  "secondary": "#B87333",
+  "leather": "#5C4033",
+  "accent_vfx": "#43BFFF",
+  "highlight_vfx": "#E0FFFF"
+ },
+ "formsFile": "forms.json",
+ "vfx": {
+  "signature": [
+   "#43BFFF"
+  ],
+  "style": "crystal"
+ },
+ "points": {
+  "hitbox": [
+   -26,
+   -88,
+   52,
+   88
+  ],
+  "hit": [
+   0,
+   -44
+  ],
+  "weapon": [
+   30,
+   -39
+  ],
+  "cast": [
+   0,
+   0
+  ],
+  "ult": [
+   0,
+   -44
+  ],
+  "body": [
+   0,
+   -44
+  ],
+  "head": [
+   4,
+   -74
+  ],
+  "handR": [
+   30,
+   -39
+  ],
+  "handL": [
+   -22,
+   -44
+  ],
+  "aura": [
+   0,
+   -44
+  ],
+  "ground": [
+   0,
+   0
+  ]
+ },
+ "summon": {
+  "art": "summon.png",
+  "bg": "#0d1a2a"
+ },
+ "shiny": {
+  "hue": 300,
+  "sat": 1.2
+ },
+ "quotes": [
+  "ป้อมผลึกตั้งแล้ว!",
+  "ค้อนนี้ตีไม่เคยพลาด",
+  "หลบหลังข้าไว้!"
+ ],
+ "combat": {
+  "identity": "Crystal Bastion Engineer: slow front-line tank. Hammer hops for single-target smashes, Crystal Fortress shields himself and fires frontal piercing crystal shards, Crystal Bastion slams the enemy front and deploys a team crystal barrier. Bastion Temper stacks raise DEF.",
+  "mechanics": [
+   "single front hit",
+   "self shield",
+   "guard buff",
+   "piercing line",
+   "front AoE",
+   "stun",
+   "team shield",
+   "stacking DEF"
+  ],
+  "energy": {
+   "basic": 16,
+   "hurt": 8,
+   "kill": 6
+  },
+  "basic": {
+   "target": "front",
+   "dur": 0.55,
+   "steps": [
+    {
+     "op": "dash"
+    },
+    {
+     "at": "impact",
+     "op": "hit",
+     "m": 1.0,
+     "st": {
+      "k": "brk",
+      "v": 0.05,
+      "max": 3,
+      "t": 5
+     }
+    },
+    {
+     "at": "impact-0.06",
+     "op": "vfx",
+     "k": "hit",
+     "on": "target",
+     "sc": 0.8
+    },
+    {
+     "at": "impact",
+     "op": "shake",
+     "v": 2
+    }
+   ]
+  },
+  "skill": {
+   "target": "front",
+   "dur": 0.7,
+   "steps": [
+    {
+     "op": "shield",
+     "tg": "self",
+     "m": 1.2
+    },
+    {
+     "op": "buff",
+     "k": "guard",
+     "v": 0.15,
+     "t": 5,
+     "tg": "self",
+     "label": "FORTRESS"
+    },
+    {
+     "op": "stack",
+     "k": "temper",
+     "v": 1,
+     "max": 5
+    },
+    {
+     "at": "impact-0.2",
+     "op": "vfx",
+     "k": "skill",
+     "on": "line",
+     "n": 3,
+     "gap": 0.07,
+     "sc": 1.0
+    },
+    {
+     "at": "impact",
+     "op": "hit",
+     "m": 1.1,
+     "pierce": 1,
+     "w": 50,
+     "st": {
+      "k": "stun",
+      "t": 0.3
+     }
+    },
+    {
+     "at": "impact",
+     "op": "shake",
+     "v": 3
+    }
+   ]
+  },
+  "ult": [
+   {
+    "target": "front",
+    "dur": 1.0,
+    "steps": [
+     {
+      "op": "sfx",
+      "k": "skill"
+     },
+     {
+      "at": "impact",
+      "op": "aoe",
+      "m": 1.5,
+      "r": 170,
+      "st": {
+       "k": "stun",
+       "t": 0.5
+      }
+     },
+     {
+      "at": "impact-0.3",
+      "op": "vfx",
+      "k": "ult",
+      "on": "foes",
+      "sc": 1.1,
+      "max": 4
+     },
+     {
+      "at": "impact",
+      "op": "fx",
+      "k": "quake",
+      "col": "#43BFFF",
+      "parts": 14
+     },
+     {
+      "at": "impact",
+      "op": "shake",
+      "v": 6
+     },
+     {
+      "at": "impact+0.18",
+      "op": "shield",
+      "tg": "team",
+      "m": 0.7
+     },
+     {
+      "at": "impact+0.18",
+      "op": "stack",
+      "k": "temper",
+      "v": 2,
+      "max": 5
+     }
+    ]
+   },
+   {
+    "target": "front",
+    "dur": 1.0,
+    "steps": [
+     {
+      "op": "sfx",
+      "k": "skill"
+     },
+     {
+      "at": "impact",
+      "op": "aoe",
+      "m": 1.8,
+      "r": 170,
+      "st": {
+       "k": "stun",
+       "t": 0.5
+      }
+     },
+     {
+      "at": "impact-0.3",
+      "op": "vfx",
+      "k": "ult",
+      "on": "foes",
+      "sc": 1.1,
+      "max": 4
+     },
+     {
+      "at": "impact",
+      "op": "fx",
+      "k": "quake",
+      "col": "#43BFFF",
+      "parts": 14
+     },
+     {
+      "at": "impact",
+      "op": "shake",
+      "v": 6
+     },
+     {
+      "at": "impact+0.18",
+      "op": "shield",
+      "tg": "team",
+      "m": 0.85
+     },
+     {
+      "at": "impact+0.18",
+      "op": "stack",
+      "k": "temper",
+      "v": 2,
+      "max": 5
+     }
+    ]
+   },
+   {
+    "target": "front",
+    "dur": 1.0,
+    "steps": [
+     {
+      "op": "sfx",
+      "k": "skill"
+     },
+     {
+      "at": "impact",
+      "op": "aoe",
+      "m": 2.2,
+      "r": 170,
+      "st": {
+       "k": "stun",
+       "t": 0.5
+      }
+     },
+     {
+      "at": "impact-0.3",
+      "op": "vfx",
+      "k": "ult",
+      "on": "foes",
+      "sc": 1.1,
+      "max": 4
+     },
+     {
+      "at": "impact",
+      "op": "fx",
+      "k": "quake",
+      "col": "#43BFFF",
+      "parts": 14
+     },
+     {
+      "at": "impact",
+      "op": "shake",
+      "v": 6
+     },
+     {
+      "at": "impact+0.18",
+      "op": "shield",
+      "tg": "team",
+      "m": 1.0
+     },
+     {
+      "at": "impact+0.18",
+      "op": "stack",
+      "k": "temper",
+      "v": 2,
+      "max": 5
+     }
+    ]
+   }
+  ],
+  "passive": {
+   "col": "#43BFFF",
+   "triggers": [
+    {
+     "on": "hurt",
+     "chance": 0.3,
+     "cd": 1.5,
+     "label": "TEMPER",
+     "target": "self",
+     "steps": [
+      {
+       "op": "stack",
+       "k": "temper",
+       "v": 1,
+       "max": 5
+      }
+     ]
+    },
+    {
+     "on": "lowhp",
+     "below": 0.4,
+     "once": true,
+     "label": "BASTION",
+     "target": "self",
+     "steps": [
+      {
+       "op": "shield",
+       "tg": "self",
+       "hp": 0.18
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "motion": {
+  "st": "hop",
+  "antic": 0.12,
+  "dash": 0.17,
+  "atk": 0.15,
+  "stop": 0.05,
+  "ret": 0.2,
+  "rec": 0.12,
+  "hop": 18,
+  "squash": 0.08,
+  "vfx": "target",
+  "proj": "weapon",
+  "face": "target",
+  "basic": {
+   "st": "hop",
+   "shake": 2,
+   "trail": "weapon",
+   "sfx": 0.27,
+   "sfxk": "hit"
+  },
+  "skill": {
+   "st": "area",
+   "antic": 0.16,
+   "lift": 3,
+   "shake": 3,
+   "squash": 0.06,
+   "vfx": "line"
+  },
+  "ult": {
+   "st": "slam",
+   "antic": 0.22,
+   "dash": 0.26,
+   "hop": 46,
+   "gap": 6,
+   "shake": 6,
+   "squash": 0.12,
+   "cam": "zoom",
+   "zoom": 1.06,
+   "trail": "after",
+   "vfx": "foes",
+   "cine": {
+    "dim": 0.5,
+    "zoom": 1.08,
+    "dur": 0.8,
+    "slow": 0.5,
+    "slowT": 0.25
+   }
+  },
+  "sig": "Rare tank: short hammer hop (basic), planted crystal-fortress stance (skill), leaping crystal slam (ult)",
+  "request": []
+ },
+ "look": {
+  "hs": "spiky",
+  "skin": "#e8c4a0",
+  "hair": "#5C4033",
+  "c1": "#526478",
+  "c2": "#B87333",
+  "eye": "#43BFFF",
+  "pants": "#5C4033"
+ },
+ "forms": [
+  {
+   "title": "Brikk",
+   "ult": {
+    "n": "Crystal Bastion",
+    "fx": "nova",
+    "tg": "all",
+    "m": 1.6
+   }
+  },
+  {
+   "title": "Brikk II",
+   "ult": {
+    "n": "Crystal Bastion II",
+    "fx": "nova",
+    "tg": "all",
+    "m": 1.9
+   }
+  },
+  {
+   "title": "Brikk III",
+   "ult": {
+    "n": "Crystal Bastion III",
+    "fx": "nova",
+    "tg": "all",
+    "m": 2.3
+   }
+  }
+ ]
+}

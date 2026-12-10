@@ -300,6 +300,11 @@ for form, F in FORMS.items():
     for k, im in enumerate(ex):
         im.thumbnail((S, S), Image.LANCZOS); pst.alpha_composite(im, (k * S + (S - im.width) // 2, S - im.height))
     save(pst, f'{form}_faces.png')
+    # single neutral face for small portrait slots (team slots, battle cards, chips)
+    fc = Image.fromarray(key(prof[y0:y1, cells(even_centers(prof.shape[1], 8), prof.shape[1])[0][0]:cells(even_centers(prof.shape[1], 8), prof.shape[1])[0][1]]))
+    bb = fc.getbbox(); fc = fc.crop(bb); fc.thumbnail((256, 256), Image.LANCZOS)
+    sq = Image.new('RGBA', (max(fc.size), max(fc.size))); sq.alpha_composite(fc, ((sq.width - fc.width) // 2, sq.height - fc.height))
+    save(sq, f'{form}_face.png'); M['face'] = f'{form}_face.png'
     M['faces'] = {'src': f'{form}_faces.png', 'size': S, 'n': 8}
     y0, y1 = ibands[i]; cs = fg_centers(icons, y0, y1); check(f'{form} skill icons', len(cs), 6)
     S = 96; ist = Image.new('RGBA', (S * 6, S))

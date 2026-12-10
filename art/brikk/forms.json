@@ -1,0 +1,114 @@
+[
+ {
+  "base": "art/brikk/",
+  "charHeight": 88,
+  "battleHeight": 29,
+  "anims": {
+   "idle": {
+    "src": "base_idle.png",
+    "fw": 119,
+    "fh": 119,
+    "ax": 62,
+    "ay": 109,
+    "frames": 4,
+    "fps": 5.556,
+    "loop": true
+   },
+   "attack": {
+    "src": "base_attack.png",
+    "fw": 121,
+    "fh": 121,
+    "ax": 62,
+    "ay": 110,
+    "frames": 3,
+    "fps": 9.091,
+    "loop": false,
+    "impact": 1
+   },
+   "skill": {
+    "src": "base_skill.png",
+    "fw": 119,
+    "fh": 119,
+    "ax": 62,
+    "ay": 109,
+    "frames": 4,
+    "fps": 8.333,
+    "loop": false,
+    "impact": 2
+   },
+   "ult": {
+    "src": "base_ult.png",
+    "fw": 119,
+    "fh": 119,
+    "ax": 62,
+    "ay": 109,
+    "frames": 4,
+    "fps": 7.692,
+    "loop": false,
+    "impact": 2
+   }
+  },
+  "vfx": {
+   "hit": {
+    "src": "base_vfx_hit.png",
+    "fw": 104,
+    "fh": 175,
+    "ax": 52,
+    "ay": 87,
+    "frames": 3,
+    "fps": 12.5,
+    "blend": "normal",
+    "anchor": "target_impact"
+   },
+   "skill": {
+    "src": "base_vfx_skill.png",
+    "fw": 58,
+    "fh": 148,
+    "ax": 29,
+    "ay": 101,
+    "frames": 6,
+    "fps": 11.111,
+    "blend": "normal",
+    "anchor": "ground_origin"
+   },
+   "ult": {
+    "src": "base_vfx_ult.png",
+    "fw": 43,
+    "fh": 148,
+    "ax": 21,
+    "ay": 97,
+    "frames": 8,
+    "fps": 10.526,
+    "blend": "normal",
+    "anchor": "ground_origin"
+   },
+   "barrier": {
+    "src": "base_vfx_barrier.png",
+    "fw": 84,
+    "fh": 143,
+    "ax": 42,
+    "ay": 72,
+    "frames": 4,
+    "fps": 6.667,
+    "blend": "add",
+    "loop": true,
+    "anchor": "CENTER"
+   }
+  },
+  "profile": "base_profile.png",
+  "face": "base_face.png",
+  "cutin": "base_cutin.png",
+  "battleAnims": [
+   "idle",
+   "attack",
+   "skill",
+   "ult"
+  ],
+  "focusY": 0.3,
+  "vfxUse": {
+   "hit": "hit",
+   "sk2": "skill",
+   "ult": "ult"
+  }
+ }
+]
