@@ -1,0 +1,56 @@
+[
+  {
+    "id": "naruto-kcm",
+    "fromUnitId": "naruto",
+    "toUnitId": "naruto-kcm",
+    "stage": 1,
+    "copies": 2,
+    "shards": 3,
+    "gems": 600
+  },
+  {
+    "id": "luffy-gear5",
+    "fromUnitId": "luffy",
+    "toUnitId": "luffy-gear5",
+    "stage": 1,
+    "copies": 2,
+    "shards": 3,
+    "gems": 680
+  },
+  {
+    "id": "goku-ui",
+    "fromUnitId": "goku",
+    "toUnitId": "goku-ui",
+    "stage": 1,
+    "copies": 2,
+    "shards": 4,
+    "gems": 760
+  },
+  {
+    "id": "ichigo-bankai",
+    "fromUnitId": "ichigo",
+    "toUnitId": "ichigo-bankai",
+    "stage": 1,
+    "copies": 2,
+    "shards": 4,
+    "gems": 840
+  },
+  {
+    "id": "sasuke-susanoo",
+    "fromUnitId": "sasuke",
+    "toUnitId": "sasuke-susanoo",
+    "stage": 1,
+    "copies": 2,
+    "shards": 5,
+    "gems": 920
+  },
+  {
+    "id": "jinwoo-monarch",
+    "fromUnitId": "jinwoo",
+    "toUnitId": "jinwoo-monarch",
+    "stage": 1,
+    "copies": 2,
+    "shards": 5,
+    "gems": 1000
+  }
+]

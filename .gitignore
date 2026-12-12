@@ -1,4 +1,4 @@
-raw/*/sprites/
-raw/*/vfx/
-raw/*/portraits/
+node_modules/
+dist/
+
 __pycache__/

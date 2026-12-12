@@ -1,0 +1,63 @@
+{
+  "standard": {
+    "cost": 100,
+    "rotationMinutes": 60,
+    "rates": {
+      "Common": 57.9,
+      "Rare": 12,
+      "Epic": 20,
+      "Legendary": 8,
+      "Mythic": 2,
+      "Secret": 0.1
+    },
+    "featured": [
+      {
+        "gojo": 0.7,
+        "sasuke": 0.5,
+        "rengoku": 0.3
+      },
+      {
+        "goku": 0.7,
+        "vegeta": 0.5,
+        "kakashi": 0.3
+      }
+    ],
+    "secrets": [
+      "aizen",
+      "dio",
+      "jinwoo"
+    ],
+    "pity": 0,
+    "shiny": 0
+  },
+  "secret": {
+    "cost": 1000,
+    "rotationMinutes": 20160,
+    "rates": {
+      "Common": 57.95,
+      "Rare": 12,
+      "Epic": 20,
+      "Legendary": 8,
+      "Mythic": 2,
+      "Secret": 0.05
+    },
+    "featured": [
+      {
+        "itachi": 0.35,
+        "sukuna": 0.35
+      },
+      {
+        "goku": 0.35,
+        "gojo": 0.35
+      }
+    ],
+    "secrets": [
+      "jinwoo",
+      "dio",
+      "aizen"
+    ],
+    "pity": 1000,
+    "shiny": 0.01,
+    "once": true
+  }
+}

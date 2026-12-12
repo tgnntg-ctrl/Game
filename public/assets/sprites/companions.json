@@ -1,0 +1,1 @@
+{"rika":{"idle":{"image":"rika-idle.png","frameWidth":192,"frameHeight":152,"anchor":[96,124],"durations":[430,430],"count":2},"attack":{"image":"rika-attack.png","frameWidth":192,"frameHeight":152,"anchor":[96,124],"durations":[65,95,70],"count":3},"skill":{"image":"rika-skill.png","frameWidth":192,"frameHeight":152,"anchor":[96,124],"durations":[110,170,550],"count":3}}}
