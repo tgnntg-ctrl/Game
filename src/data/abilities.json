@@ -1,0 +1,442 @@
+[
+  {
+    "id": "sasuke-cast",
+    "name": "คิริน",
+    "icon": "ϟ",
+    "cooldown": 31,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "void",
+    "timeline": [
+      {
+        "t": 0.2,
+        "do": "chain",
+        "value": 6
+      },
+      {
+        "t": 0.8,
+        "do": "chain",
+        "value": 6
+      },
+      {
+        "t": 1.4,
+        "do": "chain",
+        "value": 6
+      }
+    ],
+    "fx": "lightning"
+  },
+  {
+    "id": "kakashi-cast",
+    "name": "คามุย",
+    "icon": "◉",
+    "cooldown": 38,
+    "duration": 4,
+    "minEnemies": 4,
+    "cinematic": "void",
+    "timeline": [
+      {
+        "t": 0.4,
+        "do": "pull",
+        "value": 120
+      },
+      {
+        "t": 1,
+        "do": "blast",
+        "value": 1.7
+      },
+      {
+        "t": 2,
+        "do": "blast",
+        "value": 1.7
+      },
+      {
+        "t": 3,
+        "do": "blast",
+        "value": 1.7
+      }
+    ],
+    "fx": "kamui"
+  },
+  {
+    "id": "rengoku-cast",
+    "name": "ปราณเพลิงกระบวนที่เก้า · เร็นโกคุ",
+    "icon": "➝",
+    "cooldown": 40,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "fire",
+    "timeline": [
+      {
+        "t": 0.65,
+        "do": "beam",
+        "value": 5.5
+      }
+    ],
+    "fx": "fire-tiger"
+  },
+  {
+    "id": "dabi-cast",
+    "name": "เพลิงสีฟ้าเผาผลาญ",
+    "icon": "☄",
+    "cooldown": 29,
+    "duration": 2.2,
+    "minEnemies": 3,
+    "cinematic": "fire",
+    "timeline": [
+      {
+        "t": 0.55,
+        "do": "blast",
+        "value": 2.1
+      },
+      {
+        "t": 1.1,
+        "do": "blast",
+        "value": 2.1
+      },
+      {
+        "t": 1.65,
+        "do": "blast",
+        "value": 2.1
+      }
+    ],
+    "fx": "blue-fire"
+  },
+  {
+    "id": "itachi-cast",
+    "name": "สึคุโยมิ",
+    "icon": "⌛",
+    "cooldown": 36,
+    "duration": 5.3,
+    "minEnemies": 3,
+    "cinematic": "grayscale",
+    "damageMode": "live",
+    "timeline": [
+      {
+        "t": 0,
+        "do": "rune",
+        "value": 1
+      },
+      {
+        "t": 0.3,
+        "do": "freeze",
+        "value": 5
+      },
+      {
+        "t": 0.3,
+        "do": "vulnerable",
+        "value": 0.25
+      }
+    ],
+    "fx": "red-moon"
+  },
+  {
+    "id": "gojo-cast",
+    "name": "ฮอลโลว์เพอร์เพิล",
+    "icon": "➝",
+    "cooldown": 40,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "fire",
+    "timeline": [
+      {
+        "t": 0.65,
+        "do": "beam",
+        "value": 5.5
+      }
+    ],
+    "fx": "purple"
+  },
+  {
+    "id": "sukuna-cast",
+    "name": "อาณาเขต · ศาลเจ้าปีศาจ",
+    "icon": "⚔",
+    "cooldown": 30,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "void",
+    "timeline": [
+      {
+        "t": 0.25,
+        "do": "chain",
+        "value": 5
+      },
+      {
+        "t": 0.65,
+        "do": "chain",
+        "value": 5
+      },
+      {
+        "t": 1.05,
+        "do": "chain",
+        "value": 5
+      },
+      {
+        "t": 1.45,
+        "do": "chain",
+        "value": 5
+      }
+    ],
+    "fx": "cleave"
+  },
+  {
+    "id": "goku-cast",
+    "name": "คาเมฮาเมฮาเต็มพลัง",
+    "icon": "➝",
+    "cooldown": 40,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "fire",
+    "timeline": [
+      {
+        "t": 0.65,
+        "do": "beam",
+        "value": 5.5
+      }
+    ],
+    "fx": "kamehameha"
+  },
+  {
+    "id": "vegeta-cast",
+    "name": "ไฟนอลแฟลช",
+    "icon": "➝",
+    "cooldown": 40,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "fire",
+    "timeline": [
+      {
+        "t": 0.65,
+        "do": "beam",
+        "value": 5.5
+      }
+    ],
+    "fx": "final-flash"
+  },
+  {
+    "id": "dio-cast",
+    "name": "เดอะเวิลด์",
+    "icon": "⌛",
+    "cooldown": 36,
+    "duration": 5.3,
+    "minEnemies": 3,
+    "cinematic": "grayscale",
+    "damageMode": "live",
+    "timeline": [
+      {
+        "t": 0,
+        "do": "rune",
+        "value": 1
+      },
+      {
+        "t": 0.3,
+        "do": "freeze",
+        "value": 5
+      },
+      {
+        "t": 0.3,
+        "do": "vulnerable",
+        "value": 0.25
+      }
+    ],
+    "fx": "time-gold"
+  },
+  {
+    "id": "aizen-cast",
+    "name": "คุโรฮิตสึงิ · โลงดำ",
+    "icon": "◉",
+    "cooldown": 38,
+    "duration": 4,
+    "minEnemies": 4,
+    "cinematic": "void",
+    "timeline": [
+      {
+        "t": 0.4,
+        "do": "pull",
+        "value": 120
+      },
+      {
+        "t": 1,
+        "do": "blast",
+        "value": 1.7
+      },
+      {
+        "t": 2,
+        "do": "blast",
+        "value": 1.7
+      },
+      {
+        "t": 3,
+        "do": "blast",
+        "value": 1.7
+      }
+    ],
+    "fx": "black-coffin"
+  },
+  {
+    "id": "jinwoo-cast",
+    "name": "จงลุกขึ้น",
+    "icon": "◈",
+    "cooldown": 32,
+    "duration": 5,
+    "minEnemies": 3,
+    "cinematic": "void",
+    "timeline": [
+      {
+        "t": 0.2,
+        "do": "summon",
+        "value": 3
+      }
+    ],
+    "fx": "shadow"
+  },
+  {
+    "id": "naruto-kcm-cast",
+    "name": "ร่างแยกจักระเก้าหาง",
+    "icon": "◈",
+    "cooldown": 32,
+    "duration": 5,
+    "minEnemies": 3,
+    "cinematic": "void",
+    "timeline": [
+      {
+        "t": 0.2,
+        "do": "summon",
+        "value": 3
+      }
+    ],
+    "fx": "kurama"
+  },
+  {
+    "id": "luffy-gear5-cast",
+    "name": "บาจรังก์กัน",
+    "icon": "☄",
+    "cooldown": 29,
+    "duration": 2.2,
+    "minEnemies": 3,
+    "cinematic": "fire",
+    "timeline": [
+      {
+        "t": 0.55,
+        "do": "blast",
+        "value": 2.1
+      },
+      {
+        "t": 1.1,
+        "do": "blast",
+        "value": 2.1
+      },
+      {
+        "t": 1.65,
+        "do": "blast",
+        "value": 2.1
+      }
+    ],
+    "fx": "rubber"
+  },
+  {
+    "id": "goku-ui-cast",
+    "name": "คาเมฮาเมฮาอัลตร้าอินสติงก์",
+    "icon": "➝",
+    "cooldown": 40,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "fire",
+    "timeline": [
+      {
+        "t": 0.65,
+        "do": "beam",
+        "value": 5.5
+      }
+    ],
+    "fx": "kamehameha"
+  },
+  {
+    "id": "ichigo-bankai-cast",
+    "name": "เท็นสะ ซังเง็ตสึ",
+    "icon": "⚔",
+    "cooldown": 30,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "void",
+    "timeline": [
+      {
+        "t": 0.25,
+        "do": "chain",
+        "value": 5
+      },
+      {
+        "t": 0.65,
+        "do": "chain",
+        "value": 5
+      },
+      {
+        "t": 1.05,
+        "do": "chain",
+        "value": 5
+      },
+      {
+        "t": 1.45,
+        "do": "chain",
+        "value": 5
+      }
+    ],
+    "fx": "moon-slash"
+  },
+  {
+    "id": "sasuke-susanoo-cast",
+    "name": "ศรอินดรา",
+    "icon": "➝",
+    "cooldown": 40,
+    "duration": 2,
+    "minEnemies": 3,
+    "cinematic": "fire",
+    "timeline": [
+      {
+        "t": 0.65,
+        "do": "beam",
+        "value": 5.5
+      }
+    ],
+    "fx": "susanoo"
+  },
+  {
+    "id": "jinwoo-monarch-cast",
+    "name": "ราชันเงาจุติ",
+    "icon": "◈",
+    "cooldown": 32,
+    "duration": 5,
+    "minEnemies": 3,
+    "cinematic": "void",
+    "timeline": [
+      {
+        "t": 0.2,
+        "do": "summon",
+        "value": 3
+      }
+    ],
+    "fx": "shadow"
+  },
+  {
+    "id": "yuta-cast",
+    "name": "ริกะ · ลำแสงคำสาป",
+    "icon": "◇",
+    "cooldown": 37,
+    "duration": 2.5,
+    "minEnemies": 3,
+    "cinematic": "void",
+    "fx": "rika-love",
+    "timeline": [
+      {
+        "t": 0.2,
+        "do": "rune",
+        "value": 1
+      },
+      {
+        "t": 0.85,
+        "do": "beam",
+        "value": 4.8
+      }
+    ]
+  }
+]

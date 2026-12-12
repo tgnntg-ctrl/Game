@@ -1,0 +1,295 @@
+{
+  "story": [
+    {
+      "id": "moon",
+      "name": "ศาลเจ้าจันทร์เสี้ยว",
+      "en": "CRESCENT SHRINE",
+      "element": "ไฟ",
+      "palette": "moon"
+    },
+    {
+      "id": "moss",
+      "name": "ป่าหินหยก",
+      "en": "JADE HOLLOW",
+      "element": "พืช",
+      "palette": "moss"
+    },
+    {
+      "id": "mist",
+      "name": "หุบเขาสายหมอก",
+      "en": "MIST VALLEY",
+      "element": "น้ำ",
+      "palette": "mist"
+    },
+    {
+      "id": "ash",
+      "name": "แนวป้อมเถ้าถ่าน",
+      "en": "ASHEN RIDGE",
+      "element": "ไฟ",
+      "palette": "ash"
+    },
+    {
+      "id": "dawn",
+      "name": "หอคอยอรุณ",
+      "en": "DAWN TOWER",
+      "element": "แสง",
+      "palette": "dawn"
+    },
+    {
+      "id": "eclipse",
+      "name": "ประตูจันทรคราส",
+      "en": "ECLIPSE GATE",
+      "element": "มืด",
+      "palette": "eclipse"
+    }
+  ],
+  "raid": [
+    {
+      "id": "night",
+      "name": "คืนรัตติกาล",
+      "en": "NIGHT OF SHADOWS",
+      "element": "มืด",
+      "palette": "eclipse"
+    },
+    {
+      "id": "storm",
+      "name": "สะพานพายุ",
+      "en": "STORM BRIDGE",
+      "element": "น้ำ",
+      "palette": "mist"
+    },
+    {
+      "id": "ember",
+      "name": "มหาเพลิงทมิฬ",
+      "en": "BLACK EMBER",
+      "element": "ไฟ",
+      "palette": "ash"
+    },
+    {
+      "id": "lotus",
+      "name": "บึงบัวรัตติกาล",
+      "en": "LOTUS MARSH",
+      "element": "พืช",
+      "palette": "moss"
+    },
+    {
+      "id": "gold",
+      "name": "ยอดปราสาททอง",
+      "en": "GOLD CITADEL",
+      "element": "แสง",
+      "palette": "dawn"
+    }
+  ],
+  "dungeon": [
+    {
+      "id": "depths",
+      "name": "ปราการใต้พิภพ",
+      "en": "THE VAULT",
+      "element": "มืด",
+      "palette": "eclipse"
+    }
+  ],
+  "config": {
+    "acts": {
+      "story": 3,
+      "raid": 5,
+      "dungeon": 3
+    },
+    "dungeonLevel": 15,
+    "waves": 10,
+    "lobbyCountdown": 5,
+    "loot": {
+      "gems": 220,
+      "exp": 70,
+      "rerolls": 3,
+      "shards": 2
+    },
+    "first": {
+      "gems": 130,
+      "exp": 30,
+      "rerolls": 2,
+      "shards": 1
+    },
+    "starLife": [
+      1,
+      8,
+      16
+    ],
+    "code": "MOONRISE",
+    "codeGems": 400,
+    "eventTheme": "moon",
+    "raidDeck": true,
+    "routes": {
+      "moss": [
+        [
+          -15,
+          305
+        ],
+        [
+          201,
+          305
+        ],
+        [
+          201,
+          107
+        ],
+        [
+          491,
+          107
+        ],
+        [
+          491,
+          293
+        ],
+        [
+          752,
+          293
+        ],
+        [
+          752,
+          131
+        ],
+        [
+          975,
+          131
+        ]
+      ],
+      "mist": [
+        [
+          -15,
+          142
+        ],
+        [
+          180,
+          142
+        ],
+        [
+          180,
+          293
+        ],
+        [
+          390,
+          293
+        ],
+        [
+          390,
+          92
+        ],
+        [
+          640,
+          92
+        ],
+        [
+          640,
+          270
+        ],
+        [
+          975,
+          270
+        ]
+      ],
+      "ash": [
+        [
+          -15,
+          266
+        ],
+        [
+          278,
+          266
+        ],
+        [
+          278,
+          95
+        ],
+        [
+          511,
+          95
+        ],
+        [
+          511,
+          295
+        ],
+        [
+          762,
+          295
+        ],
+        [
+          762,
+          120
+        ],
+        [
+          975,
+          120
+        ]
+      ],
+      "dawn": [
+        [
+          -15,
+          110
+        ],
+        [
+          185,
+          110
+        ],
+        [
+          185,
+          300
+        ],
+        [
+          435,
+          300
+        ],
+        [
+          435,
+          140
+        ],
+        [
+          705,
+          140
+        ],
+        [
+          705,
+          307
+        ],
+        [
+          975,
+          307
+        ]
+      ],
+      "eclipse": [
+        [
+          -15,
+          305
+        ],
+        [
+          280,
+          305
+        ],
+        [
+          280,
+          88
+        ],
+        [
+          584,
+          88
+        ],
+        [
+          584,
+          300
+        ],
+        [
+          811,
+          300
+        ],
+        [
+          811,
+          115
+        ],
+        [
+          975,
+          115
+        ]
+      ]
+    }
+  }
+}

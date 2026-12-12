@@ -1,0 +1,29 @@
+{
+  "name": "kitsune-guard",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "odds-report": "node tools/odds-report.ts",
+    "validate-data": "node tools/validate-data.ts",
+    "generate-atlas": "npm run art",
+    "art": "python tools/art/pipeline.py",
+    "check-sprites": "python tools/art/check.py",
+    "offline": "npm run build && python tools/art/offline.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true
+}

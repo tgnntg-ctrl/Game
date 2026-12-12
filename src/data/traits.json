@@ -1,0 +1,195 @@
+{
+  "secondChance": 0.05,
+  "shop": {
+    "100": 300,
+    "300": 875,
+    "500": 1400,
+    "1000": 2650
+  },
+  "traits": [
+    {
+      "id": "damage1",
+      "name": "พลัง I",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "damage": 0.05
+      }
+    },
+    {
+      "id": "damage2",
+      "name": "พลัง II",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "damage": 0.1
+      }
+    },
+    {
+      "id": "damage3",
+      "name": "พลัง III",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "damage": 0.15
+      }
+    },
+    {
+      "id": "cooldown1",
+      "name": "เร่ง I",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "cooldown": -0.03
+      }
+    },
+    {
+      "id": "cooldown2",
+      "name": "เร่ง II",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "cooldown": -0.07
+      }
+    },
+    {
+      "id": "cooldown3",
+      "name": "เร่ง III",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "cooldown": -0.1
+      }
+    },
+    {
+      "id": "range1",
+      "name": "ขยาย I",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "range": 0.1
+      }
+    },
+    {
+      "id": "range2",
+      "name": "ขยาย II",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "range": 0.15
+      }
+    },
+    {
+      "id": "range3",
+      "name": "ขยาย III",
+      "rarity": "Common",
+      "weight": 5.555555555555555,
+      "buff": {
+        "range": 0.2
+      }
+    },
+    {
+      "id": "jack",
+      "name": "ประสานศิลป์",
+      "rarity": "Epic",
+      "weight": 11.666666666666666,
+      "buff": {
+        "damage": 0.1,
+        "range": 0.1,
+        "cooldown": -0.05
+      }
+    },
+    {
+      "id": "scoped",
+      "name": "ตาเหยี่ยว",
+      "rarity": "Epic",
+      "weight": 11.666666666666666,
+      "buff": {
+        "range": 0.2,
+        "crit": 0.15
+      }
+    },
+    {
+      "id": "quick",
+      "name": "ลมฝ่าเท้า",
+      "rarity": "Epic",
+      "weight": 11.666666666666666,
+      "buff": {
+        "cooldown": -0.15
+      }
+    },
+    {
+      "id": "critical",
+      "name": "คมลึก",
+      "rarity": "Legendary",
+      "weight": 4.666666666666667,
+      "buff": {
+        "critPower": 0.4
+      }
+    },
+    {
+      "id": "juggernaut",
+      "name": "พลังปราการ",
+      "rarity": "Legendary",
+      "weight": 4.666666666666667,
+      "buff": {
+        "damage": 0.35,
+        "range": 0.25
+      }
+    },
+    {
+      "id": "golden",
+      "name": "ตราทอง",
+      "rarity": "Legendary",
+      "weight": 4.666666666666667,
+      "buff": {
+        "farmCash": 0.35,
+        "killCash": 0.35
+      }
+    },
+    {
+      "id": "pixelated",
+      "name": "ชิ้นส่วนแห่งมิติ",
+      "rarity": "Mythic",
+      "weight": 0.5,
+      "buff": {
+        "placementDamage": 0.5,
+        "range": 0.2
+      }
+    },
+    {
+      "id": "farm",
+      "name": "คลังฤดูเก็บเกี่ยว",
+      "rarity": "Mythic",
+      "weight": 0.25,
+      "buff": {
+        "farmCash": 0.5,
+        "killCash": 0.5
+      }
+    },
+    {
+      "id": "one",
+      "name": "หนึ่งเดียว",
+      "rarity": "Mythic",
+      "weight": 0.15,
+      "buff": {
+        "damage": 3,
+        "critPower": 0.5,
+        "crit": 0.1,
+        "range": 0.1,
+        "limit": 1
+      }
+    },
+    {
+      "id": "omni",
+      "name": "อำนาจไร้ขอบ",
+      "rarity": "Mythic",
+      "weight": 0.1,
+      "buff": {
+        "damage": 2,
+        "dot": 1,
+        "limit": 1
+      }
+    }
+  ]
+}

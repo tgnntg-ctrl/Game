@@ -1,0 +1,17 @@
+[
+ {"id":"burn","name":"เถ้าฝังไฟ","icon":"♨","trigger":"onHit","value":0.14,"desc":"เผาเป้าหมายเป็นเวลา 2 วินาที"},
+ {"id":"curse","name":"ตราจันทรา","icon":"☾","trigger":"onHit","value":0.12,"desc":"เป้าหมายรับความเสียหายเพิ่ม"},
+ {"id":"execute","name":"ปลายคม","icon":"✕","trigger":"hpThreshold","value":0.12,"desc":"ปิดฉากศัตรูทั่วไปที่ชีวิตต่ำ"},
+ {"id":"chain","name":"สายฟ้าแตกกิ่ง","icon":"ϟ","trigger":"onHit","value":0.25,"desc":"ส่งความเสียหายต่อไปยังศัตรูข้างเคียง"},
+ {"id":"aura","name":"อาณาเขตผู้พิทักษ์","icon":"◉","trigger":"aura","value":0.13,"desc":"เพิ่มดาเมจให้พันธมิตรที่อยู่ใกล้"},
+ {"id":"bounty","name":"นักเก็บตรา","icon":"◇","trigger":"onKill","value":0.25,"desc":"ได้เงินเพิ่มจากการกำจัดศัตรู"},
+ {"id":"drive","name":"เร่งจังหวะ","icon":"»","trigger":"stack","value":0.025,"desc":"คูลดาวน์โจมตีลดลงตามจำนวนครั้งที่ตี"},
+ {"id":"pierce","name":"ทะลวงธาตุ","icon":"➝","trigger":"always","value":1,"desc":"ตัดผลเสียจากการแพ้ธาตุ"},
+ {"id":"renew","name":"คืนลมหายใจ","icon":"✚","trigger":"onKill","value":1.15,"desc":"ลดเวลารอสกิลเมื่อกำจัดศัตรู"},
+ {"id":"boss","name":"หักเศียร","icon":"♜","trigger":"onHit","value":0.35,"desc":"เพิ่มดาเมจต่อบอส"},
+ {"id":"frost","name":"รอยน้ำค้าง","icon":"❄","trigger":"onHit","value":0.23,"desc":"ลดความเร็วของศัตรูที่ถูกโจมตี"},
+ {"id":"resonance","name":"ธาตุประสาน","icon":"⌁","trigger":"aura","value":0.16,"desc":"ดาเมจเพิ่มเมื่ออยู่ใกล้ยูนิตธาตุเดียวกัน"},
+ {"id":"stand","name":"ยืนหยัด","icon":"⬟","trigger":"always","value":0.35,"desc":"ดาเมจเพิ่มเมื่อฐานเหลือชีวิตไม่เกินครึ่ง"},
+ {"id":"echo","name":"เงาสะท้อน","icon":"✧","trigger":"onAttack","value":0.17,"desc":"มีโอกาสสร้างดาเมจซ้ำครึ่งหนึ่ง"},
+ {"id":"tax","name":"ช่วงชิงเวลา","icon":"⌛","trigger":"onAttack","value":0.2,"desc":"ทุกครั้งที่โจมตีจะลดเวลารอสกิล"}
+]

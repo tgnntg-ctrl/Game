@@ -1,0 +1,18 @@
+{
+  "gems": 2500,
+  "rerolls": 15,
+  "shards": 0,
+  "levelExp": 100,
+  "starter": [
+    "naruto",
+    "tanjiro",
+    "luffy",
+    "sakura",
+    "krillin",
+    "deku"
+  ],
+  "effects": "High",
+  "autoQuality": true,
+  "quickPlacement": true,
+  "sound": true
+}
